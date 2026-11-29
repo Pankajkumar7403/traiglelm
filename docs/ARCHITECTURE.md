@@ -1,0 +1,54 @@
+# Architecture
+
+## Data flow
+```
+message ─► retrieval.search(policy KB) ─► inference.StudentModel.triage(msg, snippets)
+                                              │ TriagePrediction (output + confidence)
+                                              ▼
+                                   routing.Cascade ──low conf / invalid──► inference.FrontierModel
+                                              │
+                                              ▼
+                                   serving (FastAPI) ─► logs (latency, route, validity)
+
+offline:  data (generate → filter → dedupe → split) ─► training (QLoRA SFT) ─► model artifact
+          evaluation (harness, metrics, judge) runs any TriageModel on a dataset
+```
+
+## Packages (src/triagelm/) and what each may import
+| Package | Responsibility | May import |
+|---|---|---|
+| `schemas.py` | Pydantic contracts and the `TriageModel`/`Retriever` protocols | nothing internal |
+| `config.py` | Load `configs/*.yaml` into typed settings | `schemas` |
+| `data/` | Synthetic generation, filtering, dedupe, splits, leakage checks | `schemas`, `config` |
+| `retrieval/` | BM25 + embedding + hybrid search over policy KB | `schemas`, `config` |
+| `inference/` | `StudentModel`, `FrontierModel`, prompt building, constrained decoding | `schemas`, `config`, `retrieval` |
+| `routing/` | Cascade: confidence scoring, thresholds, fallback | `schemas`, `config`, `inference` |
+| `training/` | SFT/DPO jobs, dataset formatting, checkpoint export | `schemas`, `config`, `data` |
+| `evaluation/` | Metrics, harness, LLM judge, calibration, bootstrap CIs, reports | everything except `training`, `serving` |
+| `serving/` | FastAPI app, request logging | `schemas`, `config`, `routing`, `inference`, `retrieval` |
+
+Enforced by import-linter (`make imports`). Key rules:
+- `schemas` imports nothing from the project.
+- The production path (`serving`, `routing`, `inference`, `retrieval`) never imports `training`, `evaluation` or `data`.
+- `training` and `evaluation` don't import each other. Nothing imports `serving`.
+
+## Key interfaces (stable; changing one needs an ADR)
+Defined in `schemas.py`:
+```python
+class TriageModel(Protocol):
+    def triage(self, msg: SupportMessage, context: list[PolicySnippet]) -> TriagePrediction: ...
+
+class Retriever(Protocol):
+    def search(self, query: str, k: int) -> list[PolicySnippet]: ...
+```
+Every system (prompted base, student, frontier, cascade) implements `TriageModel`, so the eval
+harness compares all of them with the same code.
+
+## Artifacts and data locations
+- `data/raw` → `data/interim` → `data/processed` (generated; gitignored; versioned via HF Hub).
+- `data/eval/frozen/` holds the human-labelled test set. Read-only; never used for training.
+- Model checkpoints live on HF Hub, not in git. Experiment tracking: see ADR-0003.
+
+## Cross-cutting
+Config: YAML → Pydantic settings. Logging: stdlib `logging`, JSON in serving.
+Randomness: explicit seeds. Errors: raise typed exceptions; never swallow them.

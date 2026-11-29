@@ -1,0 +1,6 @@
+# CI regression gate thresholds. Protected file: lowering a value needs an ADR and a human edit.
+golden_set: tests/fixtures/golden_v0.jsonl
+min_json_validity: 0.99
+min_intent_macro_f1: 0.0      # set after week-2 baselines
+min_tool_call_exact_match: 0.0  # set after week-2 baselines
+max_leakage_jaccard: 0.8

@@ -1,0 +1,49 @@
+# Roadmap
+
+One task = one branch = one PR = one Claude Code session (or a few).
+Each task has acceptance criteria. Don't start a task until the previous milestone's tasks are done.
+Status: `[ ]` todo, `[~]` in progress, `[x]` done.
+
+## M0: Foundations (week 1)
+- [ ] **T0.1 Repo scaffold green.** AC: `make setup && make check` pass locally and in CI.
+- [ ] **T0.2 Schemas v1.** Intent enum (30-35), tool specs (6-8), `TriageOutput` validation rules. AC: 100% branch coverage on `schemas.py`.
+- [ ] **T0.3 Policy KB v0.** 40-80 markdown docs in `data/kb/`. AC: loader returns `PolicySnippet`s; test checks IDs are unique.
+- [ ] **T0.4 Human test set v0.** 150 hand-written, labelled messages in `data/eval/frozen/test_v0.jsonl`. AC: all parse as `EvalRecord`.
+
+## M1: Baselines and eval harness (week 2)
+- [ ] **T1.1 Metrics module.** Intent F1, entity F1, tool-call EM, JSON validity, bootstrap CI. AC: unit tests with hand-computed expected values.
+- [ ] **T1.2 Eval harness.** Runs any `TriageModel` over a dataset; writes `reports/<run_id>/metrics.json` + per-item predictions. AC: works with `FakeTriageModel`.
+- [ ] **T1.3 Prompted baselines.** Base Qwen3 and frontier `TriageModel` implementations. AC: baseline table in `reports/`.
+- [ ] **T1.4 Error analysis.** Read ~100 outputs; write `docs/failure_modes.md`. AC: taxonomy with counts.
+
+## M2: Data pipeline (week 3)
+- [ ] **T2.1 Teacher generation** (open-weight teacher, ADR-0002). AC: deterministic with seed; writes MANIFEST.
+- [ ] **T2.2 Filters + dedupe + splits.** AC: MinHash leakage check passes against the frozen set; split-by-template test.
+- [ ] **T2.3 Data card.** AC: `docs/DATA_CARD.md` with counts, sources, licences.
+
+## M3: Fine-tuning (week 4)
+- [ ] **T3.1 SFT formatting** (chat template + JSON target). AC: round-trip test.
+- [ ] **T3.2 QLoRA training script** (Unsloth/TRL, config-driven). AC: 20-step smoke run on CPU-tiny model in CI is skipped; on Colab, logs to tracker.
+- [ ] **T3.3 Student eval.** AC: student row added to the comparison table with CIs.
+
+## M4: Retrieval (week 5)
+- [ ] **T4.1 BM25 + embedder + hybrid retriever.** AC: Recall@5/MRR on 100 pairs.
+- [ ] **T4.2 Retrieval in prompts.** AC: ablation with vs without retrieval.
+
+## M5: Judge (week 6)
+- [ ] **T5.1 Label 150 replies.** **T5.2 Binary judge + calibration.** AC: TPR/TNR on held-out labels.
+- [ ] **T5.3 Grow frozen test set to 300-500.**
+
+## M6: Ablations and stats (week 7)
+- [ ] **T6.1 4B ablation**, optional DPO. **T6.2 Slices + significance tests.**
+
+## M7: Serving and cascade (week 8)
+- [ ] **T7.1 Export** (merge LoRA → AWQ for vLLM, GGUF for llama.cpp).
+- [ ] **T7.2 Cascade** with threshold chosen on dev. **T7.3 FastAPI + Docker.**
+- [ ] **T7.4 Latency/cost benchmark.** AC: p50/p95, $/1k, Pareto chart.
+
+## M8: MLOps (week 9)
+- [ ] **T8.1 CI eval gate** blocks a deliberately bad PR. **T8.2 Request logging + drift dashboard.** **T8.3 HF Space demo.**
+
+## M9: Ship (week 10)
+- [ ] **T9.1 Model card, dataset card, eval report.** **T9.2 Blog post + demo video.** **T9.3 README polish.**
