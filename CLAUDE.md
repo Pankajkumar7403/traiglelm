@@ -21,7 +21,7 @@ Product and scope: @docs/PRD.md
 1. One roadmap task at a time (`docs/ROADMAP.md`). If the request is bigger than one task, stop and propose a split.
 2. Plan before code. For anything touching more than 2 files, write/confirm a plan in `docs/plans/` first.
 3. Tests first for new logic in `src/triagelm/`. A bug fix starts with a failing test.
-4. Small diffs. Target under ~300 changed lines per task. Commit after each green step.
+4. Small diffs. Target under ~300 changed lines per task. One local commit per task, made once the task is green and done. Never push; the human pushes.
 5. Finish with `make check` passing, then update `docs/PROGRESS.md`.
 
 ## Hard rules

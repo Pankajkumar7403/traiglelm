@@ -46,7 +46,7 @@ git commit; open PR; CI green; merge
 ## Rules of thumb
 - **You are the architect, Claude is the implementer.** Write or edit the plan's interfaces yourself. Agents drift most when they choose structure.
 - **One task per session.** If a session passes ~60% context (`/context`), finish the current step, `/handoff`, `/clear`.
-- **Commit after every green step.** Small commits make it cheap to `git reset` a bad direction instead of patching on top of it.
+- **One commit per task, on the task's branch.** Commit locally once the task is green and done; the human pushes. Small, task-sized diffs keep a bad direction cheap to drop with `git reset`.
 - **When Claude gets something wrong twice, add a rule.** Put project-wide rules in CLAUDE.md (keep it under ~200 lines), folder-specific rules in that folder's CLAUDE.md, repeated workflows in a skill, and anything that must always happen in a hook.
 - **Read every diff.** You must be able to explain every line in an interview. If you can't, ask Claude to explain it, or rewrite it yourself.
 - **Notebooks are clients, not code.** Colab notebooks `pip install` this repo and call entry points. Never copy logic into a notebook.
