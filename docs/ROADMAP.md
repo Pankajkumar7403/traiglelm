@@ -12,6 +12,8 @@ Status: `[ ]` todo, `[~]` in progress, `[x]` done.
   - [x] **T0.3b Content.** AC: 40-80 docs with provenance (ADR-0005); content tests green.
   - [x] **T0.3c Provenance enforcement** (ADR-0005). `TrainingExample` rejects non-trainable snippets/records and non-`train` splits; `EvalRecord.provenance`; import-linter contracts for `data` and `training`. AC: tests for each rejection; `make imports` enforces the new boundaries.
 - [ ] **T0.4 Human test set v0.** 150 hand-written, labelled messages in `data/eval/frozen/test_v0.jsonl`. AC: all parse as `EvalRecord`.
+  - [x] **T0.4a Test-set tooling.** `data/test_set.py`: strict JSONL loader, write-once promotion into `frozen/` (human runs it), Cohen's kappa. AC: tests with hand-computed kappa; promotion refuses overwrite and non-`test_frozen` records.
+  - [ ] **T0.4b Content.** ADR-0006 on authorship (specs say human-written; the human delegated it); 150 candidates; independent blind second labelling; adjudication log. AC: all parse as `EvalRecord`; kappa reported.
 
 ## M1: Baselines and eval harness (week 2)
 - [ ] **T1.1 Metrics module.** Intent F1, entity F1, tool-call EM, JSON validity, bootstrap CI. AC: unit tests with hand-computed expected values.

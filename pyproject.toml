@@ -63,6 +63,9 @@ markers = ["gpu: needs a GPU (skipped in CI)", "network: needs network (skipped 
 [tool.coverage.run]
 branch = true
 
+[tool.coverage.report]
+exclude_also = ['if __name__ == "__main__":']
+
 [tool.importlinter]
 root_package = "triagelm"
 

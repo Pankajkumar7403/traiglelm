@@ -4,11 +4,15 @@ Newest first. Each entry: date, task ID, what changed, what's next, open questio
 Claude reads the top of this file after context compaction (SessionStart hook).
 
 ## Current focus
-Task: T0.4 Test set v0 (next branch `t0-4-test-set`)
+Task: T0.4b Test set v0 content (branch `t0-4-test-set`)
 Next step: ADR-0006 on test-set authorship first: specs say human-written, the human delegated the work (open decision)
 Blockers: T0.1 CI half needs a GitHub remote + first push (human). Default branch renamed `master` -> `main`.
 
 ## Log
+- 2026-12-17 T0.4a: `data/test_set.py` (strict JSONL loader with file:line errors; write-once `promote_to_frozen` that
+  requires `test_frozen` records and unique texts, writes canonical lines + manifest atomically, returns SHA-256;
+  `python -m` command refuses without an interactive terminal + typed confirmation) and `data/agreement.py`
+  (`cohen_kappa`, hand-computed tests). Review fixes applied. 140 tests, 100% cov. Next: ADR-0006, then content.
 - 2026-12-17 T0.3c: `TrainingExample` gate (train split + trainable record and context provenance; re-validates on
   `model_copy`); required `EvalRecord.provenance` (golden fixtures `frontier_draft`); `schemas.py` split into a package
   (<300 lines each); 4 new import contracts (9 total), each shown to break on a probe import. 97 tests, 100% cov.

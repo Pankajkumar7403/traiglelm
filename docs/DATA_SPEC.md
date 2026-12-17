@@ -26,6 +26,22 @@ human editing never makes it more trainable (ADR-0005). `source` is a free-text 
 Training code takes only `TrainingExample`, which refuses non-`train` splits and non-trainable
 record or context provenance (ADR-0005).
 
+## Freezing a test set
+`triagelm.data.test_set.load_records` is the strict loader for any labelled JSONL set. It errors
+on blank lines, invalid records and duplicate ids, naming the file and line.
+A test set enters `data/eval/frozen/` only through promotion, which **the human runs** (CLAUDE.md):
+`uv run python -m triagelm.data.test_set promote <candidates.jsonl> --name test_vN`.
+The command asks the human to type the name back and refuses without a terminal. That only
+stops accidental runs; the rule that Claude never writes to `frozen/` is what keeps it out. Promotion does the following:
+- requires every record to be `split: test_frozen`, with no duplicate texts;
+- writes canonical JSON lines plus `test_vN.manifest.json` (sha256, record count, source file,
+  counts by provenance and language, number of intents);
+- refuses to overwrite: frozen sets are write-once, and a new version gets a new name;
+- logs the SHA-256 that eval runs record.
+
+Agreement between two annotators is measured per categorical field (intent, urgency, language,
+tool) with `triagelm.data.agreement.cohen_kappa`; entities and tool args use exact match.
+
 ## Policy KB
 Loaded by `triagelm.retrieval.kb.load_kb(kb_dir)` into `PolicySnippet`s (one per doc, text =
 title, blank line, body), sorted by id. Any rule break raises `KBError` naming the file.

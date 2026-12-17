@@ -40,7 +40,7 @@ def make_record(
 ) -> EvalRecord:
     """A valid labelled record with the default `make_output` label."""
     return EvalRecord(
-        message=SupportMessage(id=record_id, text="refund abhi tak nahi aaya, order 4521"),
+        message=SupportMessage(id=record_id, text=f"refund abhi tak nahi aaya, ticket {record_id}"),
         label=make_output(),
         source="fake",
         split=split,
