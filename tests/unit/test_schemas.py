@@ -6,6 +6,7 @@ from pydantic import TypeAdapter, ValidationError
 from tests.fakes import FakeTriageModel, make_output
 from triagelm.schemas import (
     ALLOWED_TOOLS,
+    TRAINABLE_PROVENANCE,
     BillArgs,
     CancelOrder,
     CheckServiceStatus,
@@ -20,6 +21,8 @@ from triagelm.schemas import (
     Intent,
     NoTool,
     OrderArgs,
+    PolicySnippet,
+    Provenance,
     ServiceArgs,
     SupportMessage,
     ToolCall,
@@ -195,6 +198,16 @@ def test_tool_call_with_explicit_null_arg_is_valid() -> None:
         '{"name": "get_refund_status", "args": {"order_id": null}}'
     )
     assert call == GetRefundStatus(args=OrderArgs())
+
+
+def test_policy_snippet_requires_provenance() -> None:
+    with pytest.raises(ValidationError, match="provenance"):
+        PolicySnippet.model_validate({"doc_id": "d", "text": "t"})
+
+
+def test_frontier_drafts_are_not_trainable() -> None:
+    assert set(get_args(Provenance)) == {"human", "open_weight", "frontier_draft"}
+    assert {"human", "open_weight"} == TRAINABLE_PROVENANCE
 
 
 def test_fake_model_satisfies_protocol() -> None:

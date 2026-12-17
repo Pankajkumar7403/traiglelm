@@ -29,13 +29,18 @@ title, blank line, body), sorted by id. Any rule break raises `KBError` naming t
   `account`, `general`. Every `.md` file under `data/kb/` must be a policy doc.
 - Front matter (YAML between `---` lines), exactly these keys:
   `id` (lower kebab-case, equals the file name), `title`, `intents` (non-empty list of `Intent`
-  values), `effective_date` (`YYYY-MM-DD`). `domain` and `body` come from the folder and the text.
+  values), `effective_date` (`YYYY-MM-DD`), `provenance` (`human`, `open_weight` or
+  `frontier_draft`, ADR-0005). `domain` and `body` come from the folder and the text.
 - Title: one non-blank line. Body: plain policy text, 50-200 words, UTF-8 (BOM allowed);
   text is NFC-normalised on load. Fictional companies only; no real brands or customer data.
 - Files use a lowercase `.md` extension; symlinks and duplicate YAML keys are rejected.
 - Ids are unique across all domains.
-- Authorship: KB text reaches training prompts once retrieval is used in SFT, so under ADR-0002 it
-  must not be written by a frontier API (OpenAI/Anthropic/Gemini). See `docs/plans/T0.3-policy-kb.md` D1.
+- Premise: one fictional, unnamed super-app (marketplace, payments, wallet, pay later, telecom) in
+  a "we" voice. Cards "issued by us" are its own; other banks' cards are handled by those banks.
+- Authorship: KB v0 (50 docs) is Claude-drafted, `provenance: frontier_draft`. It may be used for
+  inference, baselines, retrieval experiments and demos; it is never read by data generation or
+  training (ADR-0002, ADR-0005). In T2.1 the open-weight teacher writes KB v1 from a structured
+  facts table, not from v0 prose.
 
 ## Versioning
 Every dataset build writes `data/processed/<name>/MANIFEST.json`: git SHA, config hash,

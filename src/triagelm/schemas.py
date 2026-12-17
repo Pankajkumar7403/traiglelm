@@ -103,9 +103,15 @@ class SupportMessage(_Strict):
     order_context: dict[str, str] | None = None
 
 
+# Who wrote a piece of text. Frontier-API text must never reach training data (ADR-0002, ADR-0005).
+Provenance = Literal["human", "open_weight", "frontier_draft"]
+TRAINABLE_PROVENANCE: frozenset[Provenance] = frozenset({"human", "open_weight"})
+
+
 class PolicySnippet(_Strict):
     doc_id: str
     text: str
+    provenance: Provenance  # training code must check it against TRAINABLE_PROVENANCE
     score: float = 0.0
 
 

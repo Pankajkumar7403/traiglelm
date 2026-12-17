@@ -4,11 +4,15 @@ Newest first. Each entry: date, task ID, what changed, what's next, open questio
 Claude reads the top of this file after context compaction (SessionStart hook).
 
 ## Current focus
-Task: T0.3b Policy KB content (branch `t0-3-policy-kb`)
-Next step: ADR-0005 (KB provenance), `provenance` front-matter field, ~50 docs, content tests
-Blockers: T0.1 CI half needs a GitHub remote + first push (human); default branch is `master` but CI triggers on `main`
+Task: T0.3c Provenance enforcement (next), then T0.4 test set v0
+Next step: `TrainingExample` guard + `EvalRecord.provenance` + import contracts (ADR-0005 "Enforcement")
+Blockers: T0.1 CI half needs a GitHub remote + first push (human). Default branch renamed `master` -> `main`.
 
 ## Log
+- 2026-12-17 T0.3b: ADR-0005 provenance (`human`/`open_weight`/`frontier_draft`), required on `PolicySnippet` and KB docs.
+  50 KB docs (one fictional super-app), all intents but `other`, all `frontier_draft`; content tests (count, coverage,
+  length, contact details, real brand/regulator names). Review fixes: 12 contradictory passages aligned; ADR-0005 narrowed
+  to what is enforced today, with T0.3c/T1.2/T2.1/T2.2/T4.1 obligations added to the roadmap.
 - 2026-12-17 T0.3a: `retrieval/kb.py` loads `data/kb/<domain>/<id>.md` (YAML front matter) into `PolicySnippet`s; typed `KBError`
   for every rule (dup ids/keys/intents, id/stem, domain, title, date, `.md` case, symlinks, UTF-8, empty dir); BOM/CRLF safe,
   NFC text. 32 tests, 100% branch cov. Format in DATA_SPEC.md. D1/D2 delegated to Claude by the human; content is T0.3b.

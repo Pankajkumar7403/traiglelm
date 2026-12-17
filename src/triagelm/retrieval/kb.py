@@ -15,7 +15,7 @@ from typing import Any, Literal
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
-from triagelm.schemas import Intent, PolicySnippet
+from triagelm.schemas import Intent, PolicySnippet, Provenance
 
 Domain = Literal["orders", "payments", "telecom", "account", "general"]
 
@@ -39,6 +39,7 @@ class PolicyDoc(BaseModel):
     domain: Domain
     intents: tuple[Intent, ...] = Field(min_length=1)
     effective_date: date = Field(strict=True)  # an unquoted YAML date, not a number or string
+    provenance: Provenance
     body: str = Field(min_length=1)
 
     @field_validator("intents")
@@ -73,7 +74,7 @@ _UniqueKeyLoader.add_constructor(
 def load_kb(kb_dir: Path) -> list[PolicySnippet]:
     """Load the KB as snippets (title, blank line, body), sorted by doc id."""
     return [
-        PolicySnippet(doc_id=doc.id, text=f"{doc.title}\n\n{doc.body}")
+        PolicySnippet(doc_id=doc.id, text=f"{doc.title}\n\n{doc.body}", provenance=doc.provenance)
         for doc in load_kb_docs(kb_dir)
     ]
 

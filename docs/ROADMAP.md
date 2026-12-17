@@ -7,21 +7,23 @@ Status: `[ ]` todo, `[~]` in progress, `[x]` done.
 ## M0: Foundations (week 1)
 - [~] **T0.1 Repo scaffold green.** AC: `make setup && make check` pass locally and in CI.
 - [x] **T0.2 Schemas v1.** Intent enum (30-35), tool specs (6-8), `TriageOutput` validation rules. AC: 100% branch coverage on `schemas.py`.
-- [~] **T0.3 Policy KB v0.** 40-80 markdown docs in `data/kb/`. AC: loader returns `PolicySnippet`s; test checks IDs are unique.
+- [x] **T0.3 Policy KB v0.** 40-80 markdown docs in `data/kb/`. AC: loader returns `PolicySnippet`s; test checks IDs are unique.
   - [x] **T0.3a Format + loader.** AC: loader and validation tested on fixtures; duplicate IDs raise.
-  - [ ] **T0.3b Content.** AC: 40-80 docs (author per plan D1, ADR-0002); content tests green.
+  - [x] **T0.3b Content.** AC: 40-80 docs with provenance (ADR-0005); content tests green.
+  - [ ] **T0.3c Provenance enforcement** (ADR-0005). `TrainingExample` rejects non-trainable snippets/records and non-`train` splits; `EvalRecord.provenance`; import-linter contracts for `data` and `training`. AC: tests for each rejection; `make imports` enforces the new boundaries.
 - [ ] **T0.4 Human test set v0.** 150 hand-written, labelled messages in `data/eval/frozen/test_v0.jsonl`. AC: all parse as `EvalRecord`.
 
 ## M1: Baselines and eval harness (week 2)
 - [ ] **T1.1 Metrics module.** Intent F1, entity F1, tool-call EM, JSON validity, bootstrap CI. AC: unit tests with hand-computed expected values.
-- [ ] **T1.2 Eval harness.** Runs any `TriageModel` over a dataset; writes `reports/<run_id>/metrics.json` + per-item predictions. AC: works with `FakeTriageModel`.
+- [ ] **T1.2 Eval harness.** Runs any `TriageModel` over a dataset; writes `reports/<run_id>/metrics.json` + per-item predictions. AC: works with `FakeTriageModel`; run metadata includes a KB content fingerprint (ADR-0005).
 - [ ] **T1.3 Prompted baselines.** Base Qwen3 and frontier `TriageModel` implementations. AC: baseline table in `reports/`.
 - [ ] **T1.4 Error analysis.** Read ~100 outputs; write `docs/failure_modes.md`. AC: taxonomy with counts.
 
 ## M2: Data pipeline (week 3)
 - [ ] **T2.1 Teacher generation** (open-weight teacher, ADR-0002). AC: deterministic with seed; writes MANIFEST.
-- [ ] **T2.2 Filters + dedupe + splits.** AC: MinHash leakage check passes against the frozen set; split-by-template test.
-- [ ] **T2.3 Data card.** AC: `docs/DATA_CARD.md` with counts, sources, licences.
+  First step: KB v1 written by the teacher from a structured facts table (not v0 prose), `provenance: open_weight` (ADR-0005). AC: no generation step reads a `frontier_draft` doc (generator raises); v1 shares no 8-word sequence with v0.
+- [ ] **T2.2 Filters + dedupe + splits.** AC: MinHash leakage check passes against the frozen set and against all `frontier_draft` text; split-by-template test.
+- [ ] **T2.3 Data card.** AC: `docs/DATA_CARD.md` with counts, sources, licences, provenance counts.
 
 ## M3: Fine-tuning (week 4)
 - [ ] **T3.1 SFT formatting** (chat template + JSON target). AC: round-trip test.
@@ -29,7 +31,7 @@ Status: `[ ]` todo, `[~]` in progress, `[x]` done.
 - [ ] **T3.3 Student eval.** AC: student row added to the comparison table with CIs.
 
 ## M4: Retrieval (week 5)
-- [ ] **T4.1 BM25 + embedder + hybrid retriever.** AC: Recall@5/MRR on 100 pairs.
+- [ ] **T4.1 BM25 + embedder + hybrid retriever.** AC: Recall@5/MRR on 100 pairs, split dev/test; queries written without reading doc text; gold ids labelled per query (ADR-0005).
 - [ ] **T4.2 Retrieval in prompts.** AC: ablation with vs without retrieval.
 
 ## M5: Judge (week 6)

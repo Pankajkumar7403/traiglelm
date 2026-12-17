@@ -7,7 +7,10 @@ from triagelm.retrieval.kb import KBError, load_kb, load_kb_docs
 from triagelm.schemas import Intent, PolicySnippet
 
 FIXTURE_KB = Path(__file__).resolve().parents[1] / "fixtures" / "kb"
-VALID_FRONT = "id: {id}\ntitle: A title\nintents: [refund_status]\neffective_date: 2026-01-01\n"
+VALID_FRONT = (
+    "id: {id}\ntitle: A title\nintents: [refund_status]\neffective_date: 2026-01-01\n"
+    "provenance: human\n"
+)
 A_DOC = VALID_FRONT.format(id="a-doc")
 
 
@@ -31,6 +34,15 @@ def test_snippet_text_is_title_then_body() -> None:
     assert title == "Failed UPI payment reversal (test fixture)"
     assert body.startswith("Test fixture only.")
     assert snippet.score == 0.0
+
+
+def test_snippet_carries_doc_provenance() -> None:
+    provenance = {s.doc_id: s.provenance for s in load_kb(FIXTURE_KB)}
+    assert provenance == {
+        "kyc-documents": "human",
+        "refund-timeline": "frontier_draft",
+        "upi-reversal": "open_weight",
+    }
 
 
 def test_load_kb_docs_reads_domain_from_folder_and_metadata() -> None:
@@ -104,6 +116,13 @@ def test_text_is_unicode_nfc_normalised(tmp_path: Path) -> None:
             "x",
             r"\neffective_date\n  Input should be a valid date",
         ),
+        ("orders/a-doc.md", A_DOC.replace("human", "gpt"), "x", r"\nprovenance\n  Input should"),
+        (
+            "orders/a-doc.md",
+            A_DOC.replace("provenance: human\n", ""),
+            "x",
+            r"\nprovenance\n  Field",
+        ),
         ("orders/a-doc.md", A_DOC + "owner: me\n", "x", "Extra inputs"),
         ("orders/a-doc.md", A_DOC + "domain: orders\n", "x", "not front-matter keys"),
         ("orders/a-doc.md", A_DOC + "id: z-doc\n", "x", r"duplicate keys \['id'\]"),
@@ -124,6 +143,8 @@ def test_text_is_unicode_nfc_normalised(tmp_path: Path) -> None:
         "blank-title",
         "multiline-title",
         "date-not-iso",
+        "unknown-provenance",
+        "missing-provenance",
         "unknown-key",
         "reserved-key",
         "duplicate-yaml-key",
