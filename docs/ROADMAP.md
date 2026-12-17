@@ -10,23 +10,23 @@ Status: `[ ]` todo, `[~]` in progress, `[x]` done.
 - [x] **T0.3 Policy KB v0.** 40-80 markdown docs in `data/kb/`. AC: loader returns `PolicySnippet`s; test checks IDs are unique.
   - [x] **T0.3a Format + loader.** AC: loader and validation tested on fixtures; duplicate IDs raise.
   - [x] **T0.3b Content.** AC: 40-80 docs with provenance (ADR-0005); content tests green.
-  - [ ] **T0.3c Provenance enforcement** (ADR-0005). `TrainingExample` rejects non-trainable snippets/records and non-`train` splits; `EvalRecord.provenance`; import-linter contracts for `data` and `training`. AC: tests for each rejection; `make imports` enforces the new boundaries.
+  - [x] **T0.3c Provenance enforcement** (ADR-0005). `TrainingExample` rejects non-trainable snippets/records and non-`train` splits; `EvalRecord.provenance`; import-linter contracts for `data` and `training`. AC: tests for each rejection; `make imports` enforces the new boundaries.
 - [ ] **T0.4 Human test set v0.** 150 hand-written, labelled messages in `data/eval/frozen/test_v0.jsonl`. AC: all parse as `EvalRecord`.
 
 ## M1: Baselines and eval harness (week 2)
 - [ ] **T1.1 Metrics module.** Intent F1, entity F1, tool-call EM, JSON validity, bootstrap CI. AC: unit tests with hand-computed expected values.
 - [ ] **T1.2 Eval harness.** Runs any `TriageModel` over a dataset; writes `reports/<run_id>/metrics.json` + per-item predictions. AC: works with `FakeTriageModel`; run metadata includes a KB content fingerprint (ADR-0005).
-- [ ] **T1.3 Prompted baselines.** Base Qwen3 and frontier `TriageModel` implementations. AC: baseline table in `reports/`.
+- [ ] **T1.3 Prompted baselines.** Base Qwen3 and frontier `TriageModel` implementations. AC: baseline table in `reports/`; few-shot examples drawn only from `train` records through one checked helper (test).
 - [ ] **T1.4 Error analysis.** Read ~100 outputs; write `docs/failure_modes.md`. AC: taxonomy with counts.
 
 ## M2: Data pipeline (week 3)
-- [ ] **T2.1 Teacher generation** (open-weight teacher, ADR-0002). AC: deterministic with seed; writes MANIFEST.
+- [ ] **T2.1 Teacher generation** (open-weight teacher, ADR-0002). AC: deterministic with seed; writes MANIFEST; seeds and few-shots come only from `train` records with trainable provenance (test).
   First step: KB v1 written by the teacher from a structured facts table (not v0 prose), `provenance: open_weight` (ADR-0005). AC: no generation step reads a `frontier_draft` doc (generator raises); v1 shares no 8-word sequence with v0.
-- [ ] **T2.2 Filters + dedupe + splits.** AC: MinHash leakage check passes against the frozen set and against all `frontier_draft` text; split-by-template test.
+- [ ] **T2.2 Filters + dedupe + splits.** Needs a template/seed group id on records first (DATA_SPEC splits). AC: frozen-record id and text-hash denylist; MinHash leakage check passes against the frozen set and against all `frontier_draft` text; split-by-template test.
 - [ ] **T2.3 Data card.** AC: `docs/DATA_CARD.md` with counts, sources, licences, provenance counts.
 
 ## M3: Fine-tuning (week 4)
-- [ ] **T3.1 SFT formatting** (chat template + JSON target). AC: round-trip test.
+- [ ] **T3.1 SFT formatting** (chat template + JSON target). Takes only `TrainingExample`; any few-shots must be `TrainingExample`s too; decide where prompt rendering lives (T0.3c plan D5). AC: round-trip test.
 - [ ] **T3.2 QLoRA training script** (Unsloth/TRL, config-driven). AC: 20-step smoke run on CPU-tiny model in CI is skipped; on Colab, logs to tracker.
 - [ ] **T3.3 Student eval.** AC: student row added to the comparison table with CIs.
 

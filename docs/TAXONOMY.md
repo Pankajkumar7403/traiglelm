@@ -1,6 +1,6 @@
 # Taxonomy and labelling guide (v1)
 
-Source of truth for values: `src/triagelm/schemas.py`. Decision record: ADR-0004.
+Source of truth for values: `src/triagelm/schemas/` (`taxonomy.py`, `tools.py`). Decision record: ADR-0004.
 Use this guide when labelling the human test set (T0.4) and when checking generated data.
 Examples below are illustrations only; never copy them into `data/eval/frozen/`.
 

@@ -3,11 +3,14 @@
 from __future__ import annotations
 
 from triagelm.schemas import (
+    EvalRecord,
     GetRefundStatus,
     Intent,
     Language,
     OrderArgs,
     PolicySnippet,
+    Provenance,
+    Split,
     SupportMessage,
     ToolCall,
     TriageOutput,
@@ -29,6 +32,27 @@ def make_output(
         language=Language.HINGLISH,
         tool_call=tool_call,
         reply="Aapka refund check kar rahe hain.",
+    )
+
+
+def make_record(
+    split: Split = "train", provenance: Provenance = "open_weight", record_id: str = "r1"
+) -> EvalRecord:
+    """A valid labelled record with the default `make_output` label."""
+    return EvalRecord(
+        message=SupportMessage(id=record_id, text="refund abhi tak nahi aaya, order 4521"),
+        label=make_output(),
+        source="fake",
+        split=split,
+        provenance=provenance,
+    )
+
+
+def make_snippet(
+    doc_id: str = "refund-timelines", provenance: Provenance = "open_weight"
+) -> PolicySnippet:
+    return PolicySnippet(
+        doc_id=doc_id, text="Refunds take 1-3 working days.", provenance=provenance
     )
 
 

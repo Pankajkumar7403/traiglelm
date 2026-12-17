@@ -54,6 +54,7 @@ def _record(intent: Intent, tool_call: dict[str, Any]) -> dict[str, Any]:
         "label": label,
         "source": "handwritten",
         "split": "dev",
+        "provenance": "human",
     }
 
 
@@ -167,6 +168,35 @@ def test_eval_record_rejects_tool_not_allowed_for_intent() -> None:
     data = _record(Intent.REFUND_STATUS, {"name": "get_kyc_status", "args": {}})
     with pytest.raises(ValidationError, match="not allowed for intent"):
         EvalRecord.model_validate(data)
+
+
+def test_model_copy_revalidates_every_contract() -> None:
+    record = EvalRecord.model_validate(
+        _record(Intent.REFUND_STATUS, {"name": "get_refund_status", "args": {}})
+    )
+    bad_label = make_output(Intent.REFUND_STATUS, tool_call=GetKycStatus())
+    with pytest.raises(ValidationError, match="not allowed for intent"):
+        record.model_copy(update={"label": bad_label})
+    prediction = FakeTriageModel().triage(record.message, [])
+    with pytest.raises(ValidationError, match="less than or equal to 1"):
+        prediction.model_copy(update={"confidence": 2.0})
+
+
+def test_eval_record_requires_provenance() -> None:
+    data = _record(Intent.REFUND_STATUS, {"name": "get_refund_status", "args": {}})
+    del data["provenance"]
+    with pytest.raises(ValidationError) as exc:
+        EvalRecord.model_validate(data)
+    assert [(e["loc"], e["type"]) for e in exc.value.errors()] == [(("provenance",), "missing")]
+
+
+def test_eval_record_rejects_unknown_provenance() -> None:
+    data = _record(Intent.REFUND_STATUS, {"name": "get_refund_status", "args": {}})
+    with pytest.raises(ValidationError) as exc:
+        EvalRecord.model_validate(data | {"provenance": "claude"})
+    assert [(e["loc"], e["type"]) for e in exc.value.errors()] == [
+        (("provenance",), "literal_error")
+    ]
 
 
 def test_prediction_accepts_any_tool() -> None:

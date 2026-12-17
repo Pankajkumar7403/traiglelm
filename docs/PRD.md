@@ -17,7 +17,7 @@ hard cases.
 
 ## In scope (v1)
 - Input: one message (+ optional order context). Roman-script Hinglish, Devanagari Hindi, English.
-- Output: `TriageOutput` JSON (see `src/triagelm/schemas.py`): intent, entities, urgency, language, tool_call, reply.
+- Output: `TriageOutput` JSON (see `src/triagelm/schemas/`): intent, entities, urgency, language, tool_call, reply.
 - ~30-35 intents, 6-8 tools (e.g. `get_refund_status`, `escalate_to_human`).
 - Policy KB of 40-80 short docs; retrieval feeds policy snippets to the model.
 - Cascade: low confidence or invalid schema → frontier API.

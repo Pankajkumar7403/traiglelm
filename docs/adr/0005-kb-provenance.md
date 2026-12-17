@@ -18,8 +18,8 @@ exists yet, and the human chose not to hand-write the KB.
 
 ## Decision
 Option 3.
-- `schemas.Provenance = Literal["human", "open_weight", "frontier_draft"]` records the **original
-  author** of a text; editing a text does not change its provenance.
+- `schemas.Provenance = Literal["human", "open_weight", "frontier_draft"]` records who produced a
+  text, one-way: any frontier contribution makes it `frontier_draft` (see "Enforcement").
   `TRAINABLE_PROVENANCE = {"human", "open_weight"}`.
 - `PolicySnippet.provenance` is required (no default) and every KB doc declares it. KB v0 (50 docs)
   is `frontier_draft`: allowed for inference, prompted baselines, retrieval experiments and demos;
@@ -29,13 +29,22 @@ Option 3.
   T2.1 adds a check that fails if any v1 doc shares an 8-word sequence with v0. v1 docs are `open_weight`.
 
 ## Enforcement (what is true today, and what is planned)
-- Today: the field is required and typed; the loader rejects missing or unknown values; a content
-  test pins every v0 doc as `frontier_draft` (tests).
-- T0.3c: a `TrainingExample` contract in `schemas` that refuses to be built from non-trainable
-  snippets, non-trainable records, or any split other than `train`; `EvalRecord` gains
-  `provenance`; import-linter contracts so `data` and `training` can't bypass it. This changes
-  docs/ARCHITECTURE.md: `data` may also import `retrieval` (to read the KB through
-  `retrieval.kb`); `training` may not import `retrieval` at all.
+- Done (T0.3b): the field is required and typed; the loader rejects missing or unknown values; a
+  content test pins every v0 doc as `frontier_draft`.
+- Done (T0.3c): `TrainingExample` refuses non-`train` splits, non-trainable records and
+  non-trainable context snippets; every contract re-validates on `model_copy(update=...)`;
+  `EvalRecord.provenance` is required; import-linter contracts: `training` can't reach
+  `retrieval`, `inference` or `routing`, even indirectly; `data` may import `retrieval`
+  (docs/ARCHITECTURE.md updated) but not models.
+- Limits: the gate trusts the `split` and `provenance` a record declares. It catches honest
+  mislabelling, not deliberate relabelling: rebuilding or `model_copy`-ing a record with new
+  values, `model_construct`, reading `data/eval/frozen/` or `data/kb/*.md` as raw files, or a
+  training entry point that takes something other than `TrainingExample` all get around it.
+  Leakage protection proper comes from T2.2: MinHash/n-gram checks of training data against the
+  frozen set and all `frontier_draft` text, plus an id and text-hash denylist of frozen records.
+- Provenance is one-way: a record is `frontier_draft` if a frontier model wrote, edited,
+  paraphrased, labelled (intent, entities, urgency, tool) or selected any part of it (filtering,
+  judging, DPO pairs). Human editing never makes a record more trainable.
 - T2.1: the generator raises on any `frontier_draft` snippet; the v1-vs-v0 8-word overlap check.
 - T2.2: leakage check extended to n-gram overlap of training data against all `frontier_draft` text.
 - T1.2: every eval run logs a KB content fingerprint; paired comparisons require equal fingerprints.

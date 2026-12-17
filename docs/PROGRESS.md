@@ -4,11 +4,14 @@ Newest first. Each entry: date, task ID, what changed, what's next, open questio
 Claude reads the top of this file after context compaction (SessionStart hook).
 
 ## Current focus
-Task: T0.3c Provenance enforcement (next), then T0.4 test set v0
-Next step: `TrainingExample` guard + `EvalRecord.provenance` + import contracts (ADR-0005 "Enforcement")
+Task: T0.4 Test set v0 (next branch `t0-4-test-set`)
+Next step: ADR-0006 on test-set authorship first: specs say human-written, the human delegated the work (open decision)
 Blockers: T0.1 CI half needs a GitHub remote + first push (human). Default branch renamed `master` -> `main`.
 
 ## Log
+- 2026-12-17 T0.3c: `TrainingExample` gate (train split + trainable record and context provenance; re-validates on
+  `model_copy`); required `EvalRecord.provenance` (golden fixtures `frontier_draft`); `schemas.py` split into a package
+  (<300 lines each); 4 new import contracts (9 total), each shown to break on a probe import. 97 tests, 100% cov.
 - 2026-12-17 T0.3b: ADR-0005 provenance (`human`/`open_weight`/`frontier_draft`), required on `PolicySnippet` and KB docs.
   50 KB docs (one fictional super-app), all intents but `other`, all `frontier_draft`; content tests (count, coverage,
   length, contact details, real brand/regulator names). Review fixes: 12 contradictory passages aligned; ADR-0005 narrowed

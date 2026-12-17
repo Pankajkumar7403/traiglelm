@@ -24,7 +24,7 @@ make check   # format, lint, mypy --strict, import boundaries, tests
 | `docs/adr/` | Architecture decision records |
 | `docs/plans/` | One approved plan per task |
 | `.claude/` | Claude Code settings, hooks, subagents, skills |
-| `src/triagelm/` | Code (`schemas.py` holds the contracts) |
+| `src/triagelm/` | Code (`schemas/` holds the contracts) |
 
 ## Results
 _Coming in week 8: quality vs cost Pareto chart, comparison table with 95% CIs._

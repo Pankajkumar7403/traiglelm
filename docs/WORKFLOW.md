@@ -56,4 +56,4 @@ git commit; open PR; CI green; merge
 
 ## Files Claude must never change without you
 `data/eval/frozen/`, `configs/eval_gate.yaml`, `uv.lock`, `.env` (blocked by hook / permissions),
-plus the interfaces in `schemas.py` (needs an ADR).
+plus the interfaces in `schemas/` (needs an ADR).

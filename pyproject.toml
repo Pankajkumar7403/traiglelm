@@ -96,6 +96,37 @@ source_modules = [
 forbidden_modules = ["triagelm.serving"]
 
 [[tool.importlinter.contracts]]
+name = "config imports only schemas"
+type = "forbidden"
+source_modules = ["triagelm.config"]
+forbidden_modules = [
+  "triagelm.data", "triagelm.retrieval", "triagelm.inference", "triagelm.routing",
+  "triagelm.training", "triagelm.evaluation", "triagelm.serving",
+]
+
+[[tool.importlinter.contracts]]
+name = "data reads the KB through retrieval and never runs models"
+type = "forbidden"
+source_modules = ["triagelm.data"]
+forbidden_modules = [
+  "triagelm.inference", "triagelm.routing", "triagelm.training", "triagelm.evaluation",
+]
+
+[[tool.importlinter.contracts]]
+# Indirect imports count: training may import only `data` modules that never reach retrieval.
+name = "training never reaches retrieval, inference or routing, even indirectly (ADR-0005)"
+type = "forbidden"
+source_modules = ["triagelm.training"]
+forbidden_modules = ["triagelm.retrieval", "triagelm.inference", "triagelm.routing"]
+
+[[tool.importlinter.contracts]]
+name = "routing reaches retrieval only through inference"
+type = "forbidden"
+source_modules = ["triagelm.routing"]
+forbidden_modules = ["triagelm.retrieval"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
 name = "layering of the online path"
 type = "layers"
 layers = ["triagelm.serving", "triagelm.routing", "triagelm.inference", "triagelm.retrieval"]

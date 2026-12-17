@@ -20,7 +20,11 @@
 - Few-shot examples come only from `train`.
 
 ## Record format
-JSONL, one `EvalRecord` per line (see `schemas.py`).
+JSONL, one `EvalRecord` per line (see `triagelm.schemas`). `provenance` is required and one-way: a
+record is `frontier_draft` if a frontier model wrote, edited, labelled or selected any part of it;
+human editing never makes it more trainable (ADR-0005). `source` is a free-text origin tag.
+Training code takes only `TrainingExample`, which refuses non-`train` splits and non-trainable
+record or context provenance (ADR-0005).
 
 ## Policy KB
 Loaded by `triagelm.retrieval.kb.load_kb(kb_dir)` into `PolicySnippet`s (one per doc, text =

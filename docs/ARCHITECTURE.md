@@ -17,13 +17,13 @@ offline:  data (generate → filter → dedupe → split) ─► training (QLoRA
 ## Packages (src/triagelm/) and what each may import
 | Package | Responsibility | May import |
 |---|---|---|
-| `schemas.py` | Pydantic contracts and the `TriageModel`/`Retriever` protocols | nothing internal |
+| `schemas/` | Pydantic contracts, `TrainingExample` gate, `TriageModel`/`Retriever` protocols | nothing internal |
 | `config.py` | Load `configs/*.yaml` into typed settings | `schemas` |
-| `data/` | Synthetic generation, filtering, dedupe, splits, leakage checks | `schemas`, `config` |
+| `data/` | Synthetic generation, filtering, dedupe, splits, leakage checks | `schemas`, `config`, `retrieval` (KB via `retrieval.kb`) |
 | `retrieval/` | BM25 + embedding + hybrid search over policy KB | `schemas`, `config` |
 | `inference/` | `StudentModel`, `FrontierModel`, prompt building, constrained decoding | `schemas`, `config`, `retrieval` |
 | `routing/` | Cascade: confidence scoring, thresholds, fallback | `schemas`, `config`, `inference` |
-| `training/` | SFT/DPO jobs, dataset formatting, checkpoint export | `schemas`, `config`, `data` |
+| `training/` | SFT/DPO jobs, dataset formatting, checkpoint export; takes `TrainingExample`s (rule, not enforced: ADR-0005) | `schemas`, `config`, `data` modules that never reach `retrieval`, even indirectly |
 | `evaluation/` | Metrics, harness, LLM judge, calibration, bootstrap CIs, reports | everything except `training`, `serving` |
 | `serving/` | FastAPI app, request logging | `schemas`, `config`, `routing`, `inference`, `retrieval` |
 
@@ -31,9 +31,12 @@ Enforced by import-linter (`make imports`). Key rules:
 - `schemas` imports nothing from the project.
 - The production path (`serving`, `routing`, `inference`, `retrieval`) never imports `training`, `evaluation` or `data`.
 - `training` and `evaluation` don't import each other. Nothing imports `serving`.
+- `config` imports only `schemas`. `data` may import `retrieval` but never models.
+- `training` never reaches `retrieval`, `inference` or `routing`, even indirectly (ADR-0005).
+- `routing` doesn't import `retrieval` directly; it goes through `inference`.
 
 ## Key interfaces (stable; changing one needs an ADR)
-Defined in `schemas.py`:
+Defined in `schemas/` (import from `triagelm.schemas`):
 ```python
 class TriageModel(Protocol):
     def triage(self, msg: SupportMessage, context: list[PolicySnippet]) -> TriagePrediction: ...
