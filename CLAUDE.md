@@ -18,11 +18,15 @@ Product and scope: @docs/PRD.md
 - Eval smoke test (no GPU, no paid API): `make eval-smoke`
 
 ## How we work (non-negotiable)
-1. One roadmap task at a time (`docs/ROADMAP.md`). If the request is bigger than one task, stop and propose a split.
-2. Plan before code. For anything touching more than 2 files, write/confirm a plan in `docs/plans/` first.
+1. One roadmap task at a time (`docs/ROADMAP.md`), in order. If a task is bigger than ~300 lines, split it in the roadmap first.
+2. Plan before code. For anything touching more than 2 files, write a plan in `docs/plans/` first.
+   The human has delegated plan approval (2026-12-17): Claude decides, records each decision and its
+   reason in the plan or an ADR, and the human reviews the task's commit before pushing. Stop and ask
+   only for things Claude cannot do or get: credentials, GPU runs, paid API spend, new dependencies.
 3. Tests first for new logic in `src/triagelm/`. A bug fix starts with a failing test.
 4. Small diffs. Target under ~300 changed lines per task. One local commit per task, made once the task is green and done. Never push; the human pushes.
 5. Finish with `make check` passing, then update `docs/PROGRESS.md`.
+6. Every task gets an `architecture-reviewer` pass (plus `eval-auditor` for data/eval/training) before `/verify` and the commit.
 
 ## Hard rules
 - Never edit `data/eval/frozen/`. Never use it for training, prompt few-shots, or tuning. (Enforced by hook.)

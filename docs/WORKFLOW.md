@@ -32,7 +32,8 @@ This repo counters each cause:
 ## The loop for every roadmap task
 ```
 git switch -c t1-2-eval-harness
-/plan-task T1.2            → Claude writes docs/plans/T1.2-*.md. YOU read and edit it. Approve.
+/plan-task T1.2            → Claude writes docs/plans/T1.2-*.md. (Approval delegated to Claude
+                             since 2026-12-17; the human reviews the task's commit before pushing.)
 "Implement the plan. Tests first."   (use plan mode for anything unclear)
    hooks lint each edit; Stop hook runs make check
 "Ask architecture-reviewer to review the diff"   (+ eval-auditor if data/eval/training changed)
