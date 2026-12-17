@@ -22,6 +22,21 @@
 ## Record format
 JSONL, one `EvalRecord` per line (see `schemas.py`).
 
+## Policy KB
+Loaded by `triagelm.retrieval.kb.load_kb(kb_dir)` into `PolicySnippet`s (one per doc, text =
+title, blank line, body), sorted by id. Any rule break raises `KBError` naming the file.
+- Layout: `data/kb/<domain>/<id>.md`; `domain` is one of `orders`, `payments`, `telecom`,
+  `account`, `general`. Every `.md` file under `data/kb/` must be a policy doc.
+- Front matter (YAML between `---` lines), exactly these keys:
+  `id` (lower kebab-case, equals the file name), `title`, `intents` (non-empty list of `Intent`
+  values), `effective_date` (`YYYY-MM-DD`). `domain` and `body` come from the folder and the text.
+- Title: one non-blank line. Body: plain policy text, 50-200 words, UTF-8 (BOM allowed);
+  text is NFC-normalised on load. Fictional companies only; no real brands or customer data.
+- Files use a lowercase `.md` extension; symlinks and duplicate YAML keys are rejected.
+- Ids are unique across all domains.
+- Authorship: KB text reaches training prompts once retrieval is used in SFT, so under ADR-0002 it
+  must not be written by a frontier API (OpenAI/Anthropic/Gemini). See `docs/plans/T0.3-policy-kb.md` D1.
+
 ## Versioning
 Every dataset build writes `data/processed/<name>/MANIFEST.json`: git SHA, config hash,
 source counts, filter stats, dedupe stats, created_at.
