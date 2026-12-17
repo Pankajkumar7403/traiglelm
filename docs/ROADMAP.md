@@ -6,7 +6,7 @@ Status: `[ ]` todo, `[~]` in progress, `[x]` done.
 
 ## M0: Foundations (week 1)
 - [~] **T0.1 Repo scaffold green.** AC: `make setup && make check` pass locally and in CI.
-- [ ] **T0.2 Schemas v1.** Intent enum (30-35), tool specs (6-8), `TriageOutput` validation rules. AC: 100% branch coverage on `schemas.py`.
+- [x] **T0.2 Schemas v1.** Intent enum (30-35), tool specs (6-8), `TriageOutput` validation rules. AC: 100% branch coverage on `schemas.py`.
 - [ ] **T0.3 Policy KB v0.** 40-80 markdown docs in `data/kb/`. AC: loader returns `PolicySnippet`s; test checks IDs are unique.
 - [ ] **T0.4 Human test set v0.** 150 hand-written, labelled messages in `data/eval/frozen/test_v0.jsonl`. AC: all parse as `EvalRecord`.
 
