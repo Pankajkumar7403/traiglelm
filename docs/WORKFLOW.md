@@ -32,12 +32,12 @@ This repo counters each cause:
 ## The loop for every roadmap task
 ```
 git switch -c t1-2-eval-harness
-/plan-task T1.2            → Claude writes docs/plans/T1.2-*.md. (Approval delegated to Claude
-                             since 2026-12-17; the human reviews the task's commit before pushing.)
+/plan-task T1.2            → Claude writes docs/plans/T1.2-*.md. (Approval and review delegated
+                             since 2026-12-17: sub-agents review; the human only pushes.)
 "Implement the plan. Tests first."   (use plan mode for anything unclear)
    hooks lint each edit; Stop hook runs make check
 "Ask architecture-reviewer to review the diff"   (+ eval-auditor if data/eval/training changed)
-fix "Must fix" items
+fix "Must fix" and "Should fix" items; re-review until no Must fix remains
 /verify                    → full check, compares diff vs plan
 /handoff                   → updates PROGRESS.md and ROADMAP.md, proposes commit message
 git commit; open PR; CI green; merge
