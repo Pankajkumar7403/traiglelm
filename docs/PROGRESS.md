@@ -4,12 +4,16 @@ Newest first. Each entry: date, task ID, what changed, what's next, open questio
 Claude reads the top of this file after context compaction (SessionStart hook).
 
 ## Current focus
-Task: T1.3b Chat-completions client (next branch `t1-3b-chat-client`, off `t1-3a-prompt-parse`)
-Next step: plan T1.3b (one OpenAI-compatible `TriageModel`, stdlib HTTP behind an injected transport; RunMetadata
-  system fields). T1.3 is split a-d in the ROADMAP; T1.3d (real runs) needs a GPU + non-Anthropic API key from the human.
+Task: T1.3c Harness CLI (next branch `t1-3c-harness-cli`, off `t1-3b-chat-client`)
+Next step: plan T1.3c (CLI, RunMetadata system fields from `ChatModel.run_settings()` + prompt hashes, invalid-reason
+  counts, checkpoint/resume, manifest check). T1.3d (real runs) needs a GPU + non-Anthropic API key from the human.
 Blockers: T0.1 CI half needs a GitHub remote + first push (human). T0.4 promotion: human runs the command in docs/plans/T0.4-test-set.md. Default branch renamed `master` -> `main`.
 
 ## Log
+- 2026-12-18 T1.3b: `inference/chat.py` `ChatModel` (OpenAI-compatible; prompt + parser from T1.3a; bounded retries on
+  408/429/5xx/OSError; latency of the successful attempt; thinking-aware parsing; key from env, never logged).
+  `inference/http.py` stdlib transport (no redirects, Retry-After; loopback-tested). `config.ChatModelConfig`/`RunSettings` +
+  `configs/models/qwen3-1.7b-vllm.yaml`; key never in logs/errors (redacted), https-only off loopback. 371 tests.
 - 2026-12-18 T1.3a: T1.3 split a-d (+T2.4 few-shot baselines). `schemas` mirrors every TAXONOMY definition table
   (intents, urgency, language, entities, escalation; drift test). `inference/prompt.py` (`triage-v1` generated from them,
   hash pinned per version and covering the user-turn layout, `few_shot_sha256`, few-shots typed `TrainingExample`, never

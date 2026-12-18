@@ -2,10 +2,25 @@
 
 from __future__ import annotations
 
+import hashlib
+import json
 from pathlib import Path
+from typing import Literal, Self, TypeVar
+from urllib.parse import urlsplit
 
 import yaml
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+from triagelm.schemas import Route, output_json_schema
+
+_Config = TypeVar("_Config", bound=BaseModel)
+_LOOPBACK_HOSTS = frozenset({"localhost", "127.0.0.1", "::1"})
+
+
+def _load_yaml(path: Path, model: type[_Config]) -> _Config:
+    with path.open(encoding="utf-8") as f:
+        raw = yaml.safe_load(f)
+    return model.model_validate(raw)
 
 
 class EvalGateConfig(BaseModel):
@@ -19,9 +34,7 @@ class EvalGateConfig(BaseModel):
 
 
 def load_eval_gate(path: Path) -> EvalGateConfig:
-    with path.open(encoding="utf-8") as f:
-        raw = yaml.safe_load(f)
-    return EvalGateConfig.model_validate(raw)
+    return _load_yaml(path, EvalGateConfig)
 
 
 class EvalConfig(BaseModel):
@@ -38,6 +51,89 @@ class EvalConfig(BaseModel):
 
 
 def load_eval_config(path: Path) -> EvalConfig:
-    with path.open(encoding="utf-8") as f:
-        raw = yaml.safe_load(f)
-    return EvalConfig.model_validate(raw)
+    return _load_yaml(path, EvalConfig)
+
+
+class DecodingSettings(BaseModel):
+    """How a chat model decodes (T1.3b). Runs record these next to their metrics."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    temperature: float = Field(ge=0.0, le=2.0)
+    # Required when sampling, so the server's generation_config never fills it in unrecorded.
+    top_p: float | None = Field(default=None, gt=0.0, le=1.0)
+    max_tokens: int = Field(ge=1)
+    seed: int | None = None
+    stop: tuple[str, ...] = ()
+    # `json_schema` is sent without `strict`: vLLM enforces it as a grammar, other providers may
+    # not, so compare systems in `text` mode or report each provider's enforcement (T1.3d).
+    response_format: Literal["text", "json_object", "json_schema"] = "text"
+    # None sends nothing; True/False is sent as `chat_template_kwargs` (vLLM, Qwen3 thinking).
+    enable_thinking: bool | None = None
+
+    @model_validator(mode="after")
+    def _sampling_is_pinned(self) -> Self:
+        if self.temperature > 0.0 and self.top_p is None:
+            raise ValueError("set top_p when temperature > 0, so sampling is fully recorded")
+        return self
+
+
+class ChatModelConfig(BaseModel):
+    """An OpenAI-compatible chat endpoint (configs/models/*.yaml). Names the key's env var only."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    base_url: str
+    model: str = Field(min_length=1)
+    # The weights revision the server was launched with (recorded, not sent); pin it for T1.3d.
+    revision: str | None = None
+    route: Route
+    api_key_env: str | None = None
+    decoding: DecodingSettings
+    timeout_s: float = Field(gt=0.0)
+    max_retries: int = Field(ge=0, le=10)
+    backoff_s: float = Field(ge=0.0)
+    max_backoff_s: float = Field(gt=0.0)  # cap on any wait, including a server's Retry-After
+
+    @model_validator(mode="after")
+    def _safe_base_url(self) -> Self:
+        url = urlsplit(self.base_url)
+        if url.scheme not in {"http", "https"} or not url.hostname:
+            raise ValueError("base_url must be an http(s) URL with a host")
+        if url.username or url.password or url.query or url.fragment:
+            raise ValueError("base_url must not carry credentials, a query or a fragment")
+        if self.api_key_env and url.scheme != "https" and url.hostname not in _LOOPBACK_HOSTS:
+            raise ValueError("an API key is only sent over https (or to a loopback host)")
+        return self
+
+
+class RunSettings(BaseModel):
+    """A key-free view of a chat system's settings, for a run's metadata (T1.3c)."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    model: str
+    revision: str | None
+    base_url: str
+    route: Route
+    decoding: DecodingSettings
+    response_schema_sha256: str | None  # set when the schema is sent as `response_format`
+
+    @classmethod
+    def of(cls, config: ChatModelConfig) -> RunSettings:
+        schema_sha = None
+        if config.decoding.response_format == "json_schema":
+            schema = json.dumps(output_json_schema(), sort_keys=True)
+            schema_sha = hashlib.sha256(schema.encode("utf-8")).hexdigest()
+        return cls(
+            model=config.model,
+            revision=config.revision,
+            base_url=config.base_url.rstrip("/"),
+            route=config.route,
+            decoding=config.decoding,
+            response_schema_sha256=schema_sha,
+        )
+
+
+def load_chat_model_config(path: Path) -> ChatModelConfig:
+    return _load_yaml(path, ChatModelConfig)

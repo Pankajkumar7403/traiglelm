@@ -2,6 +2,11 @@
 
 from __future__ import annotations
 
+import json
+from collections.abc import Mapping
+from typing import Any
+
+from triagelm.inference.http import HttpResponse
 from triagelm.schemas import (
     EvalRecord,
     GetRefundStatus,
@@ -102,3 +107,36 @@ class FakeRetriever:
     def search(self, query: str, k: int) -> list[PolicySnippet]:
         self.queries.append((query, k))
         return [make_snippet(doc_id=f"doc-{i}") for i in range(k)]
+
+
+class ScriptedTransport:
+    """Replays responses (or raises errors) in order and records every request."""
+
+    def __init__(self, *replies: HttpResponse | OSError) -> None:
+        self.replies = list(replies)
+        self.calls: list[tuple[str, dict[str, str], dict[str, Any], float]] = []
+
+    def __call__(
+        self, url: str, headers: Mapping[str, str], body: bytes, timeout_s: float
+    ) -> HttpResponse:
+        self.calls.append((url, dict(headers), json.loads(body), timeout_s))
+        reply = self.replies.pop(0)
+        if isinstance(reply, OSError):
+            raise reply
+        return reply
+
+
+class FakeClock:
+    """Each call advances 0.25 s; `sleep` advances by the slept time and records it."""
+
+    def __init__(self) -> None:
+        self.now = 0.0
+        self.slept: list[float] = []
+
+    def __call__(self) -> float:
+        self.now += 0.25
+        return self.now
+
+    def sleep(self, seconds: float) -> None:
+        self.slept.append(seconds)
+        self.now += seconds

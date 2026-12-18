@@ -1,0 +1,17 @@
+# Qwen3-1.7B served by vLLM's OpenAI-compatible server (T1.3b). Local server: no API key.
+base_url: http://localhost:8000/v1
+model: Qwen/Qwen3-1.7B
+revision: null  # pin the HF commit the server was launched with before T1.3d
+route: student
+api_key_env: null
+decoding:
+  temperature: 0.0
+  max_tokens: 1024
+  seed: 20261218
+  stop: []
+  response_format: text
+  enable_thinking: false
+timeout_s: 60.0
+max_retries: 3
+backoff_s: 1.0
+max_backoff_s: 60.0
