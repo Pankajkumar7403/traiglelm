@@ -24,6 +24,11 @@ Exact definitions, edge cases and normalisation: ADR-0007 (`src/triagelm/evaluat
 - 95% bootstrap CIs (1,000 resamples) on every headline number.
 - Paired bootstrap or McNemar for student vs frontier on the same items.
 - Slices: script (Roman/Devanagari), code-mix bucket, typo rate, intent frequency.
+  - Definitions: ADR-0009. Script and code-mix bucket are computed from the text
+    (`evaluation/slices.py`, `configs/slices.yaml`; CMI with a frozen romanised-Hindi lexicon).
+    Runs that report slices record the slicer version; the bucket is read within gold language.
+  - Typo rate is an annotator tag on the human-written `test_v1` (romanised Hindi has no standard
+    spelling to check against). Intent frequency uses `train` counts (after T2.1).
 
 ## LLM judge protocol
 1. Hand-label 150 replies pass/fail (at least 30 labelled before writing the judge).

@@ -54,6 +54,37 @@ def load_eval_config(path: Path) -> EvalConfig:
     return _load_yaml(path, EvalConfig)
 
 
+# Max CMI between two languages is 50 (an even split), so a bucket edge above it is unreachable.
+_MAX_CMI = 50.0
+
+
+class SliceConfig(BaseModel):
+    """Code-mix slicing (configs/slices.yaml, T1.4a): bucket edge and romanised-Hindi lexicon."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    version: str = Field(min_length=1)
+    heavy_from: float = Field(gt=0.0, le=_MAX_CMI)
+    lexicon: tuple[str, ...] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def _distinct_lowercase_words(self) -> Self:
+        bad = [
+            w
+            for w in self.lexicon
+            if len(w) < 2 or not (w.isascii() and w.isalpha()) or w != w.lower()
+        ]
+        if bad:
+            raise ValueError(f"lexicon entries must be lowercase Roman words of 2+ letters: {bad}")
+        if len(set(self.lexicon)) != len(self.lexicon):
+            raise ValueError("lexicon has duplicate entries")
+        return self
+
+
+def load_slice_config(path: Path) -> SliceConfig:
+    return _load_yaml(path, SliceConfig)
+
+
 class DecodingSettings(BaseModel):
     """How a chat model decodes (T1.3b). Runs record these next to their metrics."""
 

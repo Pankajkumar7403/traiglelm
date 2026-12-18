@@ -55,7 +55,8 @@ Option 3.
   such a prompt say so, and `test_v1` is the clean check.
 - Limitations: short messages, no `order_context`, few multi-ask items, and 3 items for several
   intents, so macro-F1 and slice confidence intervals are wide. EVAL_SPEC slice tags (script,
-  code-mix, typos) come from a sidecar file in T1.4.
+  code-mix, typos) come from a sidecar file in T1.4. Amended 2026-12-18: ADR-0009 computes script
+  and code-mix from the text instead (no sidecar), and typo rate moves to `test_v1` annotation.
 - Follow-up (T5.3 or earlier, if the human or volunteers can help): a human-written `test_v1`,
   100 of it double-labelled by people, with human inter-annotator agreement reported as
   DATA_SPEC requires.

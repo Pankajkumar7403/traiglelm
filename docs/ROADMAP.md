@@ -24,7 +24,9 @@ Status: `[ ]` todo, `[~]` in progress, `[x]` done.
   - [x] **T1.3c1 Call diagnostics and system metadata.** `parse` reports why an output is invalid (cut off, empty, no object, not JSON, duplicate key, hedge, schema; refusal from the API); `TriagePrediction` gains optional `invalid_reason` and `CallDiagnostics` (finish_reason, refusal, token usage, attempts, wall time incl. retries, server-echoed `model`/`system_fingerprint`) (ADR-0008); `RunReport` gains per-reason invalid counts, wall-time percentiles and retried-item count beside model latency, and an optional `SystemInfo` (`config.RunSettings`, prompt version/hashes, `PROMPT_USES_TEST_DERIVED_RULES`, retriever kind). AC: tests with the fake transport; old reports still load.
   - [x] **T1.3c2 Harness CLI.** `python -m triagelm.evaluation.cli` passing `code_version()`; environment record (Python and package versions, platform, GPU, server version and launch flags as given); per-item checkpoint + resume before any paid run; time retrieval + triage in `predict`; check the dataset hash against the frozen manifest. AC: resume test.
   - [ ] **T1.3d Baseline runs (human: GPU, non-Anthropic API key, spend).** Zero-shot Qwen3 base and frontier on `test_v0`, same prompt and decoding conditions (or the difference reported). Pin the Qwen3 `revision` (the harness refuses a self-hosted model without one on a frozen set). Headline rows only from runs with `manifest_verified` true. Headline comparison in `text` mode; a `json_schema` row only with each provider's enforcement stated (vLLM: grammar; others: best effort or unsupported). AC: baseline table in `docs/` with CIs and the ADR-0006 disclosure.
-- [ ] **T1.4 Error analysis.** Read ~100 outputs; write `docs/failure_modes.md`. Add a slice sidecar for the test set (script, code-mix bucket, typos; EVAL_SPEC slices). AC: taxonomy with counts.
+- [~] **T1.4 Error analysis.** Read ~100 outputs; write `docs/failure_modes.md`. Slice tags for the test set (EVAL_SPEC slices). AC: taxonomy with counts. Split:
+  - [x] **T1.4a Slice tags.** Computed from text (no stored sidecar): script and code-mix bucket (CMI over a versioned romanised-Hindi lexicon). Typo rate becomes a `test_v1` annotator tag (T5.3); intent frequency needs train counts (T2.1, reported in T6.2). AC: hand-computed CMI tests; slice counts for `test_v0`.
+  - [ ] **T1.4b Error analysis (after T1.3d).** Read ~100 baseline outputs, by slice and invalid reason; write `docs/failure_modes.md`. AC: taxonomy with counts.
 
 ## M2: Data pipeline (week 3)
 - [ ] **T2.1 Teacher generation** (open-weight teacher, ADR-0002). AC: deterministic with seed; writes MANIFEST; seeds and few-shots come only from `train` records with trainable provenance (test).
@@ -47,7 +49,7 @@ Status: `[ ]` todo, `[~]` in progress, `[x]` done.
 - [ ] **T5.3 Grow frozen test set to 300-500.** Human-written `test_v1` (ADR-0006), 100 items double-labelled by people; supersedes `test_v0` as the headline set.
 
 ## M6: Ablations and stats (week 7)
-- [ ] **T6.1 4B ablation**, optional DPO. **T6.2 Slices + significance tests.**
+- [ ] **T6.1 4B ablation**, optional DPO. **T6.2 Slices + significance tests.** AC: `RunReport` records the slicer version and per-slice metrics (language x code-mix cells with n; cells under 30 not read); lexicon recall checked on hand-tagged non-eval text first (ADR-0009).
 
 ## M7: Serving and cascade (week 8)
 - [ ] **T7.1 Export** (merge LoRA → AWQ for vLLM, GGUF for llama.cpp).

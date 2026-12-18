@@ -4,12 +4,16 @@ Newest first. Each entry: date, task ID, what changed, what's next, open questio
 Claude reads the top of this file after context compaction (SessionStart hook).
 
 ## Current focus
-Task: T1.4 Error analysis, slice-sidecar part first (next; T1.3d baseline runs wait for the human: GPU, non-Anthropic key, spend)
-Next step: split T1.4 in the ROADMAP (sidecar now, error analysis after T1.3d), then plan the sidecar (EVAL_SPEC slices for test_v0: script, code-mix bucket, typos; computed, not hand-labelled).
+Task: T1.4b error analysis waits for the T1.3d runs (human: GPU, non-Anthropic key, spend). Next unblocked: M2 T2.1.
+Next step: plan T2.1 (open-weight teacher generation; KB v1 from a facts table first). The teacher model and its
+  compute need the human (GPU or a hosted open-weight API key); the plan can be written and tested on fakes now.
   To run a baseline: `uv run python -m triagelm.evaluation.cli --model configs/models/<m>.yaml --dataset <jsonl> --system <name>`.
 Blockers: T0.1 CI half needs a GitHub remote + first push (human). T0.4 promotion: human runs the command in docs/plans/T0.4-test-set.md. Default branch renamed `master` -> `main`.
 
 ## Log
+- 2026-12-18 T1.4a (ADR-0009): `evaluation/slices.py` + `configs/slices.yaml`: script and code-mix bucket (CMI 2014, frozen
+  206-word lexicon) computed from text. test_v0 draft: 115 Roman / 33 Devanagari / 2 mixed; bucket mostly repeats gold language
+  (en/hi all mono; Hinglish 48 heavy / 9 light); lexicon coverage 0.48. Typo rate -> test_v1 annotation; intent frequency after T2.1.
 - 2026-12-18 T1.3c2: `evaluation/cli.py` (one command per baseline; setup vs run errors, resume hint), per-item checkpoint
   + resume on committed code (key: system/data/KB/code/env; atomic repair), frozen-manifest check and pinned weights before
   any call, one served model per run, end-to-end timing, `Environment`; summaries moved to `evaluation/summaries.py`. 448 tests.
