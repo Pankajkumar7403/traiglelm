@@ -70,3 +70,35 @@ class FakeTriageModel:
             confidence=self._confidence,
             latency_ms=1.0,
         )
+
+
+class ScriptedTriageModel:
+    """Answers each message from a dict keyed by message id; records what context it was given."""
+
+    def __init__(
+        self, outputs: dict[str, TriageOutput | None], latencies_ms: dict[str, float] | None = None
+    ) -> None:
+        self._outputs = outputs
+        self._latencies = latencies_ms or {}
+        self.contexts: dict[str, list[PolicySnippet]] = {}
+
+    def triage(self, msg: SupportMessage, context: list[PolicySnippet]) -> TriagePrediction:
+        self.contexts[msg.id] = context
+        output = self._outputs[msg.id]
+        return TriagePrediction(
+            output=output,
+            raw_text=output.model_dump_json() if output is not None else "not json",
+            confidence=0.5,
+            latency_ms=self._latencies.get(msg.id, 1.0),
+        )
+
+
+class FakeRetriever:
+    """Returns k numbered snippets for any query. Satisfies the Retriever protocol."""
+
+    def __init__(self) -> None:
+        self.queries: list[tuple[str, int]] = []
+
+    def search(self, query: str, k: int) -> list[PolicySnippet]:
+        self.queries.append((query, k))
+        return [make_snippet(doc_id=f"doc-{i}") for i in range(k)]

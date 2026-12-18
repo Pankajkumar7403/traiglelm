@@ -22,3 +22,22 @@ def load_eval_gate(path: Path) -> EvalGateConfig:
     with path.open(encoding="utf-8") as f:
         raw = yaml.safe_load(f)
     return EvalGateConfig.model_validate(raw)
+
+
+class EvalConfig(BaseModel):
+    """Eval harness settings (configs/eval.yaml)."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    n_resamples: int = Field(ge=1)
+    confidence: float = Field(gt=0.0, lt=1.0)
+    seed: int
+    retrieval_k: int = Field(ge=1)
+    kb_dir: Path
+    reports_dir: Path
+
+
+def load_eval_config(path: Path) -> EvalConfig:
+    with path.open(encoding="utf-8") as f:
+        raw = yaml.safe_load(f)
+    return EvalConfig.model_validate(raw)

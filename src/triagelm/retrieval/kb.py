@@ -5,6 +5,7 @@ Layout and rules: `<kb_dir>/<domain>/<id>.md`, see docs/DATA_SPEC.md ("Policy KB
 
 from __future__ import annotations
 
+import hashlib
 import unicodedata
 from collections import Counter
 from collections.abc import Hashable
@@ -77,6 +78,15 @@ def load_kb(kb_dir: Path) -> list[PolicySnippet]:
         PolicySnippet(doc_id=doc.id, text=f"{doc.title}\n\n{doc.body}", provenance=doc.provenance)
         for doc in load_kb_docs(kb_dir)
     ]
+
+
+def kb_fingerprint(kb_dir: Path) -> str:
+    """SHA-256 of every validated doc (text, metadata, provenance) in id order (ADR-0005).
+
+    Two eval runs can be compared only if their fingerprints are equal.
+    """
+    canonical = "\n".join(doc.model_dump_json() for doc in load_kb_docs(kb_dir))
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
 def load_kb_docs(kb_dir: Path) -> list[PolicyDoc]:

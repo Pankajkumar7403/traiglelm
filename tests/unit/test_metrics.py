@@ -1,13 +1,11 @@
 """Headline metrics (ADR-0007). Expected values are worked out by hand in each test."""
 
-from collections.abc import Callable, Sequence
-
 import pytest
 
 from tests.fakes import make_output
 from triagelm.evaluation.metrics import (
+    Metric,
     MetricError,
-    Predictions,
     entity_f1,
     intent_macro_f1,
     json_validity,
@@ -156,7 +154,6 @@ def test_none_argument_counts_as_absent() -> None:
     assert tool_call_exact_match(gold, pred) == 1.0
 
 
-Metric = Callable[[Sequence[TriageOutput], Predictions], float]
 METRICS: list[Metric] = [json_validity, intent_macro_f1, entity_f1, tool_call_exact_match]
 
 

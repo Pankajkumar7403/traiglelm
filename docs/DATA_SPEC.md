@@ -20,8 +20,9 @@
 
 ## Leakage checks (part of `make eval-smoke`)
 - MinHash Jaccard >= 0.8 between any train item and any frozen test item → fail.
-- The teacher generation pipeline must never read `data/eval/frozen/` or `data/eval/candidates/`
-  (drafts and copies of test sets).
+- The teacher generation pipeline must never read `data/eval/frozen/`, `data/eval/candidates/`
+  (drafts and copies of test sets) or `reports/` (eval runs hold copies of gold labels and, later,
+  frontier outputs).
 - Few-shot examples come only from `train`.
 
 ## Record format

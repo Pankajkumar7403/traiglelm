@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from triagelm.retrieval.kb import KBError, load_kb, load_kb_docs
+from triagelm.retrieval.kb import KBError, kb_fingerprint, load_kb, load_kb_docs
 from triagelm.schemas import Intent, PolicySnippet
 
 FIXTURE_KB = Path(__file__).resolve().parents[1] / "fixtures" / "kb"
@@ -12,6 +12,7 @@ VALID_FRONT = (
     "provenance: human\n"
 )
 A_DOC = VALID_FRONT.format(id="a-doc")
+SHA256_HEX_LEN = 64
 
 
 def _write(root: Path, rel: str, front: str | None = None, body: str = "Policy text.") -> Path:
@@ -214,3 +215,34 @@ def test_missing_kb_dir_raises(tmp_path: Path) -> None:
 def test_empty_kb_dir_raises(tmp_path: Path) -> None:
     with pytest.raises(KBError, match="no policy docs"):
         load_kb(tmp_path)
+
+
+def test_kb_fingerprint_is_stable_and_tracks_content(tmp_path: Path) -> None:
+    _write(tmp_path, "orders/a-doc.md")
+    _write(tmp_path, "orders/b-doc.md")
+    first = kb_fingerprint(tmp_path)
+    assert first == kb_fingerprint(tmp_path)
+    assert len(first) == SHA256_HEX_LEN
+    _write(tmp_path, "orders/b-doc.md", body="Policy text, edited.")
+    assert kb_fingerprint(tmp_path) != first
+
+
+def test_kb_fingerprint_tracks_metadata(tmp_path: Path) -> None:
+    _write(tmp_path, "orders/a-doc.md")
+    before = kb_fingerprint(tmp_path)
+    _write(
+        tmp_path,
+        "orders/a-doc.md",
+        front=A_DOC.replace("provenance: human", "provenance: frontier_draft"),
+    )
+    assert kb_fingerprint(tmp_path) != before
+
+
+def test_kb_fingerprint_ignores_bom_and_line_endings(tmp_path: Path) -> None:
+    lf, crlf = tmp_path / "lf", tmp_path / "crlf"
+    _write(lf, "orders/a-doc.md", body="Line one.\nLine two.")
+    doc = crlf / "orders" / "a-doc.md"
+    doc.parent.mkdir(parents=True)
+    text = (lf / "orders" / "a-doc.md").read_text(encoding="utf-8").replace("\n", "\r\n")
+    doc.write_bytes(b"\xef\xbb\xbf" + text.encode("utf-8"))
+    assert kb_fingerprint(crlf) == kb_fingerprint(lf)

@@ -5,8 +5,8 @@ from collections.abc import Sequence
 import pytest
 
 from tests.fakes import make_output
-from triagelm.evaluation.bootstrap import Estimate, bootstrap_ci, percentile
-from triagelm.evaluation.metrics import MetricError, tool_call_exact_match
+from triagelm.evaluation.bootstrap import Estimate, bootstrap_ci, paired_ci, percentile
+from triagelm.evaluation.metrics import Metric, MetricError, Predictions, tool_call_exact_match
 from triagelm.schemas import Intent, NoTool, TriageOutput
 
 RESAMPLES = 1000
@@ -90,3 +90,35 @@ def test_resampling_pairs_keeps_gold_and_pred_together() -> None:
     # resampling gold and pred separately would mismatch the tools
     estimate = bootstrap_ci(pairs, tool_em, n_resamples=RESAMPLES, confidence=CONFIDENCE, seed=3)
     assert estimate == Estimate(value=1.0, low=1.0, high=1.0)
+
+
+def test_paired_ci_matches_bootstrapping_the_pairs() -> None:
+    gold = [make_output(), make_output(intent=Intent.OTHER, tool_call=NoTool())] * 3
+    pred: list[TriageOutput | None] = [gold[0], None, gold[2], gold[3], None, gold[5]]
+    estimate = paired_ci(
+        gold, pred, tool_call_exact_match, n_resamples=RESAMPLES, confidence=CONFIDENCE, seed=5
+    )
+    assert estimate.value == pytest.approx(4 / 6)
+    assert 0.0 <= estimate.low <= estimate.value <= estimate.high <= 1.0
+
+
+def test_one_seed_gives_every_metric_the_same_resamples() -> None:
+    gold = [make_output().model_copy(update={"reply": f"item {i}"}) for i in range(8)]
+    seen: dict[str, list[list[str]]] = {"a": [], "b": []}
+
+    def recorder(name: str) -> Metric:
+        def metric(golds: Sequence[TriageOutput], preds: Predictions) -> float:
+            seen[name].append([g.reply for g in golds])
+            return 0.0
+
+        return metric
+
+    for name in seen:
+        paired_ci(gold, list(gold), recorder(name), n_resamples=20, confidence=CONFIDENCE, seed=9)
+    assert seen["a"] == seen["b"]
+    assert len({tuple(sample) for sample in seen["a"]}) > 1  # the samples really differ
+
+
+def test_paired_ci_rejects_unequal_lengths() -> None:
+    with pytest.raises(MetricError, match="same length"):
+        paired_ci([make_output()], [], tool_call_exact_match, n_resamples=1, confidence=0.5, seed=0)

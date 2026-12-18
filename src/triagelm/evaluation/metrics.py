@@ -6,19 +6,21 @@
 from __future__ import annotations
 
 import math
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 
 from triagelm.evaluation.normalise import normalise_value
 from triagelm.schemas import Intent, ToolCall, TriageOutput
 
 Predictions = Sequence[TriageOutput | None]
+Metric = Callable[[Sequence[TriageOutput], Predictions], float]
 
 
 class MetricError(ValueError):
     """Metric inputs that cannot be scored."""
 
 
-def _check_pairs(gold: Sequence[TriageOutput], pred: Predictions) -> None:
+def check_pairs(gold: Sequence[TriageOutput], pred: Predictions) -> None:
+    """Raise `MetricError` unless gold and pred are non-empty and of equal length."""
     if len(gold) != len(pred):
         raise MetricError(f"gold and pred must have the same length ({len(gold)} != {len(pred)})")
     if not gold:
@@ -33,7 +35,7 @@ def _f1(tp: int, fp: int, fn: int) -> float:
 
 def json_validity(gold: Sequence[TriageOutput], pred: Predictions) -> float:
     """Share of predictions that validated."""
-    _check_pairs(gold, pred)
+    check_pairs(gold, pred)
     return sum(p is not None for p in pred) / len(pred)
 
 
@@ -51,7 +53,7 @@ def intent_macro_f1(gold: Sequence[TriageOutput], pred: Predictions) -> float:
     An invalid prediction is a miss for its gold intent; it is not a class of its own, so it adds
     no false positive and costs less than a wrong valid answer (ADR-0007: always report validity).
     """
-    _check_pairs(gold, pred)
+    check_pairs(gold, pred)
     intents = {g.intent for g in gold} | {p.intent for p in pred if p is not None}
     return math.fsum(_intent_f1(i, gold, pred) for i in intents) / len(intents)
 
@@ -67,7 +69,7 @@ def _triples(outputs: Predictions) -> set[tuple[int, str, str]]:
 
 def entity_f1(gold: Sequence[TriageOutput], pred: Predictions) -> float:
     """Micro F1 over (item, key, normalised value) triples; 1.0 if neither side has any."""
-    _check_pairs(gold, pred)
+    check_pairs(gold, pred)
     gold_triples, pred_triples = _triples(gold), _triples(pred)
     if not gold_triples and not pred_triples:
         return 1.0
@@ -83,7 +85,7 @@ def _call_key(call: ToolCall) -> tuple[str, dict[str, str]]:
 
 def tool_call_exact_match(gold: Sequence[TriageOutput], pred: Predictions) -> float:
     """Share of items whose prediction is valid with the same tool name and normalised args."""
-    _check_pairs(gold, pred)
+    check_pairs(gold, pred)
     hits = sum(
         p is not None and _call_key(p.tool_call) == _call_key(g.tool_call)
         for g, p in zip(gold, pred, strict=True)

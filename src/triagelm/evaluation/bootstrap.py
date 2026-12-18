@@ -5,17 +5,20 @@ from __future__ import annotations
 import math
 import random
 from collections.abc import Callable, Sequence
-from dataclasses import dataclass
 from typing import TypeVar
 
-from triagelm.evaluation.metrics import MetricError
+from pydantic import BaseModel, ConfigDict
+
+from triagelm.evaluation.metrics import Metric, MetricError, Predictions, check_pairs
+from triagelm.schemas import TriageOutput
 
 T = TypeVar("T")
 
 
-@dataclass(frozen=True)
-class Estimate:
-    """A statistic on all items, with its bootstrap interval."""
+class Estimate(BaseModel):
+    """A statistic on all items, with its bootstrap interval. Also the on-disk form (report.py)."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
 
     value: float
     low: float
@@ -58,3 +61,26 @@ def bootstrap_ci(
         low=percentile(scores, tail),
         high=percentile(scores, 1.0 - tail),
     )
+
+
+def paired_ci(
+    gold: Sequence[TriageOutput],
+    pred: Predictions,
+    metric: Metric,
+    *,
+    n_resamples: int,
+    confidence: float,
+    seed: int,
+) -> Estimate:
+    """Bootstrap a metric by resampling (gold, pred) pairs together.
+
+    Resample indices depend only on the seed and the item count, so every metric bootstrapped with
+    one seed over one dataset sees the same resamples.
+    """
+    check_pairs(gold, pred)
+    pairs = list(zip(gold, pred, strict=True))
+
+    def statistic(sample: Sequence[tuple[TriageOutput, TriageOutput | None]]) -> float:
+        return metric([g for g, _ in sample], [p for _, p in sample])
+
+    return bootstrap_ci(pairs, statistic, n_resamples=n_resamples, confidence=confidence, seed=seed)

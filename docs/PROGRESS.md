@@ -4,12 +4,17 @@ Newest first. Each entry: date, task ID, what changed, what's next, open questio
 Claude reads the top of this file after context compaction (SessionStart hook).
 
 ## Current focus
-Task: T1.2 Eval harness (next branch `t1-2-harness`, off `t1-1-metrics`)
-Next step: plan T1.2 (runs any `TriageModel` on an `EvalRecord` file; KB fingerprint; T1.1 metrics + CIs;
-  from the T1.1 audit: a paired `metric_ci` helper, run metadata in `metrics.json` (Pydantic), validity beside F1, BCa for macro-F1?)
+Task: T1.3 Prompted baselines (next branch `t1-3-baselines`, off `t1-2-harness`)
+Next step: plan T1.3 (base Qwen3 + non-Anthropic frontier `TriageModel`s; few-shots only from `train` via one checked
+  helper; CLI entry point for the harness; needs GPU/API keys from the human for real runs)
 Blockers: T0.1 CI half needs a GitHub remote + first push (human). T0.4 promotion: human runs the command in docs/plans/T0.4-test-set.md. Default branch renamed `master` -> `main`.
 
 ## Log
+- 2026-12-18 T1.2: `evaluation/harness.py` (`predict` -> pure `score` -> write-once `write_run`; `run_eval` wires them),
+  `report.py` Pydantic contracts (`RunReport`, `RunMetadata` with dataset sha256 + KB fingerprint, `ItemResult`),
+  `bootstrap.paired_ci` (pairs resampled together; same seed = same indices across metrics), `retrieval.kb.kb_fingerprint`,
+  `configs/eval.yaml` + `EvalConfig`; `RunOrigin` (git SHA + dirty, clock) required; `HeadlineMetrics` makes all four
+  metrics mandatory. T1.3/T3.3/T4.1 obligations from the audit added to the roadmap. 249 tests, 100% cov.
 - 2026-12-18 T1.1: ADR-0007 pins metric edge cases (invalid outputs, intent set, empty entities, None args,
   normalisation, percentile method). `evaluation/metrics.py` (validity, intent macro-F1, entity micro-F1, tool EM),
   `normalise.py`, `bootstrap.py` (seeded percentile CI -> `Estimate`), pure Python. Hand-computed tests; review fixes (Devanagari digits,

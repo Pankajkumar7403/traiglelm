@@ -17,8 +17,8 @@ Status: `[ ]` todo, `[~]` in progress, `[x]` done.
 
 ## M1: Baselines and eval harness (week 2)
 - [x] **T1.1 Metrics module.** (ADR-0007) Intent F1, entity F1, tool-call EM, JSON validity, bootstrap CI. AC: unit tests with hand-computed expected values.
-- [ ] **T1.2 Eval harness.** Runs any `TriageModel` over a dataset; writes `reports/<run_id>/metrics.json` + per-item predictions. AC: works with `FakeTriageModel`; run metadata includes a KB content fingerprint (ADR-0005).
-- [ ] **T1.3 Prompted baselines.** Base Qwen3 and frontier `TriageModel` implementations. AC: baseline table in `reports/`; few-shot examples drawn only from `train` records through one checked helper (test).
+- [x] **T1.2 Eval harness.** Runs any `TriageModel` over a dataset; writes `reports/<run_id>/metrics.json` + per-item predictions. AC: works with `FakeTriageModel`; run metadata includes a KB content fingerprint (ADR-0005).
+- [ ] **T1.3 Prompted baselines.** Base Qwen3 and frontier `TriageModel` implementations. AC: baseline table in `reports/`; few-shot examples drawn only from `train` records through one checked helper (test). Also (T1.2 audit): harness CLI passing `code_version()`; typed `RunMetadata` fields with defaults for model id/revision, prompt hash, few-shot ids, decoding params, retriever kind, package versions, hardware; per-item checkpoint + resume before any paid run; time retrieval + triage in `predict`; check the dataset hash against the frozen manifest; prompts never include `message.id`.
 - [ ] **T1.4 Error analysis.** Read ~100 outputs; write `docs/failure_modes.md`. Add a slice sidecar for the test set (script, code-mix bucket, typos; EVAL_SPEC slices). AC: taxonomy with counts.
 
 ## M2: Data pipeline (week 3)
@@ -30,10 +30,10 @@ Status: `[ ]` todo, `[~]` in progress, `[x]` done.
 ## M3: Fine-tuning (week 4)
 - [ ] **T3.1 SFT formatting** (chat template + JSON target). Takes only `TrainingExample`; any few-shots must be `TrainingExample`s too; decide where prompt rendering lives (T0.3c plan D5). AC: round-trip test.
 - [ ] **T3.2 QLoRA training script** (Unsloth/TRL, config-driven). AC: 20-step smoke run on CPU-tiny model in CI is skipped; on Colab, logs to tracker.
-- [ ] **T3.3 Student eval.** AC: student row added to the comparison table with CIs.
+- [ ] **T3.3 Student eval.** AC: student row added to the comparison table with CIs; paired bootstrap of the difference over (gold, pred_A, pred_B) joined by id in one process, refusing runs with different KB fingerprints or dataset hashes.
 
 ## M4: Retrieval (week 5)
-- [ ] **T4.1 BM25 + embedder + hybrid retriever.** AC: Recall@5/MRR on 100 pairs, split dev/test; queries written without reading doc text; gold ids labelled per query (ADR-0005).
+- [ ] **T4.1 BM25 + embedder + hybrid retriever.** AC: Recall@5/MRR on 100 pairs, split dev/test; queries written without reading doc text; gold ids labelled per query (ADR-0005). Retrievers expose the fingerprint of the KB they index; the harness checks it equals the run's.
 - [ ] **T4.2 Retrieval in prompts.** AC: ablation with vs without retrieval.
 
 ## M5: Judge (week 6)

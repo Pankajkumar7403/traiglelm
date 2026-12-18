@@ -1,0 +1,7 @@
+# Eval harness settings (T1.2). Bootstrap values follow EVAL_SPEC; changing them needs an ADR.
+n_resamples: 1000
+confidence: 0.95
+seed: 20261218
+retrieval_k: 5
+kb_dir: data/kb
+reports_dir: reports
