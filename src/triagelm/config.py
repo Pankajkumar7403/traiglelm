@@ -109,8 +109,8 @@ class DecodingSettings(BaseModel):
         return self
 
 
-class ChatModelConfig(BaseModel):
-    """An OpenAI-compatible chat endpoint (configs/models/*.yaml). Names the key's env var only."""
+class EndpointConfig(BaseModel):
+    """An OpenAI-compatible chat endpoint (ADR-0010). Names the key's env var only."""
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
@@ -118,7 +118,6 @@ class ChatModelConfig(BaseModel):
     model: str = Field(min_length=1)
     # The weights revision the server was launched with (recorded, not sent); pin it for T1.3d.
     revision: str | None = None
-    route: Route
     api_key_env: str | None = None
     decoding: DecodingSettings
     timeout_s: float = Field(gt=0.0)
@@ -136,6 +135,12 @@ class ChatModelConfig(BaseModel):
         if self.api_key_env and url.scheme != "https" and url.hostname not in _LOOPBACK_HOSTS:
             raise ValueError("an API key is only sent over https (or to a loopback host)")
         return self
+
+
+class ChatModelConfig(EndpointConfig):
+    """A triage system's endpoint (configs/models/*.yaml): the endpoint plus its route."""
+
+    route: Route
 
 
 class RunSettings(BaseModel):

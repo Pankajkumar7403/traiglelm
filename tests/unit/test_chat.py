@@ -22,7 +22,8 @@ from tests.fakes import (
     make_snippet,
 )
 from triagelm.config import RunSettings
-from triagelm.inference.chat import ChatClientError, ChatModel
+from triagelm.inference.chat import ChatModel
+from triagelm.inference.client import ChatClientError
 from triagelm.inference.http import HttpResponse
 from triagelm.inference.prompt import build_messages
 from triagelm.schemas import SupportMessage, TrainingExample, TriageModel, output_json_schema

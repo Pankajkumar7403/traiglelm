@@ -23,7 +23,8 @@ from triagelm.data.test_set import DatasetError
 from triagelm.evaluation.checkpoint import CheckpointError
 from triagelm.evaluation.harness import HarnessError, code_version, prompted_system, run_eval
 from triagelm.evaluation.report import Environment, RunOrigin
-from triagelm.inference.chat import ChatClientError, ChatModel
+from triagelm.inference.chat import ChatModel
+from triagelm.inference.client import ChatClientError
 from triagelm.inference.http import Transport, urllib_transport
 
 # Packages whose versions can change results; recorded with every run.

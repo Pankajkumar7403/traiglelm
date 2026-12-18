@@ -11,10 +11,9 @@ from __future__ import annotations
 import hashlib
 import json
 from collections.abc import Mapping, Sequence
-from typing import Literal, TypeVar
+from typing import TypeVar
 
-from pydantic import BaseModel, ConfigDict
-
+from triagelm.inference.client import ChatMessage
 from triagelm.schemas import (
     ALLOWED_TOOLS,
     ENTITY_CONVENTIONS,
@@ -40,15 +39,7 @@ PROMPT_VERSION = "triage-v1"
 # disclosure. The adjudication's urgency notes are left out: urgency is not a scored metric.
 PROMPT_USES_TEST_DERIVED_RULES = True
 
-Role = Literal["system", "user", "assistant"]
 _Value = TypeVar("_Value", bound=str)
-
-
-class ChatMessage(BaseModel):
-    model_config = ConfigDict(extra="forbid", frozen=True)
-
-    role: Role
-    content: str
 
 
 _INSTRUCTIONS = """\

@@ -30,7 +30,11 @@ Status: `[ ]` todo, `[~]` in progress, `[x]` done.
 
 ## M2: Data pipeline (week 3)
 - [ ] **T2.1 Teacher generation** (open-weight teacher, ADR-0002). AC: deterministic with seed; writes MANIFEST; seeds and few-shots come only from `train` records with trainable provenance (test).
-  First step: KB v1 written by the teacher from a structured facts table (not v0 prose), `provenance: open_weight` (ADR-0005). AC: no generation step reads a `frontier_draft` doc (generator raises); v1 shares no 8-word sequence with v0.
+  First step: KB v1 written by the teacher from a structured facts table (not v0 prose), `provenance: open_weight` (ADR-0005). AC: no generation step reads a `frontier_draft` doc (generator raises); v1 shares no 8-word sequence with v0. Split:
+  - [x] **T2.1a Generic chat client** (ADR-0010). `inference.client.ChatClient.complete(messages) -> Completion` (transport, key, retries, envelope) extracted from `ChatModel`, which keeps triage on top; `EndpointConfig` split from `ChatModelConfig`. ADR-0010: generation calls models only through `inference.client`, from `data.generation`; training still never reaches inference. AC: chat tests unchanged and green; client tests.
+  - [ ] **T2.1b KB facts table.** Structured facts (numbers, windows, conditions; no prose) for each v0 doc, typed and loaded; every v0 doc covered. AC: loader tests; coverage test.
+  - [ ] **T2.1c KB v1 writer** (human: teacher endpoint for the real run). `TeacherConfig` (open-weight model, licence recorded, frontier hosts refused); writer raises on `frontier_draft` input; 8-word overlap check against v0. AC: fake-teacher tests; MANIFEST.
+  - [ ] **T2.1d Message generation** (human: teacher run). Seeded, deterministic plan of (intent, language, persona, slots); teacher writes messages and labels; few-shots only from trainable `train` records. AC: determinism test with a fake teacher; MANIFEST.
 - [ ] **T2.2 Filters + dedupe + splits.** Needs a template/seed group id on records first (DATA_SPEC splits). AC: frozen-record id and text-hash denylist; MinHash leakage check passes against the frozen set and against all `frontier_draft` text; split-by-template test.
 - [ ] **T2.3 Data card.** AC: `docs/DATA_CARD.md` with counts, sources, licences, provenance counts.
 - [ ] **T2.4 Few-shot baselines.** Few-shot rows for the T1.3 baselines, examples drawn from T2.1 `train` through `TrainingExample` (snippets must be trainable too, ADR-0005: KB v1). AC: rows added with CIs; few-shot hash recorded.

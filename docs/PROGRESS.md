@@ -4,13 +4,16 @@ Newest first. Each entry: date, task ID, what changed, what's next, open questio
 Claude reads the top of this file after context compaction (SessionStart hook).
 
 ## Current focus
-Task: T1.4b error analysis waits for the T1.3d runs (human: GPU, non-Anthropic key, spend). Next unblocked: M2 T2.1.
-Next step: plan T2.1 (open-weight teacher generation; KB v1 from a facts table first). The teacher model and its
-  compute need the human (GPU or a hosted open-weight API key); the plan can be written and tested on fakes now.
+Task: T2.1b KB facts table (next; T1.3d and T1.4b wait for the human's baseline runs).
+Next step: plan T2.1b: typed facts (numbers, windows, conditions; no prose) per v0 doc, loader + coverage test.
+  T2.1c/d need a teacher endpoint from the human (open-weight model, e.g. Qwen3 or DeepSeek-V3 on a GPU or hosted API).
   To run a baseline: `uv run python -m triagelm.evaluation.cli --model configs/models/<m>.yaml --dataset <jsonl> --system <name>`.
 Blockers: T0.1 CI half needs a GitHub remote + first push (human). T0.4 promotion: human runs the command in docs/plans/T0.4-test-set.md. Default branch renamed `master` -> `main`.
 
 ## Log
+- 2026-12-18 T2.1a (ADR-0010): `inference/client.py` `ChatClient.complete -> Completion` extracted from `ChatModel` (transport,
+  key, retries, diagnostics in one place); `EndpointConfig` split from `ChatModelConfig`; T2.1 split a-d. Generation will call
+  models only via this client from `data.generation` (contract exception lands in T2.1c). 494 tests.
 - 2026-12-18 T1.4a (ADR-0009): `evaluation/slices.py` + `configs/slices.yaml`: script and code-mix bucket (CMI 2014, frozen
   206-word lexicon) computed from text. test_v0 draft: 115 Roman / 33 Devanagari / 2 mixed; bucket mostly repeats gold language
   (en/hi all mono; Hinglish 48 heavy / 9 light); lexicon coverage 0.48. Typo rate -> test_v1 annotation; intent frequency after T2.1.

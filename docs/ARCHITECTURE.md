@@ -21,7 +21,7 @@ offline:  data (generate → filter → dedupe → split) ─► training (QLoRA
 | `config.py` | Load `configs/*.yaml` into typed settings | `schemas` |
 | `data/` | Synthetic generation, filtering, dedupe, splits, leakage checks | `schemas`, `config`, `retrieval` (KB via `retrieval.kb`) |
 | `retrieval/` | BM25 + embedding + hybrid search over policy KB | `schemas`, `config` |
-| `inference/` | `ChatModel` (any OpenAI-compatible endpoint: vLLM, llama.cpp server, frontier API; set by `configs/models/*.yaml`), prompt building, output parsing, constrained decoding | `schemas`, `config`, `retrieval` |
+| `inference/` | `ChatClient` (one HTTP client for every model call, ADR-0010) and `ChatModel` on top of it (any OpenAI-compatible endpoint: vLLM, llama.cpp server, frontier API; set by `configs/models/*.yaml`), prompt building, output parsing, constrained decoding | `schemas`, `config`, `retrieval` |
 | `routing/` | Cascade: confidence scoring, thresholds, fallback | `schemas`, `config`, `inference` |
 | `training/` | SFT/DPO jobs, dataset formatting, checkpoint export; takes `TrainingExample`s (rule, not enforced: ADR-0005) | `schemas`, `config`, `data` modules that never reach `retrieval`, even indirectly |
 | `evaluation/` | Metrics, harness, LLM judge, calibration, bootstrap CIs, reports | everything except `training`, `serving` |
