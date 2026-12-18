@@ -10,15 +10,16 @@ import hashlib
 import logging
 import re
 import subprocess
-from collections import Counter
-from collections.abc import Sequence
+import time
+from collections.abc import Callable, Sequence
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import NamedTuple
 
 from triagelm.config import EvalConfig
-from triagelm.data.test_set import load_records
-from triagelm.evaluation.bootstrap import paired_ci, percentile
+from triagelm.data.test_set import check_manifest, load_records
+from triagelm.evaluation.bootstrap import paired_ci
+from triagelm.evaluation.checkpoint import CHECKPOINT_DIR, Checkpoint, checkpoint_key
 from triagelm.evaluation.metrics import (
     Metric,
     entity_f1,
@@ -39,6 +40,7 @@ from triagelm.evaluation.report import (
     RunReport,
     SystemInfo,
 )
+from triagelm.evaluation.summaries import invalid_counts, summarise_calls, summarise_latency
 from triagelm.inference.chat import ChatModel
 from triagelm.inference.prompt import (
     PROMPT_USES_TEST_DERIVED_RULES,
@@ -50,9 +52,7 @@ from triagelm.retrieval.kb import kb_fingerprint
 from triagelm.schemas import (
     EvalRecord,
     Retriever,
-    TokenUsage,
     TriageModel,
-    TriagePrediction,
 )
 
 logger = logging.getLogger(__name__)
@@ -63,7 +63,6 @@ METRICS: dict[MetricName, Metric] = {
     "entity_f1": entity_f1,
     "tool_call_exact_match": tool_call_exact_match,
 }
-P50, P95 = 0.5, 0.95
 _SYSTEM_SLUG = re.compile(r"[a-z0-9][a-z0-9_.-]*")
 
 
@@ -72,14 +71,33 @@ class HarnessError(ValueError):
 
 
 def predict(
-    model: TriageModel, records: Sequence[EvalRecord], retriever: Retriever | None, k: int
+    model: TriageModel,
+    records: Sequence[EvalRecord],
+    retriever: Retriever | None,
+    k: int,
+    *,
+    checkpoint: Checkpoint | None = None,
+    clock: Callable[[], float] = time.perf_counter,
 ) -> list[ItemResult]:
-    """Call the model on every record, with retrieved context when a retriever is given."""
+    """Call the model on every record not already checkpointed, timing retrieval plus triage."""
+    done = checkpoint.done if checkpoint is not None else {}
     items = []
     for record in records:
-        context = retriever.search(record.message.text, k) if retriever is not None else []
-        prediction = model.triage(record.message, context)
-        items.append(ItemResult(id=record.message.id, gold=record.label, prediction=prediction))
+        item = done.get(record.message.id)
+        if item is None:
+            start = clock()
+            context = retriever.search(record.message.text, k) if retriever is not None else []
+            prediction = model.triage(record.message, context)
+            elapsed_ms = (clock() - start) * 1000.0
+            item = ItemResult(
+                id=record.message.id,
+                gold=record.label,
+                prediction=prediction,
+                end_to_end_ms=elapsed_ms,
+            )
+            if checkpoint is not None:
+                checkpoint.append(item)
+        items.append(item)
     return items
 
 
@@ -118,48 +136,12 @@ def score(items: Sequence[ItemResult], config: EvalConfig) -> Scores:
         )
         for name, metric in METRICS.items()
     }
-    latencies = [item.prediction.latency_ms for item in items]
-    latency = LatencySummary(p50=percentile(latencies, P50), p95=percentile(latencies, P95))
     predictions = [item.prediction for item in items]
     return Scores(
         HeadlineMetrics(**estimates),
-        latency,
+        summarise_latency(items),
         invalid_counts(predictions),
         summarise_calls(predictions),
-    )
-
-
-def invalid_counts(predictions: Sequence[TriagePrediction]) -> ReasonCount:
-    """How many outputs were invalid, by reason (`unknown` when the system gave none)."""
-    counts: ReasonCount = Counter(
-        p.invalid_reason or "unknown" for p in predictions if p.output is None
-    )
-    return dict(sorted(counts.items()))
-
-
-def summarise_calls(predictions: Sequence[TriagePrediction]) -> CallSummary | None:
-    """Retries, wall time and tokens over the predictions that came from remote calls."""
-    calls = [p.call for p in predictions if p.call is not None]
-    if not calls:
-        return None
-    walls = [call.wall_ms for call in calls]
-    usages = [call.usage for call in calls if call.usage is not None]
-    tokens = None
-    if len(usages) == len(calls):
-        tokens = TokenUsage(
-            prompt_tokens=sum(u.prompt_tokens for u in usages),
-            completion_tokens=sum(u.completion_tokens for u in usages),
-        )
-    return CallSummary(
-        items=len(calls),
-        served_models=sorted({c.served_model for c in calls if c.served_model is not None}),
-        system_fingerprints=sorted(
-            {c.system_fingerprint for c in calls if c.system_fingerprint is not None}
-        ),
-        retried_items=sum(call.attempts > 1 for call in calls),
-        wall_p50=percentile(walls, P50),
-        wall_p95=percentile(walls, P95),
-        tokens=tokens,
     )
 
 
@@ -197,31 +179,28 @@ def run_eval(
 ) -> Path:
     """Evaluate `model` on `dataset` and return the new run directory.
 
-    Paths in `config` resolve against the working directory (run from the repo root). Model
-    exceptions propagate and leave no run directory behind.
+    Paths in `config` resolve against the working directory (run from the repo root). Every check
+    (run id, dataset, manifest, system info, pinned weights) runs before the first model call. On
+    committed code, finished items are checkpointed, so after a model exception the same call
+    resumes where it stopped; uncommitted code is never checkpointed (it can't be matched later).
     """
     run_id = _run_id(system.name, origin.started_at)
     run_dir = config.reports_dir / run_id
-    if run_dir.exists():  # fail before any model call
+    if run_dir.exists():
         raise _refuse_existing(run_dir)
+    if (retriever is None) != (system.retriever is None):
+        raise HarnessError("system.retriever must name the retriever passed in, and only then")
     records = load_records(dataset)
-    metadata = RunMetadata(
-        run_id=run_id,
-        system=system.name,
-        code=origin.code,
-        dataset=dataset.as_posix(),
-        dataset_sha256=hashlib.sha256(dataset.read_bytes()).hexdigest(),
-        n=len(records),
-        kb_fingerprint=kb_fingerprint(config.kb_dir),
-        retrieval_k=config.retrieval_k if retriever is not None else None,
-        seed=config.seed,
-        n_resamples=config.n_resamples,
-        confidence=config.confidence,
-        started_at=origin.started_at,
-        system_info=system,
+    metadata = _metadata(
+        run_id=run_id, system=system, dataset=dataset, records=records, config=config, origin=origin
     )
-    items = predict(model, records, retriever, config.retrieval_k)
+    _require_pinned_weights(metadata)
+    checkpoint = _open_checkpoint(metadata, config, records)
+    if checkpoint is not None:
+        metadata = metadata.model_copy(update={"resumed_items": len(checkpoint.done)})
+    items = predict(model, records, retriever, config.retrieval_k, checkpoint=checkpoint)
     scores = score(items, config)
+    _require_one_served_model(scores.calls)
     report = RunReport(
         metadata=metadata,
         metrics=scores.metrics,
@@ -230,8 +209,72 @@ def run_eval(
         calls=scores.calls,
     )
     write_run(run_dir, report, items)
+    if checkpoint is not None:
+        checkpoint.remove()
     logger.info("eval run %s: %s", run_id, {n: round(m.value, 4) for n, m in scores.metrics})
     return run_dir
+
+
+def _require_pinned_weights(metadata: RunMetadata) -> None:
+    """A self-hosted model on a frozen set must name its weights, or a server relaunched with
+    other weights under the same name would be indistinguishable (and resumable into)."""
+    settings = metadata.system_info.settings if metadata.system_info is not None else None
+    if not metadata.manifest_verified or settings is None or settings.route != "student":
+        return
+    if settings.revision is None:
+        raise HarnessError("set `revision` in the model config before running on a frozen set")
+
+
+def _open_checkpoint(
+    metadata: RunMetadata, config: EvalConfig, records: Sequence[EvalRecord]
+) -> Checkpoint | None:
+    if metadata.code.dirty:
+        logger.warning("uncommitted changes: no checkpoint, so a failure loses finished calls")
+        return None
+    ids = [record.message.id for record in records]
+    return Checkpoint.open(config.reports_dir, checkpoint_key(metadata), ids)
+
+
+def _require_one_served_model(calls: CallSummary | None) -> None:
+    """Refuse to report a run whose server answered as more than one model (a silent swap)."""
+    if calls is None:
+        return
+    if len(calls.served_models) > 1:
+        raise HarnessError(
+            f"the server answered as {calls.served_models} within one run; delete its checkpoint"
+            f" under {CHECKPOINT_DIR}/ and rerun on one model"
+        )
+    if len(calls.system_fingerprints) > 1:
+        logger.warning("several system fingerprints in one run: %s", calls.system_fingerprints)
+
+
+def _metadata(
+    *,
+    run_id: str,
+    system: SystemInfo,
+    dataset: Path,
+    records: Sequence[EvalRecord],
+    config: EvalConfig,
+    origin: RunOrigin,
+) -> RunMetadata:
+    digest = hashlib.sha256(dataset.read_bytes()).hexdigest()
+    return RunMetadata(
+        run_id=run_id,
+        system=system.name,
+        code=origin.code,
+        dataset=dataset.as_posix(),
+        dataset_sha256=digest,
+        n=len(records),
+        kb_fingerprint=kb_fingerprint(config.kb_dir),
+        retrieval_k=config.retrieval_k if system.retriever is not None else None,
+        seed=config.seed,
+        n_resamples=config.n_resamples,
+        confidence=config.confidence,
+        started_at=origin.started_at,
+        system_info=system,
+        environment=origin.environment,
+        manifest_verified=check_manifest(dataset, digest, len(records)),
+    )
 
 
 def code_version(repo: Path) -> CodeVersion:

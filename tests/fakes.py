@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import subprocess
+from pathlib import Path
+
 from triagelm.schemas import (
     EvalRecord,
     GetRefundStatus,
@@ -102,3 +105,12 @@ class FakeRetriever:
     def search(self, query: str, k: int) -> list[PolicySnippet]:
         self.queries.append((query, k))
         return [make_snippet(doc_id=f"doc-{i}") for i in range(k)]
+
+
+def make_git_repo(path: Path) -> Path:
+    """A committed, clean git repository at `path` (for code-version and checkpoint tests)."""
+    path.mkdir(parents=True, exist_ok=True)
+    identity = ["-c", "user.name=t", "-c", "user.email=t@example.invalid"]
+    for args in (["init", "-q"], ["commit", "-q", "--allow-empty", "-m", "init"]):
+        subprocess.run(["git", "-C", str(path), *identity, *args], check=True, capture_output=True)
+    return path

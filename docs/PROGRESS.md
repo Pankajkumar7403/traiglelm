@@ -4,12 +4,15 @@ Newest first. Each entry: date, task ID, what changed, what's next, open questio
 Claude reads the top of this file after context compaction (SessionStart hook).
 
 ## Current focus
-Task: T1.3c2 Harness CLI (next branch `t1-3c2-harness-cli`, off `t1-3c-harness-cli`)
-Next step: plan T1.3c2 (CLI wiring `ChatModel` + `harness.prompted_system`, environment record, per-item checkpoint/resume,
-  retrieval+triage timing, frozen-manifest hash check). T1.3d (real runs) needs a GPU + non-Anthropic API key from the human.
+Task: T1.4 Error analysis, slice-sidecar part first (next; T1.3d baseline runs wait for the human: GPU, non-Anthropic key, spend)
+Next step: split T1.4 in the ROADMAP (sidecar now, error analysis after T1.3d), then plan the sidecar (EVAL_SPEC slices for test_v0: script, code-mix bucket, typos; computed, not hand-labelled).
+  To run a baseline: `uv run python -m triagelm.evaluation.cli --model configs/models/<m>.yaml --dataset <jsonl> --system <name>`.
 Blockers: T0.1 CI half needs a GitHub remote + first push (human). T0.4 promotion: human runs the command in docs/plans/T0.4-test-set.md. Default branch renamed `master` -> `main`.
 
 ## Log
+- 2026-12-18 T1.3c2: `evaluation/cli.py` (one command per baseline; setup vs run errors, resume hint), per-item checkpoint
+  + resume on committed code (key: system/data/KB/code/env; atomic repair), frozen-manifest check and pinned weights before
+  any call, one served model per run, end-to-end timing, `Environment`; summaries moved to `evaluation/summaries.py`. 448 tests.
 - 2026-12-18 T1.3c1: T1.3c split c1/c2. ADR-0008: `TriagePrediction.invalid_reason` + `CallDiagnostics`; `parse` returns the
   reason (decode errors never escape). `RunReport` gains invalid counts by reason, `CallSummary` (retries, wall p50/p95,
   tokens, served models) and `SystemInfo` (prompt hashes via `harness.prompted_system`). 406 tests. Open: a malformed

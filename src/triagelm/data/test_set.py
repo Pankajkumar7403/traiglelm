@@ -94,6 +94,27 @@ def _manifest(
     }
 
 
+def check_manifest(dataset: Path, digest: str, n_records: int) -> bool:
+    """True when the manifest beside `dataset` matches it; False when there is none.
+
+    A file in a `frozen/` directory must have one: a frozen set is only ever read as promoted.
+    """
+    manifest = dataset.with_name(f"{dataset.stem}.manifest.json")
+    if not manifest.exists():
+        if dataset.resolve().parent.name == FROZEN_DIR.name:
+            raise DatasetError(f"{dataset} is in {FROZEN_DIR.name}/ but has no manifest")
+        return False
+    try:
+        recorded = json.loads(manifest.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as err:
+        raise DatasetError(f"{manifest} is not valid JSON") from err
+    if not isinstance(recorded, dict):
+        raise DatasetError(f"{manifest} is not a manifest object")
+    if recorded.get("sha256") != digest or recorded.get("records") != n_records:
+        raise DatasetError(f"{dataset} does not match {manifest.name} (changed since promotion)")
+    return True
+
+
 def _write_once(target: Path, payload: bytes) -> None:
     """Write fully to a temp file, then hard-link it into place: no partial or replaced target."""
     temp = target.with_name(f".{target.name}.partial")

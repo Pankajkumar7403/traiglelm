@@ -22,12 +22,7 @@ from tests.fakes import (
     make_snippet,
 )
 from triagelm.config import EvalConfig, RunSettings
-from triagelm.evaluation.harness import (
-    invalid_counts,
-    prompted_system,
-    run_eval,
-    summarise_calls,
-)
+from triagelm.evaluation.harness import prompted_system, run_eval
 from triagelm.evaluation.report import (
     CallSummary,
     CodeVersion,
@@ -37,6 +32,7 @@ from triagelm.evaluation.report import (
     RunReport,
     SystemInfo,
 )
+from triagelm.evaluation.summaries import invalid_counts, summarise_calls
 from triagelm.inference.http import HttpResponse
 from triagelm.inference.prompt import PROMPT_VERSION, few_shot_sha256, prompt_sha256
 from triagelm.schemas import (

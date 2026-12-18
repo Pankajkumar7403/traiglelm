@@ -185,10 +185,11 @@ class _Crash:
         raise RuntimeError("model down")
 
 
-def test_model_exception_propagates_and_writes_nothing(tmp_path: Path) -> None:
+def test_model_exception_propagates_and_writes_no_run(tmp_path: Path) -> None:
     with pytest.raises(RuntimeError, match="model down"):
         _run(tmp_path, _Crash())
-    assert not (tmp_path / "reports").exists()
+    # Only the (empty) checkpoint is left, for the rerun to resume from (T1.3c2).
+    assert [p.name for p in (tmp_path / "reports").iterdir()] == [".checkpoints"]
 
 
 def test_empty_dataset_is_rejected(tmp_path: Path) -> None:
