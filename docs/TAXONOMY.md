@@ -1,6 +1,8 @@
 # Taxonomy and labelling guide (v1)
 
 Source of truth for values: `src/triagelm/schemas/` (`taxonomy.py`, `tools.py`). Decision record: ADR-0004.
+The definition tables below (intents, escalation reasons, urgency, language, entity conventions) are
+mirrored in `schemas/taxonomy.py`, which prompts and generation read; a test keeps the two equal.
 Use this guide when labelling test sets (T0.4: `test_v0` is Claude-drafted, ADR-0006) and when
 checking generated data. Examples here must never appear in any test set (a test enforces this).
 Examples below are illustrations only; never copy them into `data/eval/frozen/`.
@@ -65,10 +67,14 @@ Examples below are illustrations only; never copy them into `data/eval/frozen/`.
 `get_bill_details` covers both billing and usage (data/talktime balance) for a mobile number.
 
 ## Escalation reasons (`escalate_to_human.args.reason`)
-`fraud` (unauthorised transactions, account takeover), `legal` (legal threats, consumer court),
-`abuse` (threats or harassment), `repeat_contact` (customer says it's the 3rd+ contact for the same
-issue), `policy_exception` (asks for something only a human can approve), `customer_request`
-(explicitly asks for a human).
+| Reason | When |
+|---|---|
+| `fraud` | unauthorised transactions, account takeover |
+| `legal` | legal threats, consumer court |
+| `abuse` | threats or harassment |
+| `repeat_contact` | customer says it's the 3rd+ contact for the same issue |
+| `policy_exception` | asks for something only a human can approve |
+| `customer_request` | explicitly asks for a human |
 
 ## Urgency
 | Level | When |
@@ -90,10 +96,11 @@ Notes from the test_v0 adjudication:
   reports a loss or shared credentials.
 
 ## Language
-`en`: English only. `hi`: Hindi in Devanagari script (English loanwords allowed).
-`hinglish`: Hindi in Roman script, or any Hindi-English code-mix in Roman script.
-A message with no Hindi words (e.g. "hi there") is `en`. A Roman-script message with a few
-Devanagari words mixed in is `hinglish`.
+| Value | When |
+|---|---|
+| `en` | English only, including a message with no Hindi words |
+| `hi` | Hindi in Devanagari script (English loanwords allowed) |
+| `hinglish` | Hindi in Roman script, or any Hindi-English code-mix in Roman script, including Roman text with a few Devanagari words |
 
 ## Entity keys (11)
 | Key | Value convention |

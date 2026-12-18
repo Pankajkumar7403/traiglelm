@@ -4,12 +4,16 @@ Newest first. Each entry: date, task ID, what changed, what's next, open questio
 Claude reads the top of this file after context compaction (SessionStart hook).
 
 ## Current focus
-Task: T1.3 Prompted baselines (next branch `t1-3-baselines`, off `t1-2-harness`)
-Next step: plan T1.3 (base Qwen3 + non-Anthropic frontier `TriageModel`s; few-shots only from `train` via one checked
-  helper; CLI entry point for the harness; needs GPU/API keys from the human for real runs)
+Task: T1.3b Chat-completions client (next branch `t1-3b-chat-client`, off `t1-3a-prompt-parse`)
+Next step: plan T1.3b (one OpenAI-compatible `TriageModel`, stdlib HTTP behind an injected transport; RunMetadata
+  system fields). T1.3 is split a-d in the ROADMAP; T1.3d (real runs) needs a GPU + non-Anthropic API key from the human.
 Blockers: T0.1 CI half needs a GitHub remote + first push (human). T0.4 promotion: human runs the command in docs/plans/T0.4-test-set.md. Default branch renamed `master` -> `main`.
 
 ## Log
+- 2026-12-18 T1.3a: T1.3 split a-d (+T2.4 few-shot baselines). `schemas` mirrors every TAXONOMY definition table
+  (intents, urgency, language, entities, escalation; drift test). `inference/prompt.py` (`triage-v1` generated from them,
+  hash pinned per version and covering the user-turn layout, `few_shot_sha256`, few-shots typed `TrainingExample`, never
+  `message.id`, ADR-0006 disclosure). `inference/parse.py`: exactly one JSON object (ADR-0007 amendment). 293 tests.
 - 2026-12-18 T1.2: `evaluation/harness.py` (`predict` -> pure `score` -> write-once `write_run`; `run_eval` wires them),
   `report.py` Pydantic contracts (`RunReport`, `RunMetadata` with dataset sha256 + KB fingerprint, `ItemResult`),
   `bootstrap.paired_ci` (pairs resampled together; same seed = same indices across metrics), `retrieval.kb.kb_fingerprint`,

@@ -61,6 +61,23 @@ equal, non-zero length. `None` means the raw output did not validate as `TriageO
 - Paired tests (paired bootstrap or McNemar, student vs frontier) are added in T3.3, when there are
   two systems to compare.
 
+### Amendment (2026-12-18, T1.3a): what counts as a valid output
+Prompted systems return raw text, so validity also depends on how that text is parsed
+(`inference.parse.parse_output`). The answer must be exactly one JSON object:
+- Prose around the object is tolerated.
+- Everything up to the last `</think>` is reasoning and is ignored. A `<think>` that never closes
+  makes the output invalid; with thinking mode on, so does a missing `</think>`.
+- Code-fence markers at the start of a line are removed (text inside JSON strings is never
+  altered). The rest of the answer text is then checked as a whole.
+- The object starts at the first `{`. These are invalid:
+  - any `[` before the object (a list wrapper; this also catches a citation such as `[doc-id]`
+    in prose before the answer, which the prompt forbids)
+  - a first `{` that doesn't start a valid object (a brace before the answer)
+  - any `{` after the object (a second answer, i.e. a hedge, which includes a second fence)
+  - a repeated key inside the object (`"intent"` twice is also a hedge)
+
+A system can't raise its validity, F1 or tool EM by emitting several candidates.
+
 ## Consequences
 - An invalid prediction costs intent and entity F1 a false negative only. A wrong valid answer
   costs a false negative plus a false positive, so a system that breaks its JSON when unsure can

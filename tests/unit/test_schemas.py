@@ -1,3 +1,6 @@
+import re
+from collections.abc import Mapping
+from pathlib import Path
 from typing import Any, get_args
 
 import pytest
@@ -6,12 +9,19 @@ from pydantic import TypeAdapter, ValidationError
 from tests.fakes import FakeTriageModel, make_output
 from triagelm.schemas import (
     ALLOWED_TOOLS,
+    ENTITY_CONVENTIONS,
+    ESCALATION_REASON_DEFINITIONS,
+    INTENT_DEFINITIONS,
+    LANGUAGE_DEFINITIONS,
     TRAINABLE_PROVENANCE,
+    URGENCY_DEFINITIONS,
     BillArgs,
     CancelOrder,
     CheckServiceStatus,
+    EntityKey,
     EscalateToHuman,
     EscalationArgs,
+    EscalationReason,
     EvalRecord,
     GetBillDetails,
     GetKycStatus,
@@ -19,6 +29,7 @@ from triagelm.schemas import (
     GetRefundStatus,
     GetTransactionStatus,
     Intent,
+    Language,
     NoTool,
     OrderArgs,
     PolicySnippet,
@@ -30,6 +41,7 @@ from triagelm.schemas import (
     TransactionArgs,
     TriageModel,
     TriageOutput,
+    Urgency,
     output_json_schema,
 )
 
@@ -245,3 +257,37 @@ def test_fake_model_satisfies_protocol() -> None:
     pred = model.triage(SupportMessage(id="m1", text="refund kab aayega"), context=[])
     assert pred.output is not None
     assert pred.output.tool_call.name == "get_refund_status"
+
+
+TAXONOMY = Path(__file__).resolve().parents[2] / "docs" / "TAXONOMY.md"
+_TABLE_ROW = re.compile(r"^\| `(\w+)`(?:, `(\w+)`)? \| ([^|]+?) \|", re.MULTILINE)
+
+
+def _taxonomy_table(heading: str) -> dict[str, str]:
+    """`value -> text` from the first two columns of the table under `## <heading>`."""
+    text = TAXONOMY.read_text(encoding="utf-8")
+    section = re.search(rf"^## {re.escape(heading)}.*?$(.*?)(?=^## |\Z)", text, re.M | re.S)
+    assert section is not None, heading
+    rows: dict[str, str] = {}
+    for first, second, cell in _TABLE_ROW.findall(section.group(1)):
+        rows[first] = cell
+        if second:
+            rows[second] = cell
+    return rows
+
+
+@pytest.mark.parametrize(
+    ("heading", "mirror", "values"),
+    [
+        ("Intents", INTENT_DEFINITIONS, {i.value for i in Intent}),
+        ("Urgency", URGENCY_DEFINITIONS, {u.value for u in Urgency}),
+        ("Language", LANGUAGE_DEFINITIONS, {lang.value for lang in Language}),
+        ("Entity keys", ENTITY_CONVENTIONS, set(get_args(EntityKey))),
+        ("Escalation reasons", ESCALATION_REASON_DEFINITIONS, set(get_args(EscalationReason))),
+    ],
+)
+def test_definitions_mirror_the_taxonomy_tables(
+    heading: str, mirror: Mapping[str, str], values: set[str]
+) -> None:
+    assert set(mirror) == values
+    assert {str(k): v for k, v in mirror.items()} == _taxonomy_table(heading)

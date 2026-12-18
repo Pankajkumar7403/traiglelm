@@ -1,7 +1,8 @@
 """Contracts shared by every package. Imports nothing from the project.
 
 Changing a field or protocol here is an interface change: write an ADR first.
-The v1 taxonomy is recorded in ADR-0004; definitions for labellers live in docs/TAXONOMY.md.
+The v1 taxonomy is recorded in ADR-0004. The label definitions in `taxonomy.py` mirror the
+docs/TAXONOMY.md tables for labellers; a test keeps them equal.
 Import from `triagelm.schemas`, not from its submodules.
 """
 
@@ -21,7 +22,18 @@ from triagelm.schemas.records import (
     TriagePrediction,
     output_json_schema,
 )
-from triagelm.schemas.taxonomy import EntityKey, EscalationReason, Intent, Language, Urgency
+from triagelm.schemas.taxonomy import (
+    ENTITY_CONVENTIONS,
+    ESCALATION_REASON_DEFINITIONS,
+    INTENT_DEFINITIONS,
+    LANGUAGE_DEFINITIONS,
+    URGENCY_DEFINITIONS,
+    EntityKey,
+    EscalationReason,
+    Intent,
+    Language,
+    Urgency,
+)
 from triagelm.schemas.tools import (
     ALLOWED_TOOLS,
     BillArgs,
@@ -45,7 +57,12 @@ from triagelm.schemas.tools import (
 
 __all__ = [
     "ALLOWED_TOOLS",
+    "ENTITY_CONVENTIONS",
+    "ESCALATION_REASON_DEFINITIONS",
+    "INTENT_DEFINITIONS",
+    "LANGUAGE_DEFINITIONS",
     "TRAINABLE_PROVENANCE",
+    "URGENCY_DEFINITIONS",
     "BillArgs",
     "CancelOrder",
     "CheckServiceStatus",
