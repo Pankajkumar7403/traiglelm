@@ -52,7 +52,8 @@ harness compares all of them with the same code.
 - `data/eval/frozen/` holds the frozen test sets (`test_v0` is Claude-drafted, ADR-0006). Read-only;
   never used for training. `data/eval/candidates/` holds their drafts and annotation records.
 - Eval runs: `reports/<run_id>/metrics.json` (`evaluation.report.RunReport`: metrics with CIs, run
-  metadata incl. dataset hash and KB fingerprint) + `predictions.jsonl`; write-once, gitignored.
+  metadata incl. dataset hash, KB fingerprint and `SystemInfo`; invalid-output counts by reason
+  and remote-call costs, ADR-0008) + `predictions.jsonl`; write-once, gitignored.
 - Model checkpoints live on HF Hub, not in git. Experiment tracking: see ADR-0003.
 
 ## Cross-cutting

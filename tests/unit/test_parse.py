@@ -3,8 +3,8 @@
 import pytest
 
 from tests.fakes import make_output
-from triagelm.inference.parse import parse_output
-from triagelm.schemas import Intent, NoTool
+from triagelm.inference.parse import ParseResult, parse, parse_output
+from triagelm.schemas import Intent, InvalidReason, NoTool
 
 VALID = make_output().model_dump_json()
 DRAFT = make_output(intent=Intent.OTHER, tool_call=NoTool()).model_dump_json()
@@ -54,6 +54,30 @@ def test_valid_output_is_parsed(raw: str) -> None:
 )
 def test_invalid_output_is_none(raw: str) -> None:
     assert parse_output(raw) is None
+    assert parse(raw).reason is not None
+
+
+@pytest.mark.parametrize(
+    ("raw", "reason"),
+    [
+        (" \n", "empty"),
+        (f"<think>still thinking about {VALID}", "cut_off"),
+        ("no json here", "no_object"),
+        (f"[{VALID}]", "no_object"),
+        ('{"intent": "refund_status", ', "not_json"),
+        ('{"intent": ' + "1" * 5000 + "}", "not_json"),  # past Python's int-digit limit
+        ('{"intent": ' + "[" * 100_000, "not_json"),  # nesting past the recursion limit
+        (VALID.replace('{"intent":', '{"intent":"other","intent":', 1), "duplicate_key"),
+        (VALID.replace('"refund_status"', '"made_up_intent"'), "schema"),
+        (f"{VALID} or maybe {DRAFT}", "hedge"),
+    ],
+)
+def test_each_invalid_output_says_why(raw: str, reason: InvalidReason) -> None:
+    assert parse(raw) == ParseResult(None, reason)
+
+
+def test_a_valid_output_has_no_reason() -> None:
+    assert parse(VALID) == ParseResult(make_output(), None)
 
 
 def test_thinking_mode_requires_the_reasoning_to_close() -> None:

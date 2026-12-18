@@ -10,9 +10,11 @@ import hashlib
 import logging
 import re
 import subprocess
+from collections import Counter
 from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import NamedTuple
 
 from triagelm.config import EvalConfig
 from triagelm.data.test_set import load_records
@@ -25,17 +27,33 @@ from triagelm.evaluation.metrics import (
     tool_call_exact_match,
 )
 from triagelm.evaluation.report import (
+    CallSummary,
     CodeVersion,
     HeadlineMetrics,
     ItemResult,
     LatencySummary,
     MetricName,
+    ReasonCount,
     RunMetadata,
     RunOrigin,
     RunReport,
+    SystemInfo,
+)
+from triagelm.inference.chat import ChatModel
+from triagelm.inference.prompt import (
+    PROMPT_USES_TEST_DERIVED_RULES,
+    PROMPT_VERSION,
+    few_shot_sha256,
+    prompt_sha256,
 )
 from triagelm.retrieval.kb import kb_fingerprint
-from triagelm.schemas import EvalRecord, Retriever, TriageModel
+from triagelm.schemas import (
+    EvalRecord,
+    Retriever,
+    TokenUsage,
+    TriageModel,
+    TriagePrediction,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -65,10 +83,28 @@ def predict(
     return items
 
 
-def score(
-    items: Sequence[ItemResult], config: EvalConfig
-) -> tuple[HeadlineMetrics, LatencySummary]:
-    """Every headline metric with its paired bootstrap interval, plus latency percentiles."""
+def prompted_system(name: str, model: ChatModel, retriever: str | None = None) -> SystemInfo:
+    """`SystemInfo` read from the model that runs: its settings, prompt and few-shot hashes."""
+    return SystemInfo(
+        name=name,
+        settings=model.run_settings(),
+        prompt_version=PROMPT_VERSION,
+        prompt_sha256=prompt_sha256(),
+        few_shot_sha256=few_shot_sha256(model.few_shots),
+        prompt_uses_test_derived_rules=PROMPT_USES_TEST_DERIVED_RULES,
+        retriever=retriever,
+    )
+
+
+class Scores(NamedTuple):
+    metrics: HeadlineMetrics
+    latency: LatencySummary
+    invalid_reasons: ReasonCount
+    calls: CallSummary | None
+
+
+def score(items: Sequence[ItemResult], config: EvalConfig) -> Scores:
+    """Every headline metric with its paired bootstrap interval, plus the run's diagnostics."""
     gold = [item.gold for item in items]
     pred = [item.prediction.output for item in items]
     estimates = {
@@ -84,7 +120,47 @@ def score(
     }
     latencies = [item.prediction.latency_ms for item in items]
     latency = LatencySummary(p50=percentile(latencies, P50), p95=percentile(latencies, P95))
-    return HeadlineMetrics(**estimates), latency
+    predictions = [item.prediction for item in items]
+    return Scores(
+        HeadlineMetrics(**estimates),
+        latency,
+        invalid_counts(predictions),
+        summarise_calls(predictions),
+    )
+
+
+def invalid_counts(predictions: Sequence[TriagePrediction]) -> ReasonCount:
+    """How many outputs were invalid, by reason (`unknown` when the system gave none)."""
+    counts: ReasonCount = Counter(
+        p.invalid_reason or "unknown" for p in predictions if p.output is None
+    )
+    return dict(sorted(counts.items()))
+
+
+def summarise_calls(predictions: Sequence[TriagePrediction]) -> CallSummary | None:
+    """Retries, wall time and tokens over the predictions that came from remote calls."""
+    calls = [p.call for p in predictions if p.call is not None]
+    if not calls:
+        return None
+    walls = [call.wall_ms for call in calls]
+    usages = [call.usage for call in calls if call.usage is not None]
+    tokens = None
+    if len(usages) == len(calls):
+        tokens = TokenUsage(
+            prompt_tokens=sum(u.prompt_tokens for u in usages),
+            completion_tokens=sum(u.completion_tokens for u in usages),
+        )
+    return CallSummary(
+        items=len(calls),
+        served_models=sorted({c.served_model for c in calls if c.served_model is not None}),
+        system_fingerprints=sorted(
+            {c.system_fingerprint for c in calls if c.system_fingerprint is not None}
+        ),
+        retried_items=sum(call.attempts > 1 for call in calls),
+        wall_p50=percentile(walls, P50),
+        wall_p95=percentile(walls, P95),
+        tokens=tokens,
+    )
 
 
 def _refuse_existing(run_dir: Path) -> HarnessError:
@@ -113,7 +189,7 @@ def _run_id(system: str, started_at: datetime) -> str:
 def run_eval(
     model: TriageModel,
     *,
-    system: str,
+    system: SystemInfo,
     dataset: Path,
     config: EvalConfig,
     origin: RunOrigin,
@@ -124,14 +200,14 @@ def run_eval(
     Paths in `config` resolve against the working directory (run from the repo root). Model
     exceptions propagate and leave no run directory behind.
     """
-    run_id = _run_id(system, origin.started_at)
+    run_id = _run_id(system.name, origin.started_at)
     run_dir = config.reports_dir / run_id
     if run_dir.exists():  # fail before any model call
         raise _refuse_existing(run_dir)
     records = load_records(dataset)
     metadata = RunMetadata(
         run_id=run_id,
-        system=system,
+        system=system.name,
         code=origin.code,
         dataset=dataset.as_posix(),
         dataset_sha256=hashlib.sha256(dataset.read_bytes()).hexdigest(),
@@ -142,11 +218,19 @@ def run_eval(
         n_resamples=config.n_resamples,
         confidence=config.confidence,
         started_at=origin.started_at,
+        system_info=system,
     )
     items = predict(model, records, retriever, config.retrieval_k)
-    metrics, latency = score(items, config)
-    write_run(run_dir, RunReport(metadata=metadata, metrics=metrics, latency_ms=latency), items)
-    logger.info("eval run %s: %s", run_id, {n: round(m.value, 4) for n, m in metrics})
+    scores = score(items, config)
+    report = RunReport(
+        metadata=metadata,
+        metrics=scores.metrics,
+        latency_ms=scores.latency,
+        invalid_reasons=scores.invalid_reasons,
+        calls=scores.calls,
+    )
+    write_run(run_dir, report, items)
+    logger.info("eval run %s: %s", run_id, {n: round(m.value, 4) for n, m in scores.metrics})
     return run_dir
 
 

@@ -52,6 +52,29 @@ def output_json_schema() -> dict[str, Any]:
 Route = Literal["student", "frontier"]
 
 
+# Why an output is invalid (ADR-0008). Diagnostics only: validity itself is decided by ADR-0007.
+InvalidReason = Literal[
+    "empty", "cut_off", "refusal", "no_object", "not_json", "duplicate_key", "hedge", "schema"
+]
+
+
+class TokenUsage(StrictModel):
+    prompt_tokens: int = Field(ge=0)
+    completion_tokens: int = Field(ge=0)
+
+
+class CallDiagnostics(StrictModel):
+    """How one remote call went (ADR-0008). In-process systems leave it unset."""
+
+    finish_reason: str | None = None
+    refusal: str | None = None
+    usage: TokenUsage | None = None
+    attempts: int = Field(ge=1)
+    wall_ms: float = Field(ge=0.0)  # every attempt plus backoff; `latency_ms` is the last attempt
+    served_model: str | None = None
+    system_fingerprint: str | None = None
+
+
 class TriagePrediction(StrictModel):
     """A system's answer plus metadata the harness and cascade need."""
 
@@ -60,6 +83,14 @@ class TriagePrediction(StrictModel):
     confidence: float = Field(ge=0.0, le=1.0)
     route: Route = "student"
     latency_ms: float = Field(ge=0.0)
+    invalid_reason: InvalidReason | None = None
+    call: CallDiagnostics | None = None
+
+    @model_validator(mode="after")
+    def _reason_only_when_invalid(self) -> Self:
+        if self.output is not None and self.invalid_reason is not None:
+            raise ValueError("a valid output has no invalid_reason")
+        return self
 
 
 Split = Literal["train", "dev", "test_frozen"]

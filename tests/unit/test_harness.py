@@ -26,6 +26,7 @@ from triagelm.evaluation.report import (
     MetricName,
     RunOrigin,
     RunReport,
+    SystemInfo,
 )
 from triagelm.retrieval.kb import kb_fingerprint
 from triagelm.schemas import (
@@ -67,7 +68,9 @@ def _run(
     **kwargs: typing.Any,
 ) -> Path:
     options = {"config": _config(tmp_path), "origin": ORIGIN} | kwargs
-    return run_eval(model, system=system, dataset=dataset, **options)
+    retriever = "fake" if options.get("retriever") is not None else None
+    info = SystemInfo(name=system, retriever=retriever)
+    return run_eval(model, system=info, dataset=dataset, **options)
 
 
 def _echo() -> ScriptedTriageModel:

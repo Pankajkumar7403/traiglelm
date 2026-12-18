@@ -11,17 +11,19 @@ import logging
 import os
 import time
 from collections.abc import Callable, Mapping, Sequence
-from typing import Any
+from typing import Any, NamedTuple
 
 from pydantic import BaseModel, Field, ValidationError
 
 from triagelm.config import ChatModelConfig, DecodingSettings, RunSettings
 from triagelm.inference.http import HttpResponse, Transport, urllib_transport
-from triagelm.inference.parse import parse_output
+from triagelm.inference.parse import ParseResult, parse
 from triagelm.inference.prompt import ChatMessage, build_messages
 from triagelm.schemas import (
+    CallDiagnostics,
     PolicySnippet,
     SupportMessage,
+    TokenUsage,
     TrainingExample,
     TriagePrediction,
     output_json_schema,
@@ -39,16 +41,43 @@ class ChatClientError(RuntimeError):
 
 class _Message(BaseModel):
     content: str | None = None  # missing or null (a refusal, a tool-call-only answer): invalid
+    refusal: str | None = None
     reasoning_content: str | None = None  # vLLM's reasoning parser (older field name)
     reasoning: str | None = None  # vLLM's reasoning parser (newer field name)
 
 
 class _Choice(BaseModel):
     message: _Message
+    finish_reason: str | None = None
+
+
+class _Usage(BaseModel):
+    # Optional: usage is a diagnostic, so a server that omits a count must not fail the call.
+    prompt_tokens: int | None = Field(default=None, ge=0)
+    completion_tokens: int | None = Field(default=None, ge=0)
+
+    def tokens(self) -> TokenUsage | None:
+        if self.prompt_tokens is None or self.completion_tokens is None:
+            return None
+        return TokenUsage(
+            prompt_tokens=self.prompt_tokens, completion_tokens=self.completion_tokens
+        )
 
 
 class _Completion(BaseModel):
     choices: list[_Choice] = Field(min_length=1)
+    model: str | None = None
+    system_fingerprint: str | None = None
+    usage: _Usage | None = None
+
+
+class _Exchange(NamedTuple):
+    """A successful call: the completion, the last attempt's latency, and the whole call's cost."""
+
+    completion: _Completion
+    latency_ms: float
+    attempts: int
+    wall_ms: float
 
 
 class ChatModel:
@@ -88,31 +117,59 @@ class ChatModel:
     def run_settings(self) -> RunSettings:
         return self._settings
 
+    @property
+    def few_shots(self) -> tuple[TrainingExample, ...]:
+        """The few-shot examples sent with every request, so a run can hash what was used."""
+        return self._few_shots
+
     def triage(self, msg: SupportMessage, context: list[PolicySnippet]) -> TriagePrediction:
-        messages = build_messages(msg, context, self._few_shots)
-        completion, latency_ms = self._complete(messages)
-        message = completion.choices[0].message
-        raw_text = message.content or ""
-        reasoning = message.reasoning_content or message.reasoning
-        thinking = self._config.decoding.enable_thinking is True
-        if reasoning and not raw_text and not thinking:
-            logger.warning("item %s: answer only in the reasoning field; check the server", msg.id)
-        reasoning_split = message.reasoning_content is not None or message.reasoning is not None
-        expect_reasoning = thinking and not reasoning_split
-        output = parse_output(raw_text, expect_reasoning=expect_reasoning)
+        exchange = self._complete(build_messages(msg, context, self._few_shots))
+        completion = exchange.completion
+        choice = completion.choices[0]
+        raw_text = choice.message.content or ""
+        output, reason = self._interpret(msg.id, choice)
+        usage = completion.usage
         return TriagePrediction(
             output=output,
             raw_text=raw_text,
             confidence=1.0 if output is not None else 0.0,
             route=self._config.route,
-            latency_ms=latency_ms,
+            latency_ms=exchange.latency_ms,
+            invalid_reason=reason,
+            call=CallDiagnostics(
+                finish_reason=choice.finish_reason,
+                refusal=choice.message.refusal,
+                usage=usage.tokens() if usage is not None else None,
+                attempts=exchange.attempts,
+                wall_ms=exchange.wall_ms,
+                served_model=completion.model,
+                system_fingerprint=completion.system_fingerprint,
+            ),
         )
 
-    def _complete(self, messages: Sequence[ChatMessage]) -> tuple[_Completion, float]:
-        """POST with bounded retries; the latency is that of the successful attempt."""
+    def _interpret(self, item_id: str, choice: _Choice) -> ParseResult:
+        """Parse the answer; a refusal or a length cut-off explains an invalid one (ADR-0008)."""
+        message = choice.message
+        raw_text = message.content or ""
+        thinking = self._config.decoding.enable_thinking is True
+        if (message.reasoning_content or message.reasoning) and not raw_text and not thinking:
+            logger.warning("item %s: answer only in the reasoning field; check the server", item_id)
+        reasoning_split = message.reasoning_content is not None or message.reasoning is not None
+        result = parse(raw_text, expect_reasoning=thinking and not reasoning_split)
+        if result.output is not None:
+            return result
+        if (message.refusal and not raw_text.strip()) or choice.finish_reason == "content_filter":
+            return ParseResult(None, "refusal")
+        if choice.finish_reason == "length":
+            return ParseResult(None, "cut_off")
+        return result
+
+    def _complete(self, messages: Sequence[ChatMessage]) -> _Exchange:
+        """POST with bounded retries. Latency is the successful attempt; wall time is all of it."""
         body = json.dumps(self._body | {"messages": [m.model_dump() for m in messages]})
         retries = self._config.max_retries
         failure, cause, retry_after = "", None, None
+        call_start = self._clock()
         for attempt in range(retries + 1):
             if attempt:
                 logger.warning("chat request failed (%s); retry %d/%d", failure, attempt, retries)
@@ -125,9 +182,11 @@ class ChatModel:
             except OSError as err:
                 failure, cause, retry_after = type(err).__name__, err, None
                 continue
-            latency_ms = (self._clock() - start) * 1000.0
+            end = self._clock()
             if 200 <= response.status < 300:
-                return self._parse_envelope(response), latency_ms
+                wall_ms = (end - call_start) * 1000.0
+                completion = self._parse_envelope(response)
+                return _Exchange(completion, (end - start) * 1000.0, attempt + 1, wall_ms)
             failure, cause = f"HTTP {response.status}: {self._preview(response)}", None
             retry_after = response.retry_after_s
             if response.status not in RETRYABLE_STATUSES:

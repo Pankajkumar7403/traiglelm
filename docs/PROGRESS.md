@@ -4,12 +4,16 @@ Newest first. Each entry: date, task ID, what changed, what's next, open questio
 Claude reads the top of this file after context compaction (SessionStart hook).
 
 ## Current focus
-Task: T1.3c Harness CLI (next branch `t1-3c-harness-cli`, off `t1-3b-chat-client`)
-Next step: plan T1.3c (CLI, RunMetadata system fields from `ChatModel.run_settings()` + prompt hashes, invalid-reason
-  counts, checkpoint/resume, manifest check). T1.3d (real runs) needs a GPU + non-Anthropic API key from the human.
+Task: T1.3c2 Harness CLI (next branch `t1-3c2-harness-cli`, off `t1-3c-harness-cli`)
+Next step: plan T1.3c2 (CLI wiring `ChatModel` + `harness.prompted_system`, environment record, per-item checkpoint/resume,
+  retrieval+triage timing, frozen-manifest hash check). T1.3d (real runs) needs a GPU + non-Anthropic API key from the human.
 Blockers: T0.1 CI half needs a GitHub remote + first push (human). T0.4 promotion: human runs the command in docs/plans/T0.4-test-set.md. Default branch renamed `master` -> `main`.
 
 ## Log
+- 2026-12-18 T1.3c1: T1.3c split c1/c2. ADR-0008: `TriagePrediction.invalid_reason` + `CallDiagnostics`; `parse` returns the
+  reason (decode errors never escape). `RunReport` gains invalid counts by reason, `CallSummary` (retries, wall p50/p95,
+  tokens, served models) and `SystemInfo` (prompt hashes via `harness.prompted_system`). 406 tests. Open: a malformed
+  optional field (negative usage, non-string `model`) still fails the call; harden if a real server does it.
 - 2026-12-18 T1.3b: `inference/chat.py` `ChatModel` (OpenAI-compatible; prompt + parser from T1.3a; bounded retries on
   408/429/5xx/OSError; latency of the successful attempt; thinking-aware parsing; key from env, never logged).
   `inference/http.py` stdlib transport (no redirects, Retry-After; loopback-tested). `config.ChatModelConfig`/`RunSettings` +

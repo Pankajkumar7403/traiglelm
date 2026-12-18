@@ -6,14 +6,22 @@ they wrap the `schemas` contracts for the model's side.
 
 from __future__ import annotations
 
-from typing import Literal
+from typing import Literal, Self
 
-from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
 
+from triagelm.config import RunSettings
 from triagelm.evaluation.bootstrap import Estimate
-from triagelm.schemas import TriageOutput, TriagePrediction
+from triagelm.schemas import (
+    InvalidReason,
+    TokenUsage,
+    TriageOutput,
+    TriagePrediction,
+)
 
 MetricName = Literal["json_validity", "intent_macro_f1", "entity_f1", "tool_call_exact_match"]
+# Every invalid output is counted; `unknown` when the system gave no reason (ADR-0008).
+ReasonCount = dict[InvalidReason | Literal["unknown"], int]
 
 
 class _Contract(BaseModel):
@@ -34,6 +42,34 @@ class LatencySummary(_Contract):
 
     p50: float = Field(ge=0.0)
     p95: float = Field(ge=0.0)
+
+
+class CallSummary(_Contract):
+    """Remote-call costs over the items that carry call diagnostics (ADR-0008).
+
+    Percentiles cover only those items; `latency_ms` covers every item. They match in a fully
+    remote run, but differ in a mixed one (a cascade), where they describe different items.
+    """
+
+    items: int = Field(ge=1)
+    served_models: list[str] = Field(default_factory=list)  # distinct; a change shows up here
+    system_fingerprints: list[str] = Field(default_factory=list)
+    retried_items: int = Field(ge=0)
+    wall_p50: float = Field(ge=0.0)  # every attempt plus backoff, unlike `LatencySummary`
+    wall_p95: float = Field(ge=0.0)
+    tokens: TokenUsage | None  # the sum; None unless every one of those items reported usage
+
+
+class SystemInfo(_Contract):
+    """What the system under test was. Optional fields stay None for systems they don't fit."""
+
+    name: str
+    settings: RunSettings | None = None
+    prompt_version: str | None = None
+    prompt_sha256: str | None = None
+    few_shot_sha256: str | None = None
+    prompt_uses_test_derived_rules: bool | None = None  # ADR-0006 disclosure
+    retriever: str | None = None
 
 
 class CodeVersion(_Contract):
@@ -61,8 +97,7 @@ class ItemResult(_Contract):
 class RunMetadata(_Contract):
     """Everything needed to reproduce a run or decide whether two runs are comparable.
 
-    T1.3 adds typed fields for the system (model id, prompt version, decoding) with defaults, so
-    reports written before then still load.
+    `system_info` (T1.3c1) has a default, so reports written before it still load.
     """
 
     run_id: str
@@ -78,11 +113,25 @@ class RunMetadata(_Contract):
     confidence: float = Field(gt=0.0, lt=1.0)
     ci_method: Literal["percentile"] = "percentile"
     started_at: AwareDatetime
+    system_info: SystemInfo | None = None
+
+    @model_validator(mode="after")
+    def _system_info_matches_the_run(self) -> Self:
+        info = self.system_info
+        if info is None:
+            return self
+        if info.name != self.system:
+            raise ValueError(f"system_info names {info.name!r}, not {self.system!r}")
+        if (info.retriever is None) != (self.retrieval_k is None):
+            raise ValueError("system_info.retriever must be set exactly when retrieval_k is")
+        return self
 
 
 class RunReport(_Contract):
-    """`metrics.json`."""
+    """`metrics.json`. Fields after `latency_ms` (T1.3c1) have defaults, so old reports load."""
 
     metadata: RunMetadata
     metrics: HeadlineMetrics
     latency_ms: LatencySummary
+    invalid_reasons: ReasonCount = Field(default_factory=dict)
+    calls: CallSummary | None = None
