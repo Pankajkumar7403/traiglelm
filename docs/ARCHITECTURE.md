@@ -49,7 +49,8 @@ harness compares all of them with the same code.
 
 ## Artifacts and data locations
 - `data/raw` → `data/interim` → `data/processed` (generated; gitignored; versioned via HF Hub).
-- `data/eval/frozen/` holds the human-labelled test set. Read-only; never used for training.
+- `data/eval/frozen/` holds the frozen test sets (`test_v0` is Claude-drafted, ADR-0006). Read-only;
+  never used for training. `data/eval/candidates/` holds their drafts and annotation records.
 - Model checkpoints live on HF Hub, not in git. Experiment tracking: see ADR-0003.
 
 ## Cross-cutting

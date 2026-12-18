@@ -61,13 +61,18 @@ def load_records(path: Path) -> list[EvalRecord]:
     return records
 
 
+def normalise_text(text: str) -> str:
+    """Case-folded, whitespace-collapsed text: the form duplicate and overlap checks compare."""
+    return " ".join(text.casefold().split())
+
+
 def _check_promotable(records: Sequence[EvalRecord], candidates: Path) -> None:
     wrong = [r.message.id for r in records if r.split != "test_frozen"]
     if wrong:
         raise DatasetError(f"{candidates}: records {wrong} are not in split 'test_frozen'")
     first_with_text: dict[str, str] = {}
     for record in records:
-        text = " ".join(record.message.text.casefold().split())
+        text = normalise_text(record.message.text)
         if text in first_with_text:
             raise DatasetError(
                 f"{candidates}: {record.message.id!r} repeats the text of {first_with_text[text]!r}"

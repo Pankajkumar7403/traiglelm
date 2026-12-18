@@ -7,16 +7,21 @@
 | Amazon MASSIVE hi-IN | Hindi/code-mix style seeds | CC BY 4.0: attribution |
 | Hinglish-TOP (Google Research) | Code-mix style seeds | Check repo LICENSE before release |
 | Synthetic (open-weight teacher, ADR-0002) | Training data | Teacher licence must allow training on outputs |
-| Hand-written human set | **Test only** | Yours; frozen in `data/eval/frozen/` |
+| Hand-written human set (`test_v1`+) | **Test only** | Yours; frozen in `data/eval/frozen/` |
+| Claude-drafted set `test_v0` | **Test only** (interim, ADR-0006) | `frontier_draft`; reported as synthetic |
 
 ## Splits
 - Split by **template/seed source**, not by row, so near-duplicates can't cross splits.
 - `train` / `dev` (synthetic + some human) / `test_frozen` (human only, 300-500 examples).
-- Double-label 100 test examples; report inter-annotator agreement.
+  Exception (ADR-0006): `test_v0` is 150 Claude-drafted items, cross-labelled by a second model
+  annotator, until a human-written `test_v1` exists.
+- Double-label 100 test examples; report inter-annotator agreement (for `test_v0`: model-to-model
+  agreement, `data/eval/candidates/test_v0.adjudication.md`, never presented as human).
 
 ## Leakage checks (part of `make eval-smoke`)
 - MinHash Jaccard >= 0.8 between any train item and any frozen test item → fail.
-- The teacher generation pipeline must never read `data/eval/frozen/`.
+- The teacher generation pipeline must never read `data/eval/frozen/` or `data/eval/candidates/`
+  (drafts and copies of test sets).
 - Few-shot examples come only from `train`.
 
 ## Record format

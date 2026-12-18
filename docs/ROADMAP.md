@@ -11,15 +11,15 @@ Status: `[ ]` todo, `[~]` in progress, `[x]` done.
   - [x] **T0.3a Format + loader.** AC: loader and validation tested on fixtures; duplicate IDs raise.
   - [x] **T0.3b Content.** AC: 40-80 docs with provenance (ADR-0005); content tests green.
   - [x] **T0.3c Provenance enforcement** (ADR-0005). `TrainingExample` rejects non-trainable snippets/records and non-`train` splits; `EvalRecord.provenance`; import-linter contracts for `data` and `training`. AC: tests for each rejection; `make imports` enforces the new boundaries.
-- [ ] **T0.4 Human test set v0.** 150 hand-written, labelled messages in `data/eval/frozen/test_v0.jsonl`. AC: all parse as `EvalRecord`.
+- [~] **T0.4 Test set v0** (ADR-0006: Claude-drafted, model cross-labelled; a human-written `test_v1` supersedes it). 150 labelled messages in `data/eval/frozen/test_v0.jsonl`. AC: all parse as `EvalRecord`.
   - [x] **T0.4a Test-set tooling.** `data/test_set.py`: strict JSONL loader, write-once promotion into `frozen/` (human runs it), Cohen's kappa. AC: tests with hand-computed kappa; promotion refuses overwrite and non-`test_frozen` records.
-  - [ ] **T0.4b Content.** ADR-0006 on authorship (specs say human-written; the human delegated it); 150 candidates; independent blind second labelling; adjudication log. AC: all parse as `EvalRecord`; kappa reported.
+  - [x] **T0.4b Content.** ADR-0006 on authorship (specs say human-written; the human delegated it); 150 candidates; independent blind second labelling; adjudication log. AC: all parse as `EvalRecord`; kappa reported.
 
 ## M1: Baselines and eval harness (week 2)
 - [ ] **T1.1 Metrics module.** Intent F1, entity F1, tool-call EM, JSON validity, bootstrap CI. AC: unit tests with hand-computed expected values.
 - [ ] **T1.2 Eval harness.** Runs any `TriageModel` over a dataset; writes `reports/<run_id>/metrics.json` + per-item predictions. AC: works with `FakeTriageModel`; run metadata includes a KB content fingerprint (ADR-0005).
 - [ ] **T1.3 Prompted baselines.** Base Qwen3 and frontier `TriageModel` implementations. AC: baseline table in `reports/`; few-shot examples drawn only from `train` records through one checked helper (test).
-- [ ] **T1.4 Error analysis.** Read ~100 outputs; write `docs/failure_modes.md`. AC: taxonomy with counts.
+- [ ] **T1.4 Error analysis.** Read ~100 outputs; write `docs/failure_modes.md`. Add a slice sidecar for the test set (script, code-mix bucket, typos; EVAL_SPEC slices). AC: taxonomy with counts.
 
 ## M2: Data pipeline (week 3)
 - [ ] **T2.1 Teacher generation** (open-weight teacher, ADR-0002). AC: deterministic with seed; writes MANIFEST; seeds and few-shots come only from `train` records with trainable provenance (test).
@@ -38,7 +38,7 @@ Status: `[ ]` todo, `[~]` in progress, `[x]` done.
 
 ## M5: Judge (week 6)
 - [ ] **T5.1 Label 150 replies.** **T5.2 Binary judge + calibration.** AC: TPR/TNR on held-out labels.
-- [ ] **T5.3 Grow frozen test set to 300-500.**
+- [ ] **T5.3 Grow frozen test set to 300-500.** Human-written `test_v1` (ADR-0006), 100 items double-labelled by people; supersedes `test_v0` as the headline set.
 
 ## M6: Ablations and stats (week 7)
 - [ ] **T6.1 4B ablation**, optional DPO. **T6.2 Slices + significance tests.**

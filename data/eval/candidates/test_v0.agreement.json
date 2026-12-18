@@ -1,0 +1,50 @@
+{
+  "round1": {
+    "intent": {
+      "agreement": 0.98,
+      "kappa": 0.979
+    },
+    "urgency": {
+      "agreement": 0.94,
+      "kappa": 0.906
+    },
+    "language": {
+      "agreement": 0.993,
+      "kappa": 0.99
+    },
+    "tool": {
+      "agreement": 0.993,
+      "kappa": 0.992
+    },
+    "tool_args": {
+      "exact_match": 1.0
+    },
+    "entities": {
+      "exact_match": 0.92
+    }
+  },
+  "round2": {
+    "intent": {
+      "agreement": 1.0,
+      "kappa": 1.0
+    },
+    "urgency": {
+      "agreement": 0.953,
+      "kappa": 0.926
+    },
+    "language": {
+      "agreement": 1.0,
+      "kappa": 1.0
+    },
+    "tool": {
+      "agreement": 0.967,
+      "kappa": 0.958
+    },
+    "tool_args": {
+      "exact_match": 0.993
+    },
+    "entities": {
+      "exact_match": 0.98
+    }
+  }
+}

@@ -4,11 +4,15 @@ Newest first. Each entry: date, task ID, what changed, what's next, open questio
 Claude reads the top of this file after context compaction (SessionStart hook).
 
 ## Current focus
-Task: T0.4b Test set v0 content (branch `t0-4-test-set`)
-Next step: ADR-0006 on test-set authorship first: specs say human-written, the human delegated the work (open decision)
-Blockers: T0.1 CI half needs a GitHub remote + first push (human). Default branch renamed `master` -> `main`.
+Task: T1.1 Metrics module (next branch `t1-1-metrics`)
+Next step: plan T1.1 (intent macro-F1, entity F1, tool-call EM, JSON validity, bootstrap CI; pure Python)
+Blockers: T0.1 CI half needs a GitHub remote + first push (human). T0.4 promotion: human runs the command in docs/plans/T0.4-test-set.md. Default branch renamed `master` -> `main`.
 
 ## Log
+- 2026-12-17 T0.4b: ADR-0006 (test_v0 is Claude-drafted, model cross-labelled, `frontier_draft`; human `test_v1` later).
+  150 candidates; two blind model-to-model rounds (r1 kappa intent 0.98 / urgency 0.91 / lang 0.99 / tool 0.99, 22 adjudicated;
+  review found TAXONOMY-example leakage -> 30 rewrites + overlap test; r2 1.00 / 0.93 / 1.00 / 0.96, 14 adjudicated).
+  Raw labels committed, figures re-derived by tests; TAXONOMY rules 6-7 + urgency notes. 163 tests.
 - 2026-12-17 T0.4a: `data/test_set.py` (strict JSONL loader with file:line errors; write-once `promote_to_frozen` that
   requires `test_frozen` records and unique texts, writes canonical lines + manifest atomically, returns SHA-256;
   `python -m` command refuses without an interactive terminal + typed confirmation) and `data/agreement.py`

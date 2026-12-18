@@ -2,7 +2,7 @@
 
 ## Problem
 Indian support teams (fintech, e-commerce, telecom) receive messages like
-"refund abhi tak nahi aaya, order 4521, bahut late ho gaya". Agents must work out the intent,
+"refund abhi tak nahi aaya, order 6650, bahut late ho gaya". Agents must work out the intent,
 entities, urgency and next action. Frontier APIs do this well but are costly at volume, add
 latency, and send customer data abroad.
 
@@ -40,5 +40,6 @@ Voice, multi-turn conversations, real customer data, billing/auth/multi-tenant S
 Free Colab/Kaggle T4, about $50-100 total budget, solo, 10 weeks at 15-20 hrs/week.
 
 ## Risks
-Synthetic-data bias → lead with the human test set. Leakage → MinHash checks in CI.
+Synthetic-data bias → lead with the human test set (interim `test_v0` is Claude-drafted, see
+ADR-0006; human claims wait for `test_v1`). Leakage → MinHash checks in CI.
 Licence issues → ADR-0002.

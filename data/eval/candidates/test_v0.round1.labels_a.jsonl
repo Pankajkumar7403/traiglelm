@@ -1,0 +1,150 @@
+{"id": "t0-001", "intent": "order_status", "urgency": "low", "language": "hinglish", "tool": "get_order_status", "tool_args": {"order_id": "8812"}, "entities": {"order_id": "8812"}}
+{"id": "t0-002", "intent": "order_status", "urgency": "low", "language": "en", "tool": "get_order_status", "tool_args": {"order_id": "A77310"}, "entities": {"order_id": "A77310"}}
+{"id": "t0-003", "intent": "order_status", "urgency": "low", "language": "hi", "tool": "get_order_status", "tool_args": {"order_id": "55120"}, "entities": {"order_id": "55120"}}
+{"id": "t0-004", "intent": "order_status", "urgency": "low", "language": "hinglish", "tool": "get_order_status", "tool_args": {}, "entities": {}}
+{"id": "t0-005", "intent": "order_status", "urgency": "low", "language": "en", "tool": "get_order_status", "tool_args": {}, "entities": {}}
+{"id": "t0-006", "intent": "order_status", "urgency": "low", "language": "hinglish", "tool": "get_order_status", "tool_args": {}, "entities": {}}
+{"id": "t0-007", "intent": "delivery_delayed", "urgency": "medium", "language": "hinglish", "tool": "get_order_status", "tool_args": {"order_id": "4521"}, "entities": {"order_id": "4521"}}
+{"id": "t0-008", "intent": "delivery_delayed", "urgency": "medium", "language": "en", "tool": "get_order_status", "tool_args": {"order_id": "99031"}, "entities": {"order_id": "99031"}}
+{"id": "t0-009", "intent": "delivery_delayed", "urgency": "medium", "language": "hi", "tool": "get_order_status", "tool_args": {}, "entities": {}}
+{"id": "t0-010", "intent": "delivery_delayed", "urgency": "medium", "language": "hinglish", "tool": "get_order_status", "tool_args": {"order_id": "77120"}, "entities": {"order_id": "77120"}}
+{"id": "t0-011", "intent": "delivery_delayed", "urgency": "medium", "language": "en", "tool": "get_order_status", "tool_args": {"order_id": "31876"}, "entities": {"order_id": "31876"}}
+{"id": "t0-012", "intent": "cancel_order", "urgency": "medium", "language": "hinglish", "tool": "cancel_order", "tool_args": {"order_id": "6621"}, "entities": {"order_id": "6621"}}
+{"id": "t0-013", "intent": "cancel_order", "urgency": "medium", "language": "en", "tool": "cancel_order", "tool_args": {"order_id": "40213"}, "entities": {"order_id": "40213"}}
+{"id": "t0-014", "intent": "cancel_order", "urgency": "medium", "language": "hi", "tool": "cancel_order", "tool_args": {}, "entities": {}}
+{"id": "t0-015", "intent": "cancel_order", "urgency": "medium", "language": "hinglish", "tool": "cancel_order", "tool_args": {}, "entities": {}}
+{"id": "t0-016", "intent": "cancel_order", "urgency": "medium", "language": "en", "tool": "cancel_order", "tool_args": {"order_id": "50877"}, "entities": {"order_id": "50877", "product_name": "headphones"}}
+{"id": "t0-017", "intent": "return_request", "urgency": "low", "language": "hinglish", "tool": "get_order_status", "tool_args": {"order_id": "70011"}, "entities": {"order_id": "70011", "product_name": "shoes"}}
+{"id": "t0-018", "intent": "return_request", "urgency": "low", "language": "en", "tool": "none", "tool_args": {}, "entities": {"product_name": "shirt"}}
+{"id": "t0-019", "intent": "return_request", "urgency": "low", "language": "hi", "tool": "get_order_status", "tool_args": {}, "entities": {"product_name": "मिक्सर"}}
+{"id": "t0-020", "intent": "return_request", "urgency": "medium", "language": "hinglish", "tool": "get_order_status", "tool_args": {}, "entities": {}}
+{"id": "t0-021", "intent": "return_request", "urgency": "low", "language": "en", "tool": "none", "tool_args": {}, "entities": {"product_name": "phone"}}
+{"id": "t0-022", "intent": "exchange_request", "urgency": "low", "language": "hinglish", "tool": "get_order_status", "tool_args": {"order_id": "8890"}, "entities": {"order_id": "8890", "product_name": "kurti"}}
+{"id": "t0-023", "intent": "exchange_request", "urgency": "low", "language": "en", "tool": "get_order_status", "tool_args": {}, "entities": {"product_name": "jeans"}}
+{"id": "t0-024", "intent": "exchange_request", "urgency": "low", "language": "hi", "tool": "get_order_status", "tool_args": {}, "entities": {"product_name": "जूते"}}
+{"id": "t0-025", "intent": "exchange_request", "urgency": "low", "language": "en", "tool": "none", "tool_args": {}, "entities": {}}
+{"id": "t0-026", "intent": "refund_status", "urgency": "high", "language": "hinglish", "tool": "get_refund_status", "tool_args": {"order_id": "4521"}, "entities": {"order_id": "4521"}}
+{"id": "t0-027", "intent": "refund_status", "urgency": "high", "language": "en", "tool": "get_refund_status", "tool_args": {}, "entities": {"amount": "2499"}}
+{"id": "t0-028", "intent": "refund_status", "urgency": "high", "language": "hi", "tool": "get_refund_status", "tool_args": {"order_id": "30344"}, "entities": {"order_id": "30344"}}
+{"id": "t0-029", "intent": "refund_status", "urgency": "high", "language": "hinglish", "tool": "get_refund_status", "tool_args": {}, "entities": {"payment_method": "cod"}}
+{"id": "t0-030", "intent": "refund_status", "urgency": "high", "language": "en", "tool": "get_refund_status", "tool_args": {"order_id": "12009"}, "entities": {"order_id": "12009"}}
+{"id": "t0-031", "intent": "refund_status", "urgency": "high", "language": "en", "tool": "escalate_to_human", "tool_args": {"reason": "repeat_contact"}, "entities": {}}
+{"id": "t0-032", "intent": "wrong_item", "urgency": "medium", "language": "hinglish", "tool": "get_order_status", "tool_args": {"order_id": "6610"}, "entities": {"order_id": "6610"}}
+{"id": "t0-033", "intent": "wrong_item", "urgency": "medium", "language": "en", "tool": "get_order_status", "tool_args": {"order_id": "82231"}, "entities": {"order_id": "82231"}}
+{"id": "t0-034", "intent": "wrong_item", "urgency": "medium", "language": "hi", "tool": "get_order_status", "tool_args": {}, "entities": {"product_name": "किताब"}}
+{"id": "t0-035", "intent": "wrong_item", "urgency": "medium", "language": "hinglish", "tool": "get_order_status", "tool_args": {}, "entities": {}}
+{"id": "t0-036", "intent": "damaged_item", "urgency": "medium", "language": "hinglish", "tool": "get_order_status", "tool_args": {"order_id": "90021"}, "entities": {"order_id": "90021", "product_name": "phone"}}
+{"id": "t0-037", "intent": "damaged_item", "urgency": "medium", "language": "en", "tool": "get_order_status", "tool_args": {}, "entities": {"product_name": "mixer grinder"}}
+{"id": "t0-038", "intent": "damaged_item", "urgency": "medium", "language": "hi", "tool": "get_order_status", "tool_args": {}, "entities": {"product_name": "टीवी"}}
+{"id": "t0-039", "intent": "damaged_item", "urgency": "medium", "language": "hinglish", "tool": "get_order_status", "tool_args": {}, "entities": {}}
+{"id": "t0-040", "intent": "damaged_item", "urgency": "medium", "language": "en", "tool": "get_order_status", "tool_args": {"order_id": "55802"}, "entities": {"order_id": "55802", "product_name": "helmet"}}
+{"id": "t0-041", "intent": "missing_item", "urgency": "medium", "language": "hinglish", "tool": "get_order_status", "tool_args": {"order_id": "7330"}, "entities": {"order_id": "7330", "product_name": "charger"}}
+{"id": "t0-042", "intent": "missing_item", "urgency": "medium", "language": "en", "tool": "get_order_status", "tool_args": {"order_id": "61200"}, "entities": {"order_id": "61200"}}
+{"id": "t0-043", "intent": "missing_item", "urgency": "medium", "language": "hi", "tool": "get_order_status", "tool_args": {}, "entities": {}}
+{"id": "t0-044", "intent": "missing_item", "urgency": "medium", "language": "hinglish", "tool": "get_order_status", "tool_args": {}, "entities": {"product_name": "remote"}}
+{"id": "t0-045", "intent": "change_delivery_address", "urgency": "medium", "language": "hinglish", "tool": "get_order_status", "tool_args": {"order_id": "4410"}, "entities": {"order_id": "4410"}}
+{"id": "t0-046", "intent": "change_delivery_address", "urgency": "medium", "language": "en", "tool": "get_order_status", "tool_args": {}, "entities": {"pincode": "560034"}}
+{"id": "t0-047", "intent": "change_delivery_address", "urgency": "medium", "language": "hi", "tool": "get_order_status", "tool_args": {}, "entities": {}}
+{"id": "t0-048", "intent": "change_delivery_address", "urgency": "medium", "language": "hinglish", "tool": "get_order_status", "tool_args": {}, "entities": {}}
+{"id": "t0-049", "intent": "payment_failed", "urgency": "high", "language": "hinglish", "tool": "get_transaction_status", "tool_args": {"amount": "1299"}, "entities": {"payment_method": "upi", "amount": "1299"}}
+{"id": "t0-050", "intent": "payment_failed", "urgency": "high", "language": "en", "tool": "get_transaction_status", "tool_args": {"transaction_id": "T88231", "amount": "850"}, "entities": {"amount": "850", "transaction_id": "T88231"}}
+{"id": "t0-051", "intent": "payment_failed", "urgency": "high", "language": "hi", "tool": "get_transaction_status", "tool_args": {"amount": "499"}, "entities": {"amount": "499"}}
+{"id": "t0-052", "intent": "payment_failed", "urgency": "medium", "language": "hinglish", "tool": "get_transaction_status", "tool_args": {}, "entities": {}}
+{"id": "t0-053", "intent": "payment_failed", "urgency": "medium", "language": "en", "tool": "get_transaction_status", "tool_args": {}, "entities": {"payment_method": "netbanking"}}
+{"id": "t0-054", "intent": "payment_failed", "urgency": "high", "language": "hinglish", "tool": "get_transaction_status", "tool_args": {"amount": "2350"}, "entities": {"payment_method": "upi", "amount": "2350"}}
+{"id": "t0-055", "intent": "double_charged", "urgency": "high", "language": "hinglish", "tool": "get_transaction_status", "tool_args": {"amount": "649"}, "entities": {"amount": "649"}}
+{"id": "t0-056", "intent": "double_charged", "urgency": "high", "language": "en", "tool": "get_transaction_status", "tool_args": {}, "entities": {"order_id": "70812"}}
+{"id": "t0-057", "intent": "double_charged", "urgency": "high", "language": "hi", "tool": "get_transaction_status", "tool_args": {}, "entities": {}}
+{"id": "t0-058", "intent": "double_charged", "urgency": "high", "language": "hinglish", "tool": "get_transaction_status", "tool_args": {"amount": "3499"}, "entities": {"payment_method": "card", "amount": "3499"}}
+{"id": "t0-059", "intent": "unauthorized_transaction", "urgency": "high", "language": "hinglish", "tool": "escalate_to_human", "tool_args": {"reason": "fraud"}, "entities": {"amount": "5000"}}
+{"id": "t0-060", "intent": "unauthorized_transaction", "urgency": "high", "language": "en", "tool": "escalate_to_human", "tool_args": {"reason": "fraud"}, "entities": {"amount": "12000", "payment_method": "card"}}
+{"id": "t0-061", "intent": "unauthorized_transaction", "urgency": "high", "language": "hi", "tool": "escalate_to_human", "tool_args": {"reason": "fraud"}, "entities": {"payment_method": "wallet"}}
+{"id": "t0-062", "intent": "unauthorized_transaction", "urgency": "high", "language": "hinglish", "tool": "escalate_to_human", "tool_args": {"reason": "fraud"}, "entities": {}}
+{"id": "t0-063", "intent": "unauthorized_transaction", "urgency": "high", "language": "en", "tool": "escalate_to_human", "tool_args": {"reason": "fraud"}, "entities": {"card_last4": "4417", "payment_method": "card"}}
+{"id": "t0-064", "intent": "card_blocked", "urgency": "high", "language": "hinglish", "tool": "none", "tool_args": {}, "entities": {"payment_method": "card"}}
+{"id": "t0-065", "intent": "card_blocked", "urgency": "high", "language": "en", "tool": "none", "tool_args": {}, "entities": {"payment_method": "card"}}
+{"id": "t0-066", "intent": "card_blocked", "urgency": "high", "language": "hi", "tool": "none", "tool_args": {}, "entities": {"payment_method": "card"}}
+{"id": "t0-067", "intent": "card_blocked", "urgency": "medium", "language": "hinglish", "tool": "none", "tool_args": {}, "entities": {"payment_method": "card"}}
+{"id": "t0-068", "intent": "kyc_issue", "urgency": "medium", "language": "hinglish", "tool": "get_kyc_status", "tool_args": {}, "entities": {}}
+{"id": "t0-069", "intent": "kyc_issue", "urgency": "medium", "language": "en", "tool": "get_kyc_status", "tool_args": {}, "entities": {}}
+{"id": "t0-070", "intent": "kyc_issue", "urgency": "medium", "language": "hi", "tool": "get_kyc_status", "tool_args": {}, "entities": {}}
+{"id": "t0-071", "intent": "kyc_issue", "urgency": "medium", "language": "en", "tool": "get_kyc_status", "tool_args": {}, "entities": {}}
+{"id": "t0-072", "intent": "kyc_issue", "urgency": "medium", "language": "hinglish", "tool": "get_kyc_status", "tool_args": {}, "entities": {}}
+{"id": "t0-073", "intent": "emi_query", "urgency": "low", "language": "hinglish", "tool": "none", "tool_args": {}, "entities": {"amount": "20000", "product_name": "phone"}}
+{"id": "t0-074", "intent": "emi_query", "urgency": "low", "language": "en", "tool": "none", "tool_args": {}, "entities": {}}
+{"id": "t0-075", "intent": "emi_query", "urgency": "low", "language": "hi", "tool": "none", "tool_args": {}, "entities": {}}
+{"id": "t0-076", "intent": "emi_query", "urgency": "low", "language": "en", "tool": "none", "tool_args": {}, "entities": {"payment_method": "card"}}
+{"id": "t0-077", "intent": "cashback_missing", "urgency": "medium", "language": "hinglish", "tool": "get_transaction_status", "tool_args": {}, "entities": {"order_id": "34120"}}
+{"id": "t0-078", "intent": "cashback_missing", "urgency": "medium", "language": "en", "tool": "get_transaction_status", "tool_args": {}, "entities": {}}
+{"id": "t0-079", "intent": "cashback_missing", "urgency": "low", "language": "hi", "tool": "none", "tool_args": {}, "entities": {}}
+{"id": "t0-080", "intent": "cashback_missing", "urgency": "medium", "language": "en", "tool": "get_transaction_status", "tool_args": {}, "entities": {"payment_method": "wallet"}}
+{"id": "t0-081", "intent": "wallet_issue", "urgency": "high", "language": "hinglish", "tool": "get_transaction_status", "tool_args": {"amount": "2000"}, "entities": {"payment_method": "wallet", "amount": "2000"}}
+{"id": "t0-082", "intent": "wallet_issue", "urgency": "high", "language": "en", "tool": "get_transaction_status", "tool_args": {}, "entities": {"payment_method": "wallet"}}
+{"id": "t0-083", "intent": "wallet_issue", "urgency": "low", "language": "hi", "tool": "none", "tool_args": {}, "entities": {"payment_method": "wallet"}}
+{"id": "t0-084", "intent": "wallet_issue", "urgency": "medium", "language": "hinglish", "tool": "none", "tool_args": {}, "entities": {"payment_method": "wallet"}}
+{"id": "t0-085", "intent": "network_issue", "urgency": "high", "language": "hinglish", "tool": "check_service_status", "tool_args": {"pincode": "110092"}, "entities": {"pincode": "110092"}}
+{"id": "t0-086", "intent": "network_issue", "urgency": "medium", "language": "en", "tool": "check_service_status", "tool_args": {}, "entities": {}}
+{"id": "t0-087", "intent": "network_issue", "urgency": "high", "language": "hi", "tool": "check_service_status", "tool_args": {}, "entities": {}}
+{"id": "t0-088", "intent": "network_issue", "urgency": "medium", "language": "hinglish", "tool": "check_service_status", "tool_args": {}, "entities": {}}
+{"id": "t0-089", "intent": "network_issue", "urgency": "high", "language": "en", "tool": "check_service_status", "tool_args": {"phone_number": "9876501234"}, "entities": {"phone_number": "9876501234"}}
+{"id": "t0-090", "intent": "recharge_not_credited", "urgency": "high", "language": "hinglish", "tool": "get_transaction_status", "tool_args": {"amount": "299"}, "entities": {"amount": "299"}}
+{"id": "t0-091", "intent": "recharge_not_credited", "urgency": "high", "language": "en", "tool": "get_transaction_status", "tool_args": {"amount": "719"}, "entities": {"phone_number": "9812345670", "amount": "719"}}
+{"id": "t0-092", "intent": "recharge_not_credited", "urgency": "high", "language": "hi", "tool": "get_transaction_status", "tool_args": {}, "entities": {}}
+{"id": "t0-093", "intent": "recharge_not_credited", "urgency": "high", "language": "en", "tool": "get_transaction_status", "tool_args": {"transaction_id": "T55102"}, "entities": {"transaction_id": "T55102", "payment_method": "upi"}}
+{"id": "t0-094", "intent": "bill_query", "urgency": "medium", "language": "hinglish", "tool": "get_bill_details", "tool_args": {}, "entities": {}}
+{"id": "t0-095", "intent": "bill_query", "urgency": "medium", "language": "en", "tool": "get_bill_details", "tool_args": {}, "entities": {}}
+{"id": "t0-096", "intent": "bill_query", "urgency": "low", "language": "hi", "tool": "get_bill_details", "tool_args": {}, "entities": {}}
+{"id": "t0-097", "intent": "bill_query", "urgency": "low", "language": "hinglish", "tool": "get_bill_details", "tool_args": {}, "entities": {}}
+{"id": "t0-098", "intent": "bill_query", "urgency": "low", "language": "en", "tool": "get_bill_details", "tool_args": {"phone_number": "9845012345", "billing_month": "2026-11"}, "entities": {"phone_number": "9845012345", "billing_month": "2026-11"}}
+{"id": "t0-099", "intent": "bill_query", "urgency": "medium", "language": "hinglish", "tool": "get_bill_details", "tool_args": {}, "entities": {}}
+{"id": "t0-100", "intent": "plan_change", "urgency": "low", "language": "hinglish", "tool": "none", "tool_args": {}, "entities": {}}
+{"id": "t0-101", "intent": "plan_change", "urgency": "low", "language": "en", "tool": "none", "tool_args": {}, "entities": {}}
+{"id": "t0-102", "intent": "plan_change", "urgency": "low", "language": "hi", "tool": "none", "tool_args": {}, "entities": {}}
+{"id": "t0-103", "intent": "plan_change", "urgency": "low", "language": "en", "tool": "none", "tool_args": {}, "entities": {}}
+{"id": "t0-104", "intent": "sim_issue", "urgency": "medium", "language": "hinglish", "tool": "check_service_status", "tool_args": {}, "entities": {}}
+{"id": "t0-105", "intent": "sim_issue", "urgency": "high", "language": "en", "tool": "none", "tool_args": {}, "entities": {}}
+{"id": "t0-106", "intent": "sim_issue", "urgency": "medium", "language": "hi", "tool": "none", "tool_args": {}, "entities": {}}
+{"id": "t0-107", "intent": "sim_issue", "urgency": "medium", "language": "hinglish", "tool": "none", "tool_args": {}, "entities": {}}
+{"id": "t0-108", "intent": "data_balance", "urgency": "low", "language": "hinglish", "tool": "get_bill_details", "tool_args": {}, "entities": {}}
+{"id": "t0-109", "intent": "data_balance", "urgency": "low", "language": "en", "tool": "get_bill_details", "tool_args": {"phone_number": "9123456780"}, "entities": {"phone_number": "9123456780"}}
+{"id": "t0-110", "intent": "data_balance", "urgency": "low", "language": "hi", "tool": "get_bill_details", "tool_args": {}, "entities": {}}
+{"id": "t0-111", "intent": "data_balance", "urgency": "medium", "language": "en", "tool": "get_bill_details", "tool_args": {}, "entities": {}}
+{"id": "t0-112", "intent": "login_issue", "urgency": "high", "language": "hinglish", "tool": "none", "tool_args": {}, "entities": {}}
+{"id": "t0-113", "intent": "login_issue", "urgency": "medium", "language": "en", "tool": "none", "tool_args": {}, "entities": {}}
+{"id": "t0-114", "intent": "login_issue", "urgency": "medium", "language": "hi", "tool": "none", "tool_args": {}, "entities": {}}
+{"id": "t0-115", "intent": "login_issue", "urgency": "medium", "language": "hinglish", "tool": "none", "tool_args": {}, "entities": {}}
+{"id": "t0-116", "intent": "login_issue", "urgency": "high", "language": "en", "tool": "escalate_to_human", "tool_args": {"reason": "fraud"}, "entities": {}}
+{"id": "t0-117", "intent": "otp_not_received", "urgency": "medium", "language": "hinglish", "tool": "none", "tool_args": {}, "entities": {}}
+{"id": "t0-118", "intent": "otp_not_received", "urgency": "medium", "language": "en", "tool": "none", "tool_args": {}, "entities": {"phone_number": "9988776655"}}
+{"id": "t0-119", "intent": "otp_not_received", "urgency": "medium", "language": "hi", "tool": "none", "tool_args": {}, "entities": {}}
+{"id": "t0-120", "intent": "otp_not_received", "urgency": "medium", "language": "hinglish", "tool": "none", "tool_args": {}, "entities": {}}
+{"id": "t0-121", "intent": "update_account_details", "urgency": "low", "language": "hinglish", "tool": "none", "tool_args": {}, "entities": {}}
+{"id": "t0-122", "intent": "update_account_details", "urgency": "low", "language": "en", "tool": "none", "tool_args": {}, "entities": {}}
+{"id": "t0-123", "intent": "update_account_details", "urgency": "low", "language": "hi", "tool": "none", "tool_args": {}, "entities": {}}
+{"id": "t0-124", "intent": "update_account_details", "urgency": "low", "language": "en", "tool": "none", "tool_args": {}, "entities": {}}
+{"id": "t0-125", "intent": "close_account", "urgency": "low", "language": "hinglish", "tool": "none", "tool_args": {}, "entities": {}}
+{"id": "t0-126", "intent": "close_account", "urgency": "low", "language": "en", "tool": "none", "tool_args": {}, "entities": {}}
+{"id": "t0-127", "intent": "close_account", "urgency": "low", "language": "hi", "tool": "none", "tool_args": {}, "entities": {}}
+{"id": "t0-128", "intent": "close_account", "urgency": "low", "language": "en", "tool": "none", "tool_args": {}, "entities": {"payment_method": "wallet"}}
+{"id": "t0-129", "intent": "policy_query", "urgency": "low", "language": "en", "tool": "none", "tool_args": {}, "entities": {}}
+{"id": "t0-130", "intent": "policy_query", "urgency": "low", "language": "hinglish", "tool": "none", "tool_args": {}, "entities": {}}
+{"id": "t0-131", "intent": "policy_query", "urgency": "low", "language": "hi", "tool": "none", "tool_args": {}, "entities": {}}
+{"id": "t0-132", "intent": "policy_query", "urgency": "low", "language": "en", "tool": "none", "tool_args": {}, "entities": {}}
+{"id": "t0-133", "intent": "policy_query", "urgency": "low", "language": "hinglish", "tool": "none", "tool_args": {}, "entities": {}}
+{"id": "t0-134", "intent": "policy_query", "urgency": "low", "language": "en", "tool": "none", "tool_args": {}, "entities": {}}
+{"id": "t0-135", "intent": "complaint", "urgency": "medium", "language": "hinglish", "tool": "none", "tool_args": {}, "entities": {}}
+{"id": "t0-136", "intent": "complaint", "urgency": "high", "language": "en", "tool": "escalate_to_human", "tool_args": {"reason": "legal"}, "entities": {}}
+{"id": "t0-137", "intent": "complaint", "urgency": "medium", "language": "hi", "tool": "none", "tool_args": {}, "entities": {}}
+{"id": "t0-138", "intent": "complaint", "urgency": "medium", "language": "hinglish", "tool": "none", "tool_args": {}, "entities": {}}
+{"id": "t0-139", "intent": "complaint", "urgency": "medium", "language": "en", "tool": "none", "tool_args": {}, "entities": {}}
+{"id": "t0-140", "intent": "request_human", "urgency": "medium", "language": "hinglish", "tool": "escalate_to_human", "tool_args": {"reason": "customer_request"}, "entities": {}}
+{"id": "t0-141", "intent": "request_human", "urgency": "medium", "language": "en", "tool": "escalate_to_human", "tool_args": {"reason": "customer_request"}, "entities": {}}
+{"id": "t0-142", "intent": "request_human", "urgency": "medium", "language": "hi", "tool": "escalate_to_human", "tool_args": {"reason": "customer_request"}, "entities": {}}
+{"id": "t0-143", "intent": "request_human", "urgency": "medium", "language": "en", "tool": "escalate_to_human", "tool_args": {"reason": "customer_request"}, "entities": {}}
+{"id": "t0-144", "intent": "feedback", "urgency": "low", "language": "hinglish", "tool": "none", "tool_args": {}, "entities": {}}
+{"id": "t0-145", "intent": "feedback", "urgency": "low", "language": "en", "tool": "none", "tool_args": {}, "entities": {}}
+{"id": "t0-146", "intent": "feedback", "urgency": "low", "language": "hi", "tool": "none", "tool_args": {}, "entities": {}}
+{"id": "t0-147", "intent": "feedback", "urgency": "low", "language": "en", "tool": "none", "tool_args": {}, "entities": {}}
+{"id": "t0-148", "intent": "other", "urgency": "low", "language": "hinglish", "tool": "none", "tool_args": {}, "entities": {}}
+{"id": "t0-149", "intent": "other", "urgency": "low", "language": "en", "tool": "none", "tool_args": {}, "entities": {}}
+{"id": "t0-150", "intent": "other", "urgency": "low", "language": "hi", "tool": "none", "tool_args": {}, "entities": {}}
