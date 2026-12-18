@@ -4,11 +4,16 @@ Newest first. Each entry: date, task ID, what changed, what's next, open questio
 Claude reads the top of this file after context compaction (SessionStart hook).
 
 ## Current focus
-Task: T1.1 Metrics module (next branch `t1-1-metrics`)
-Next step: plan T1.1 (intent macro-F1, entity F1, tool-call EM, JSON validity, bootstrap CI; pure Python)
+Task: T1.2 Eval harness (next branch `t1-2-harness`, off `t1-1-metrics`)
+Next step: plan T1.2 (runs any `TriageModel` on an `EvalRecord` file; KB fingerprint; T1.1 metrics + CIs;
+  from the T1.1 audit: a paired `metric_ci` helper, run metadata in `metrics.json` (Pydantic), validity beside F1, BCa for macro-F1?)
 Blockers: T0.1 CI half needs a GitHub remote + first push (human). T0.4 promotion: human runs the command in docs/plans/T0.4-test-set.md. Default branch renamed `master` -> `main`.
 
 ## Log
+- 2026-12-18 T1.1: ADR-0007 pins metric edge cases (invalid outputs, intent set, empty entities, None args,
+  normalisation, percentile method). `evaluation/metrics.py` (validity, intent macro-F1, entity micro-F1, tool EM),
+  `normalise.py`, `bootstrap.py` (seeded percentile CI -> `Estimate`), pure Python. Hand-computed tests; review fixes (Devanagari digits,
+  hedged amounts, q range, invalid-vs-wrong and macro-F1 CI skew recorded in ADR). 217 tests, 100% cov.
 - 2026-12-17 T0.4b: ADR-0006 (test_v0 is Claude-drafted, model cross-labelled, `frontier_draft`; human `test_v1` later).
   150 candidates; two blind model-to-model rounds (r1 kappa intent 0.98 / urgency 0.91 / lang 0.99 / tool 0.99, 22 adjudicated;
   review found TAXONOMY-example leakage -> 30 rewrites + overlap test; r2 1.00 / 0.93 / 1.00 / 0.96, 14 adjudicated).

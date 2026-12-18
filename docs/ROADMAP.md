@@ -16,7 +16,7 @@ Status: `[ ]` todo, `[~]` in progress, `[x]` done.
   - [x] **T0.4b Content.** ADR-0006 on authorship (specs say human-written; the human delegated it); 150 candidates; independent blind second labelling; adjudication log. AC: all parse as `EvalRecord`; kappa reported.
 
 ## M1: Baselines and eval harness (week 2)
-- [ ] **T1.1 Metrics module.** Intent F1, entity F1, tool-call EM, JSON validity, bootstrap CI. AC: unit tests with hand-computed expected values.
+- [x] **T1.1 Metrics module.** (ADR-0007) Intent F1, entity F1, tool-call EM, JSON validity, bootstrap CI. AC: unit tests with hand-computed expected values.
 - [ ] **T1.2 Eval harness.** Runs any `TriageModel` over a dataset; writes `reports/<run_id>/metrics.json` + per-item predictions. AC: works with `FakeTriageModel`; run metadata includes a KB content fingerprint (ADR-0005).
 - [ ] **T1.3 Prompted baselines.** Base Qwen3 and frontier `TriageModel` implementations. AC: baseline table in `reports/`; few-shot examples drawn only from `train` records through one checked helper (test).
 - [ ] **T1.4 Error analysis.** Read ~100 outputs; write `docs/failure_modes.md`. Add a slice sidecar for the test set (script, code-mix bucket, typos; EVAL_SPEC slices). AC: taxonomy with counts.

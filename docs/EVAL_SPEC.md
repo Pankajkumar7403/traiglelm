@@ -8,11 +8,13 @@
 5. Student + cascade
 
 ## Metrics
+Exact definitions, edge cases and normalisation: ADR-0007 (`src/triagelm/evaluation/`).
+
 | Layer | Metric | Definition |
 |---|---|---|
-| Intent | macro-F1 | `f1_score(average="macro")` over the intent enum |
-| Entities | field-level F1 | exact match per (field, value) pair after normalisation |
-| Tool call | exact match | name AND all args equal after normalisation |
+| Intent | macro-F1 | mean per-intent F1 over intents in gold or valid predictions (= the enum on a full-coverage set) |
+| Entities | field-level F1 | micro F1 over (item, field, normalised value) triples |
+| Tool call | exact match | valid output, same name, and arg dicts equal after dropping nulls and normalising |
 | Format | JSON validity | output parses into `TriageOutput` |
 | Retrieval | Recall@5, MRR | over 100 labelled policy-question pairs |
 | Reply | judge pass rate | binary "policy-correct and grounded" judge |
