@@ -14,12 +14,12 @@ from __future__ import annotations
 import hashlib
 import json
 import logging
-import os
 from collections.abc import Collection
 from pathlib import Path
 
 from pydantic import ValidationError
 
+from triagelm.data.files import replace_atomically
 from triagelm.evaluation.report import ItemResult, RunMetadata
 
 logger = logging.getLogger(__name__)
@@ -50,13 +50,6 @@ def checkpoint_key(metadata: RunMetadata) -> str:
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
-def _replace_atomically(path: Path, text: str) -> None:
-    """Write `text` to `path` so a crash leaves either the old file or the new one, never half."""
-    temp = path.with_name(f".{path.name}.tmp")
-    temp.write_text(text, encoding="utf-8", newline="\n")
-    os.replace(temp, path)
-
-
 class Checkpoint:
     """The items one run has finished so far. Use `Checkpoint.open`, which reads and repairs."""
 
@@ -73,7 +66,7 @@ class Checkpoint:
         lines = path.read_text(encoding="utf-8").split("\n") if path.exists() else []
         torn = lines.pop() if lines else ""  # "" when the file ends with a newline
         if not lines:  # new, or only a torn header: nothing was finished yet
-            _replace_atomically(path, f"{checkpoint._header}\n")
+            replace_atomically(path, f"{checkpoint._header}\n")
             return checkpoint
         if lines[0] != checkpoint._header:
             raise CheckpointError(f"{path}: belongs to another run (key mismatch)")
@@ -82,7 +75,7 @@ class Checkpoint:
             checkpoint._add(number, line, known)
         if torn:
             logger.warning("%s: dropping a torn last line (interrupted write)", path)
-            _replace_atomically(path, "".join(f"{line}\n" for line in lines))
+            replace_atomically(path, "".join(f"{line}\n" for line in lines))
         logger.info("resuming from %s: %d items done", path, len(checkpoint.done))
         return checkpoint
 

@@ -19,7 +19,7 @@ offline:  data (generate → filter → dedupe → split) ─► training (QLoRA
 |---|---|---|
 | `schemas/` | Pydantic contracts, `TrainingExample` gate, `TriageModel`/`Retriever` protocols | nothing internal |
 | `config.py` | Load `configs/*.yaml` into typed settings | `schemas` |
-| `data/` | Synthetic generation, filtering, dedupe, splits, leakage checks | `schemas`, `config`, `retrieval` (KB via `retrieval.kb`) |
+| `data/` | Synthetic generation, filtering, dedupe, splits, leakage checks | `schemas`, `config`, `retrieval` (KB via `retrieval.kb`); only `data.generation` may also import `inference.client` (ADR-0010) |
 | `retrieval/` | BM25 + embedding + hybrid search over policy KB | `schemas`, `config` |
 | `inference/` | `ChatClient` (one HTTP client for every model call, ADR-0010) and `ChatModel` on top of it (any OpenAI-compatible endpoint: vLLM, llama.cpp server, frontier API; set by `configs/models/*.yaml`), prompt building, output parsing, constrained decoding | `schemas`, `config`, `retrieval` |
 | `routing/` | Cascade: confidence scoring, thresholds, fallback | `schemas`, `config`, `inference` |
@@ -31,7 +31,7 @@ Enforced by import-linter (`make imports`). Key rules:
 - `schemas` imports nothing from the project.
 - The production path (`serving`, `routing`, `inference`, `retrieval`) never imports `training`, `evaluation` or `data`.
 - `training` and `evaluation` don't import each other. Nothing imports `serving`.
-- `config` imports only `schemas`. `data` may import `retrieval` but never models.
+- `config` imports only `schemas`. `data` may import `retrieval` but never models, except `data.generation` through `inference.client`.
 - `training` never reaches `retrieval`, `inference` or `routing`, even indirectly (ADR-0005).
 - `routing` doesn't import `retrieval` directly; it goes through `inference`.
 

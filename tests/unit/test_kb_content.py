@@ -1,24 +1,14 @@
 """Content checks on the real policy KB in data/kb/ (format rules live in test_kb.py)."""
 
-import re
 from functools import cache
 from pathlib import Path
 from typing import get_args
 
+from triagelm.data.kb_checks import MAX_WORDS, MIN_WORDS, REAL_NAMES, contact_details
 from triagelm.retrieval.kb import Domain, PolicyDoc, load_kb, load_kb_docs
 from triagelm.schemas import Intent
 
 KB_DIR = Path(__file__).resolve().parents[2] / "data" / "kb"
-DIGIT_GAP = re.compile(r"(?<=\d)[\s-]+(?=\d)")  # "98765 43210", "1800-419-0000" -> one run
-LONG_NUMBER = re.compile(r"\d{8,}")  # phone, toll-free or account numbers; amounts use commas
-EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
-# The KB describes one fictional, unnamed super-app; it must not name real companies or regulators.
-REAL_NAMES = re.compile(
-    r"\b(amazon|flipkart|myntra|meesho|snapdeal|nykaa|ajio|swiggy|zomato|paytm|phonepe|gpay|"
-    r"google pay|bhim|razorpay|mobikwik|jio|airtel|vodafone|bsnl|hdfc|icici|sbi|axis bank|kotak|"
-    r"yes bank|bajaj|rbi|npci|trai)\b",
-    re.IGNORECASE,
-)
 
 
 @cache
@@ -52,21 +42,17 @@ def test_every_domain_has_docs() -> None:
 
 def test_doc_bodies_are_50_to_200_words() -> None:
     lengths = {doc.id: len(doc.body.split()) for doc in _docs()}
-    assert {i: n for i, n in lengths.items() if not 50 <= n <= 200} == {}
-
-
-def _contact_details(text: str) -> list[str]:
-    return LONG_NUMBER.findall(DIGIT_GAP.sub("", text)) + EMAIL.findall(text)
+    assert {i: n for i, n in lengths.items() if not MIN_WORDS <= n <= MAX_WORDS} == {}
 
 
 def test_contact_detector_catches_common_formats() -> None:
     for sample in ("98765 43210", "+91 98765-43210", "1800-419-0000", "011-2345 6789", "a@b.in"):
-        assert _contact_details(f"call {sample} now"), sample
-    assert _contact_details("up to 10,000 rupees within 2 to 5 days") == []
+        assert contact_details(f"call {sample} now"), sample
+    assert contact_details("up to 10,000 rupees within 2 to 5 days") == []
 
 
 def test_kb_contains_no_phone_numbers_or_emails() -> None:
-    leaks = {doc.id: found for doc in _docs() if (found := _contact_details(doc.body))}
+    leaks = {doc.id: found for doc in _docs() if (found := contact_details(doc.body))}
     assert leaks == {}
 
 

@@ -4,13 +4,15 @@ Newest first. Each entry: date, task ID, what changed, what's next, open questio
 Claude reads the top of this file after context compaction (SessionStart hook).
 
 ## Current focus
-Task: T2.1c KB v1 writer (next; T1.3d and T1.4b wait for the baseline runs).
-Next step: plan T2.1c: `TeacherConfig` (qwen-3.8-27b on Cerebras, licence recorded), writer from `data/kb_facts`,
-  8-word overlap check against v0, import-linter exception (ADR-0010); ask before the paid run.
+Task: T2.1c2 KB v1 run (paid: needs the human's yes; T1.3d and T1.4b wait for the baseline runs).
+Next step: from a clean commit run `uv run python -m triagelm.data.generation.kb_writer`, then commit `data/kb_v1/`.
+  Claude must not read drafts to accept, reject, edit or regenerate them (ADR-0011): code checks only.
   To run a baseline: `uv run python -m triagelm.evaluation.cli --model configs/models/<m>.yaml --dataset <jsonl> --system <name>`.
-Blockers: none for T2.1b.
+Blockers: T2.1c2 needs the human's yes for the paid run.
 
 ## Log
+- 2026-12-22 T2.1c1: `TeacherConfig` + `configs/teacher.yaml` (qwen-3.8-27b, Apache-2.0); `data/generation/kb_writer.py`
+  (facts-only prompt, code + teacher checks, per-doc MANIFEST; ADR-0011); `data/kb_checks.py`; 2-doc real trial, discarded.
 - 2026-12-22 T2.1b: `data/kb_facts/*.yaml` (50 docs: quantities, flags, slugs of at most 6 words, so no v0 prose)
   and `data/kb_facts.load_kb_facts`; tests keep ids, metadata and numbers equal to v0; `retrieval.kb.load_yaml_unique`.
 - 2026-12-22 T0.4 done: the human promoted test_v0 (150 records); a test pins frozen bytes to the manifest and the

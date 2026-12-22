@@ -143,6 +143,36 @@ class ChatModelConfig(EndpointConfig):
     route: Route
 
 
+# ADR-0002/0011: every teacher is listed here after its weights' licence was read. Exact matches
+# only: name patterns let closed tiers and frontier-distilled models through.
+APPROVED_TEACHERS = frozenset(
+    {("qwen-3.8-27b", "Qwen/Qwen3.8-27B", "apache-2.0", "api.cerebras.ai")}
+)
+
+
+class TeacherConfig(EndpointConfig):
+    """The synthetic-data teacher (configs/teacher.yaml): an open-weight model and its licence."""
+
+    weights: str = Field(min_length=1)  # the public repo of the weights being served
+    licence: Literal["apache-2.0", "mit"]
+    licence_url: str = Field(pattern=r"^https://")
+    max_drafts: int = Field(ge=1, le=5)
+
+    @model_validator(mode="after")
+    def _approved(self) -> Self:
+        host = urlsplit(self.base_url).hostname or ""
+        if (self.model, self.weights, self.licence, host) not in APPROVED_TEACHERS:
+            raise ValueError(
+                f"{self.model!r} ({self.weights}, {self.licence}) at {host} is not an approved "
+                "teacher (ADR-0011)"
+            )
+        return self
+
+
+def load_teacher_config(path: Path) -> TeacherConfig:
+    return _load_yaml(path, TeacherConfig)
+
+
 class RunSettings(BaseModel):
     """A key-free view of a chat system's settings, for a run's metadata (T1.3c)."""
 

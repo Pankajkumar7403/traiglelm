@@ -1,0 +1,19 @@
+# The open-weight teacher that writes synthetic data (ADR-0002, T2.1c). Key from the env var only.
+base_url: https://api.cerebras.ai/v1
+model: qwen-3.8-27b
+weights: Qwen/Qwen3.8-27B
+licence: apache-2.0
+licence_url: https://huggingface.co/Qwen/Qwen3.8-27B
+api_key_env: CEREBRAS_API_KEY
+max_drafts: 4
+decoding:
+  temperature: 0.7
+  top_p: 0.9
+  max_tokens: 4000  # room for the model's reasoning before the answer
+  seed: 20261222
+  stop: []
+  response_format: json_object
+timeout_s: 120.0
+max_retries: 4
+backoff_s: 2.0
+max_backoff_s: 60.0

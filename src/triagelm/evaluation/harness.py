@@ -9,7 +9,6 @@ from __future__ import annotations
 import hashlib
 import logging
 import re
-import subprocess
 import time
 from collections.abc import Callable, Sequence
 from datetime import UTC, datetime
@@ -17,6 +16,7 @@ from pathlib import Path
 from typing import NamedTuple
 
 from triagelm.config import EvalConfig
+from triagelm.data.code_version import CodeVersion, GitError, read_code_version
 from triagelm.data.test_set import check_manifest, load_records
 from triagelm.evaluation.bootstrap import paired_ci
 from triagelm.evaluation.checkpoint import CHECKPOINT_DIR, Checkpoint, checkpoint_key
@@ -29,7 +29,6 @@ from triagelm.evaluation.metrics import (
 )
 from triagelm.evaluation.report import (
     CallSummary,
-    CodeVersion,
     HeadlineMetrics,
     ItemResult,
     LatencySummary,
@@ -278,17 +277,8 @@ def _metadata(
 
 
 def code_version(repo: Path) -> CodeVersion:
-    """The HEAD commit of `repo` and whether its working tree has uncommitted changes."""
+    """`data.code_version.read_code_version`, reported as a harness setup error."""
     try:
-        sha = _git(repo, "rev-parse", "HEAD").strip()
-        dirty = bool(_git(repo, "status", "--porcelain").strip())
-    except (OSError, subprocess.CalledProcessError) as err:
-        raise HarnessError(f"{repo}: cannot read the git commit ({err})") from err
-    return CodeVersion(git_sha=sha, dirty=dirty)
-
-
-def _git(repo: Path, *args: str) -> str:
-    result = subprocess.run(
-        ["git", "-C", str(repo), *args], capture_output=True, text=True, check=True
-    )
-    return result.stdout
+        return read_code_version(repo)
+    except GitError as err:
+        raise HarnessError(str(err)) from err

@@ -72,6 +72,10 @@ The facts table is `data/kb_facts/<domain>.yaml` (`triagelm.data.kb_facts`): per
 intents, effective date, a topic slug and facts that are quantities, flags or slugs of at most
 6 words. A test keeps its ids, metadata and numbers equal to v0.
 
+KB v1 is written to `data/kb_v1/` by `python -m triagelm.data.generation.kb_writer` with the teacher
+in `configs/teacher.yaml`. Its `MANIFEST.json` records, per doc, the file and recipe hashes, the
+teacher model, weights, licence, decoding, commit, drafts and token counts.
+
 ## Versioning
 Every dataset build writes `data/processed/<name>/MANIFEST.json`: git SHA, config hash,
 source counts, filter stats, dedupe stats, created_at.

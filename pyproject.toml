@@ -114,6 +114,18 @@ source_modules = ["triagelm.data"]
 forbidden_modules = [
   "triagelm.inference", "triagelm.routing", "triagelm.training", "triagelm.evaluation",
 ]
+# ADR-0010: generation alone may call models, through the client and nothing else.
+ignore_imports = ["triagelm.data.generation.** -> triagelm.inference.client"]
+
+[[tool.importlinter.contracts]]
+# The ignored edge above would otherwise let other data modules reach models through generation.
+name = "no other data module imports data.generation (ADR-0010)"
+type = "forbidden"
+source_modules = [
+  "triagelm.data.agreement", "triagelm.data.code_version", "triagelm.data.files",
+  "triagelm.data.kb_checks", "triagelm.data.kb_facts", "triagelm.data.test_set",
+]
+forbidden_modules = ["triagelm.data.generation"]
 
 [[tool.importlinter.contracts]]
 # Indirect imports count: training may import only `data` modules that never reach retrieval.

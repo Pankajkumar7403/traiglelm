@@ -11,6 +11,7 @@ from typing import Literal, Self
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
 
 from triagelm.config import RunSettings
+from triagelm.data.code_version import CodeVersion
 from triagelm.evaluation.bootstrap import Estimate
 from triagelm.schemas import (
     InvalidReason,
@@ -77,13 +78,6 @@ class SystemInfo(_Contract):
     few_shot_sha256: str | None = None
     prompt_uses_test_derived_rules: bool | None = None  # ADR-0006 disclosure
     retriever: str | None = None
-
-
-class CodeVersion(_Contract):
-    """The commit the run's code came from, and whether the working tree had local changes."""
-
-    git_sha: str = Field(pattern=r"^[0-9a-f]{40}$")
-    dirty: bool
 
 
 class Environment(_Contract):

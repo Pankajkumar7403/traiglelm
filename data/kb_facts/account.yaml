@@ -20,8 +20,8 @@
     lock_duration: {exact: 24, unit: hours}
     lifts_automatically: true
     support_can_unlock_earlier: false
-    still_works_during_lock: [wallet_payments_elsewhere, card_payments_elsewhere]
-    if_not_the_customer: [change_password_after_lock, review_recent_logins]
+    still_works_during_lock: [wallet_payments_via_other_channels, card_payments_via_other_channels]
+    if_attempts_not_by_customer: [change_password_after_lock, review_recent_logins]
     recent_logins_shown_in: security_settings
     login_record_shows: [device, location]
 - id: data-deletion

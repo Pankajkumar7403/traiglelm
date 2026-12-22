@@ -19,6 +19,19 @@ from triagelm.config import DecodingSettings, EndpointConfig
 from triagelm.inference.http import HttpResponse, Transport, urllib_transport
 from triagelm.schemas import CallDiagnostics, TokenUsage
 
+# `Transport` and its default are re-exported: callers allowed to import only this module
+# (ADR-0010) still need to inject or default them.
+__all__ = [
+    "ChatClient",
+    "ChatClientError",
+    "ChatMessage",
+    "Completion",
+    "ResponseSchema",
+    "Role",
+    "Transport",
+    "urllib_transport",
+]
+
 logger = logging.getLogger(__name__)
 
 RETRYABLE_STATUSES = frozenset({408, 429, 500, 502, 503, 504})
