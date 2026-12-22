@@ -74,7 +74,9 @@ intents, effective date, a topic slug and facts that are quantities, flags or sl
 
 KB v1 is written to `data/kb_v1/` by `python -m triagelm.data.generation.kb_writer` with the teacher
 in `configs/teacher.yaml`. Its `MANIFEST.json` records, per doc, the file and recipe hashes, the
-teacher model, weights, licence, decoding, commit, drafts and token counts.
+teacher model, weights, licence, decoding, commit, drafts and token counts. v1 has 49 docs: every
+draft of `card-declined` failed the checks, so it is left out. v1 therefore says nothing about why
+card payments are declined; don't assume v0 and v1 cover the same topics (T4.1).
 
 ## Versioning
 Every dataset build writes `data/processed/<name>/MANIFEST.json`: git SHA, config hash,

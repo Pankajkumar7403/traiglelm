@@ -31,8 +31,8 @@ def test_every_intent_except_other_is_covered() -> None:
 
 
 def test_kb_v0_is_entirely_frontier_draft() -> None:
-    # Pins ADR-0005: relabelling a v0 doc as trainable must fail here. T2.1 replaces this test when
-    # the open-weight KB v1 lands (with its manifest of teacher model id and doc hashes).
+    # Pins ADR-0005: relabelling a v0 doc as trainable must fail here. The
+    # trainable KB is v1 (test_kb_v1_content.py).
     assert {doc.provenance for doc in _docs()} == {"frontier_draft"}
 
 

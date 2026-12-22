@@ -4,14 +4,15 @@ Newest first. Each entry: date, task ID, what changed, what's next, open questio
 Claude reads the top of this file after context compaction (SessionStart hook).
 
 ## Current focus
-Task: T2.1c2 KB v1 run (paid: needs the human's yes; T1.3d and T1.4b wait for the baseline runs).
-Next step: with the human's yes, trial the five docs that failed (cashback-rules, delivery-timelines, emi-conversion,
-  non-returnable-items, postpaid-bill) into a throwaway directory; if all pass, write all 50 and commit `data/kb_v1/`.
-  Claude must not read drafts to accept, reject, edit or regenerate them (ADR-0011): code checks only.
+Task: T2.1d message generation (next; T1.3d and T1.4b wait for the baseline runs).
+Next step: plan T2.1d: seeded plan of (intent, language, persona, slots), several messages per teacher call to keep
+  the cost down, trial, then ask the human before the paid run. ADR-0011 applies to messages too: decide it in the plan.
   To run a baseline: `uv run python -m triagelm.evaluation.cli --model configs/models/<m>.yaml --dataset <jsonl> --system <name>`.
-Blockers: T2.1c2 needs the human's yes for the paid run.
+Blockers: none for building T2.1d; its paid run needs the human's yes.
 
 ## Log
+- 2026-12-22 T2.1c2 done: KB v1 (`data/kb_v1/`), 49 `open_weight` docs by qwen-3.8-27b with a MANIFEST; `card-declined`
+  failed every draft and is left out. `test_kb_v1_content.py` checks ids, hashes, recipe and every code check.
 - 2026-12-22 T2.1c2 second run 45/50, discarded: retries could not help (fixed seed, no hint which wording overlapped).
   Fix: overlaps quoted from the draft, a nudge after an empty reply, logs name problem kinds only. 797 tests.
 - 2026-12-22 T2.1c2 first run incomplete (33/50; replies cut off while reasoning at the provider's default effort).

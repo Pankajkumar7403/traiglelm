@@ -1,0 +1,1474 @@
+{
+  "docs": {
+    "account-closure": {
+      "sha256": "a5f0045f53c88d9faf2555891af9381ca47799e99c80a4333a81657eba19bdcf",
+      "recipe_sha256": "4497a90f4eb00efdd394c6b360ca7a78415b71d69714314d96ba847d8cf50d2f",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "af849f04546ebdb329aafb90d435f1326b29a4d2",
+      "git_dirty": false,
+      "drafts": 1,
+      "prompt_tokens": 860,
+      "completion_tokens": 1404,
+      "written_at": "2026-12-22T11:18:39.634699Z"
+    },
+    "account-lock": {
+      "sha256": "0bbb011ff25c2f73921dc25cc949c79f67097ee9a6eba54719f13b6c23ef05ad",
+      "recipe_sha256": "4497a90f4eb00efdd394c6b360ca7a78415b71d69714314d96ba847d8cf50d2f",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "af849f04546ebdb329aafb90d435f1326b29a4d2",
+      "git_dirty": false,
+      "drafts": 1,
+      "prompt_tokens": 882,
+      "completion_tokens": 1526,
+      "written_at": "2026-12-22T11:18:41.246690Z"
+    },
+    "bill-dispute": {
+      "sha256": "37b5a7320e991f02c4cda6a36fab8d018ac0a2ef6a5f06aafc5919d8619c39f2",
+      "recipe_sha256": "4497a90f4eb00efdd394c6b360ca7a78415b71d69714314d96ba847d8cf50d2f",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "af849f04546ebdb329aafb90d435f1326b29a4d2",
+      "git_dirty": false,
+      "drafts": 2,
+      "prompt_tokens": 1420,
+      "completion_tokens": 2687,
+      "written_at": "2026-12-22T11:18:43.497135Z"
+    },
+    "cancellation-after-dispatch": {
+      "sha256": "c5649de68a8891662fff92df5b2c3cd6a0b0d3f7f364142e3c0d18d9d94ae8dc",
+      "recipe_sha256": "4497a90f4eb00efdd394c6b360ca7a78415b71d69714314d96ba847d8cf50d2f",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "af849f04546ebdb329aafb90d435f1326b29a4d2",
+      "git_dirty": false,
+      "drafts": 2,
+      "prompt_tokens": 1443,
+      "completion_tokens": 2426,
+      "written_at": "2026-12-22T11:18:45.985938Z"
+    },
+    "cancellation-before-dispatch": {
+      "sha256": "5d5195d7254342ed448d3df1a64e46fe540a415b35f1198004d8c9fe7681f473",
+      "recipe_sha256": "4497a90f4eb00efdd394c6b360ca7a78415b71d69714314d96ba847d8cf50d2f",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "af849f04546ebdb329aafb90d435f1326b29a4d2",
+      "git_dirty": false,
+      "drafts": 1,
+      "prompt_tokens": 793,
+      "completion_tokens": 913,
+      "written_at": "2026-12-22T11:18:47.316327Z"
+    },
+    "card-blocked": {
+      "sha256": "0927260002c3883e456971567f2f4335a7d92ad448942a20e65100a61d3ddf46",
+      "recipe_sha256": "4497a90f4eb00efdd394c6b360ca7a78415b71d69714314d96ba847d8cf50d2f",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "af849f04546ebdb329aafb90d435f1326b29a4d2",
+      "git_dirty": false,
+      "drafts": 3,
+      "prompt_tokens": 2217,
+      "completion_tokens": 3646,
+      "written_at": "2026-12-22T11:18:50.324710Z"
+    },
+    "cashback-rules": {
+      "sha256": "3eed241ce518a444cc3f681854d2fcb177c39ad86fea5696491da3e25a780e9b",
+      "recipe_sha256": "4497a90f4eb00efdd394c6b360ca7a78415b71d69714314d96ba847d8cf50d2f",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "af849f04546ebdb329aafb90d435f1326b29a4d2",
+      "git_dirty": false,
+      "drafts": 4,
+      "prompt_tokens": 2823,
+      "completion_tokens": 17079,
+      "written_at": "2026-12-22T11:19:04.425433Z"
+    },
+    "change-delivery-address": {
+      "sha256": "37011c6bf97f0774b8f7796fc8419482fe8bde2e1265befb812b59a4382de6da",
+      "recipe_sha256": "4497a90f4eb00efdd394c6b360ca7a78415b71d69714314d96ba847d8cf50d2f",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "af849f04546ebdb329aafb90d435f1326b29a4d2",
+      "git_dirty": false,
+      "drafts": 1,
+      "prompt_tokens": 776,
+      "completion_tokens": 1154,
+      "written_at": "2026-12-22T11:19:05.817569Z"
+    },
+    "damaged-or-defective-item": {
+      "sha256": "992f0fa57830744719a2d902066a389c56d832b7e57674d025f6be262fcb3a70",
+      "recipe_sha256": "4497a90f4eb00efdd394c6b360ca7a78415b71d69714314d96ba847d8cf50d2f",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "af849f04546ebdb329aafb90d435f1326b29a4d2",
+      "git_dirty": false,
+      "drafts": 2,
+      "prompt_tokens": 1461,
+      "completion_tokens": 2997,
+      "written_at": "2026-12-22T11:19:08.438432Z"
+    },
+    "data-balance": {
+      "sha256": "48d7296351ce3b958cacebea5399cc3147f9a327828b2dcf629794ec6280f0c8",
+      "recipe_sha256": "4497a90f4eb00efdd394c6b360ca7a78415b71d69714314d96ba847d8cf50d2f",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "af849f04546ebdb329aafb90d435f1326b29a4d2",
+      "git_dirty": false,
+      "drafts": 2,
+      "prompt_tokens": 1545,
+      "completion_tokens": 1835,
+      "written_at": "2026-12-22T11:19:10.329755Z"
+    },
+    "data-deletion": {
+      "sha256": "963eeaf58a73bb9d8f00b9db7c8616bb8ea0334ff7363084051d213844db6b70",
+      "recipe_sha256": "4497a90f4eb00efdd394c6b360ca7a78415b71d69714314d96ba847d8cf50d2f",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "af849f04546ebdb329aafb90d435f1326b29a4d2",
+      "git_dirty": false,
+      "drafts": 1,
+      "prompt_tokens": 832,
+      "completion_tokens": 2732,
+      "written_at": "2026-12-22T11:19:12.081012Z"
+    },
+    "delivery-delay-compensation": {
+      "sha256": "1e6c4c0918cc4f21f78c382a2d08025455ca872e4ab44f7715f5f1d867e3a041",
+      "recipe_sha256": "4497a90f4eb00efdd394c6b360ca7a78415b71d69714314d96ba847d8cf50d2f",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "af849f04546ebdb329aafb90d435f1326b29a4d2",
+      "git_dirty": false,
+      "drafts": 2,
+      "prompt_tokens": 1531,
+      "completion_tokens": 3198,
+      "written_at": "2026-12-22T11:19:14.606298Z"
+    },
+    "delivery-timelines": {
+      "sha256": "a578b0525aefdf03722b82d90441154ac3de45c9847afdd33915d291680fb1df",
+      "recipe_sha256": "4497a90f4eb00efdd394c6b360ca7a78415b71d69714314d96ba847d8cf50d2f",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "af849f04546ebdb329aafb90d435f1326b29a4d2",
+      "git_dirty": false,
+      "drafts": 2,
+      "prompt_tokens": 1620,
+      "completion_tokens": 3148,
+      "written_at": "2026-12-22T11:19:17.017893Z"
+    },
+    "double-charge": {
+      "sha256": "0d5d6dc7f63aa687c51b9a79e88dece013ec7908e8a717410d411b086aca9917",
+      "recipe_sha256": "4497a90f4eb00efdd394c6b360ca7a78415b71d69714314d96ba847d8cf50d2f",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "af849f04546ebdb329aafb90d435f1326b29a4d2",
+      "git_dirty": false,
+      "drafts": 2,
+      "prompt_tokens": 1594,
+      "completion_tokens": 2931,
+      "written_at": "2026-12-22T11:19:19.328452Z"
+    },
+    "emi-conversion": {
+      "sha256": "fc819974db1db718abb9c7ad039a09cffd53db8b0b63ef39a13ae6724ac107ff",
+      "recipe_sha256": "4497a90f4eb00efdd394c6b360ca7a78415b71d69714314d96ba847d8cf50d2f",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "af849f04546ebdb329aafb90d435f1326b29a4d2",
+      "git_dirty": false,
+      "drafts": 2,
+      "prompt_tokens": 1510,
+      "completion_tokens": 2938,
+      "written_at": "2026-12-22T11:19:21.825743Z"
+    },
+    "emi-foreclosure": {
+      "sha256": "2d3f56bb8ec7b1e4b9a3dc5d5b937f4c713e9c9edf02b4f0ec9e4862f2043fd7",
+      "recipe_sha256": "4497a90f4eb00efdd394c6b360ca7a78415b71d69714314d96ba847d8cf50d2f",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "af849f04546ebdb329aafb90d435f1326b29a4d2",
+      "git_dirty": false,
+      "drafts": 2,
+      "prompt_tokens": 1584,
+      "completion_tokens": 2345,
+      "written_at": "2026-12-22T11:19:24.125200Z"
+    },
+    "exchange-policy": {
+      "sha256": "e7d995454ab6a49433433328c1d09c2e2d0adc787d411a5b62fe46f7a6f16c5c",
+      "recipe_sha256": "4497a90f4eb00efdd394c6b360ca7a78415b71d69714314d96ba847d8cf50d2f",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "af849f04546ebdb329aafb90d435f1326b29a4d2",
+      "git_dirty": false,
+      "drafts": 2,
+      "prompt_tokens": 1390,
+      "completion_tokens": 2003,
+      "written_at": "2026-12-22T11:19:26.405341Z"
+    },
+    "failed-payment-reversal": {
+      "sha256": "18ad2e2db89a8a5425ea44a613ea82ab76bf2615842802412569f45d646ee299",
+      "recipe_sha256": "4497a90f4eb00efdd394c6b360ca7a78415b71d69714314d96ba847d8cf50d2f",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "af849f04546ebdb329aafb90d435f1326b29a4d2",
+      "git_dirty": false,
+      "drafts": 2,
+      "prompt_tokens": 1381,
+      "completion_tokens": 2721,
+      "written_at": "2026-12-22T11:19:28.717510Z"
+    },
+    "feedback": {
+      "sha256": "4ebfa81da57c5246c30398916f3061054e04d1b43e833c281973a04f9054240d",
+      "recipe_sha256": "4497a90f4eb00efdd394c6b360ca7a78415b71d69714314d96ba847d8cf50d2f",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "af849f04546ebdb329aafb90d435f1326b29a4d2",
+      "git_dirty": false,
+      "drafts": 2,
+      "prompt_tokens": 1326,
+      "completion_tokens": 2798,
+      "written_at": "2026-12-22T11:19:31.184813Z"
+    },
+    "fraud-awareness": {
+      "sha256": "16497b6dd7b14fc49d261874d62508cac2816e3a5da861dba002c8413324fec1",
+      "recipe_sha256": "4497a90f4eb00efdd394c6b360ca7a78415b71d69714314d96ba847d8cf50d2f",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "af849f04546ebdb329aafb90d435f1326b29a4d2",
+      "git_dirty": false,
+      "drafts": 1,
+      "prompt_tokens": 876,
+      "completion_tokens": 1961,
+      "written_at": "2026-12-22T11:19:32.764419Z"
+    },
+    "grievance-process": {
+      "sha256": "f3ad4d43e8e24e489ffb6f0b849061b2243794ac720a4f8405755658bbf96931",
+      "recipe_sha256": "4497a90f4eb00efdd394c6b360ca7a78415b71d69714314d96ba847d8cf50d2f",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "af849f04546ebdb329aafb90d435f1326b29a4d2",
+      "git_dirty": false,
+      "drafts": 2,
+      "prompt_tokens": 1577,
+      "completion_tokens": 3835,
+      "written_at": "2026-12-22T11:19:35.425259Z"
+    },
+    "human-agent-escalation": {
+      "sha256": "153efc900ceeccd12c93691c4b6273be77a771c9f750bc647e64dcce138e89e7",
+      "recipe_sha256": "4497a90f4eb00efdd394c6b360ca7a78415b71d69714314d96ba847d8cf50d2f",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "af849f04546ebdb329aafb90d435f1326b29a4d2",
+      "git_dirty": false,
+      "drafts": 1,
+      "prompt_tokens": 830,
+      "completion_tokens": 1436,
+      "written_at": "2026-12-22T11:19:36.747947Z"
+    },
+    "kyc-documents": {
+      "sha256": "3ad9a43991afedef65f6dd38059bc74495194a6ee716de034812e577293d09de",
+      "recipe_sha256": "4497a90f4eb00efdd394c6b360ca7a78415b71d69714314d96ba847d8cf50d2f",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "af849f04546ebdb329aafb90d435f1326b29a4d2",
+      "git_dirty": false,
+      "drafts": 2,
+      "prompt_tokens": 1522,
+      "completion_tokens": 2949,
+      "written_at": "2026-12-22T11:19:39.079145Z"
+    },
+    "kyc-rejection": {
+      "sha256": "c0df3ba07105889f529885c91b422a83a01186c9e3379d7900f20e821558f471",
+      "recipe_sha256": "4497a90f4eb00efdd394c6b360ca7a78415b71d69714314d96ba847d8cf50d2f",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "af849f04546ebdb329aafb90d435f1326b29a4d2",
+      "git_dirty": false,
+      "drafts": 1,
+      "prompt_tokens": 797,
+      "completion_tokens": 2141,
+      "written_at": "2026-12-22T11:19:40.629905Z"
+    },
+    "login-troubleshooting": {
+      "sha256": "27363f4685d74ef17c607ef3e3447db0cbccd803281786ab0f1e3f13005539ac",
+      "recipe_sha256": "4497a90f4eb00efdd394c6b360ca7a78415b71d69714314d96ba847d8cf50d2f",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "af849f04546ebdb329aafb90d435f1326b29a4d2",
+      "git_dirty": false,
+      "drafts": 1,
+      "prompt_tokens": 775,
+      "completion_tokens": 1112,
+      "written_at": "2026-12-22T11:19:42.128246Z"
+    },
+    "missing-item-in-package": {
+      "sha256": "f763f61ca27b9cb10162228bec50c080e6761a3196b303e2c3b1380fd9480731",
+      "recipe_sha256": "4497a90f4eb00efdd394c6b360ca7a78415b71d69714314d96ba847d8cf50d2f",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "af849f04546ebdb329aafb90d435f1326b29a4d2",
+      "git_dirty": false,
+      "drafts": 2,
+      "prompt_tokens": 1422,
+      "completion_tokens": 2521,
+      "written_at": "2026-12-22T11:19:44.277633Z"
+    },
+    "network-outage": {
+      "sha256": "9d0c741b1df6900aadbc1a06eb5c4c7550e9199ab9ddd0023083a834ffa3550c",
+      "recipe_sha256": "4497a90f4eb00efdd394c6b360ca7a78415b71d69714314d96ba847d8cf50d2f",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "af849f04546ebdb329aafb90d435f1326b29a4d2",
+      "git_dirty": false,
+      "drafts": 2,
+      "prompt_tokens": 1511,
+      "completion_tokens": 2619,
+      "written_at": "2026-12-22T11:19:46.452217Z"
+    },
+    "new-sim-activation": {
+      "sha256": "b75addd7eb3bd65d09870dc154e8d0e6f8d41e16f45349d29116089c5e688322",
+      "recipe_sha256": "4497a90f4eb00efdd394c6b360ca7a78415b71d69714314d96ba847d8cf50d2f",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "af849f04546ebdb329aafb90d435f1326b29a4d2",
+      "git_dirty": false,
+      "drafts": 1,
+      "prompt_tokens": 830,
+      "completion_tokens": 1401,
+      "written_at": "2026-12-22T11:19:47.706785Z"
+    },
+    "non-returnable-items": {
+      "sha256": "2316822ec0fbde5950564a8f1b53523734f7457577595ac5c97da9fa0c5c0835",
+      "recipe_sha256": "4497a90f4eb00efdd394c6b360ca7a78415b71d69714314d96ba847d8cf50d2f",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "af849f04546ebdb329aafb90d435f1326b29a4d2",
+      "git_dirty": false,
+      "drafts": 4,
+      "prompt_tokens": 3540,
+      "completion_tokens": 5735,
+      "written_at": "2026-12-22T11:19:51.928489Z"
+    },
+    "order-tracking": {
+      "sha256": "df1987cae65686e37642ce35ed04caba8ca887e349473d6961d36fa933c012f0",
+      "recipe_sha256": "4497a90f4eb00efdd394c6b360ca7a78415b71d69714314d96ba847d8cf50d2f",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "af849f04546ebdb329aafb90d435f1326b29a4d2",
+      "git_dirty": false,
+      "drafts": 2,
+      "prompt_tokens": 1575,
+      "completion_tokens": 2613,
+      "written_at": "2026-12-22T11:19:54.438519Z"
+    },
+    "otp-not-received": {
+      "sha256": "4a97fa1d6529b1b741bb87a0ab870797ae39c698027c23acd80f52b950c2a893",
+      "recipe_sha256": "4497a90f4eb00efdd394c6b360ca7a78415b71d69714314d96ba847d8cf50d2f",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "af849f04546ebdb329aafb90d435f1326b29a4d2",
+      "git_dirty": false,
+      "drafts": 1,
+      "prompt_tokens": 869,
+      "completion_tokens": 1433,
+      "written_at": "2026-12-22T11:19:55.737898Z"
+    },
+    "plan-change": {
+      "sha256": "0eeee3e4d481c113acbc104797ada5222215be734a432f573d668dd2f93173ee",
+      "recipe_sha256": "4497a90f4eb00efdd394c6b360ca7a78415b71d69714314d96ba847d8cf50d2f",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "af849f04546ebdb329aafb90d435f1326b29a4d2",
+      "git_dirty": false,
+      "drafts": 1,
+      "prompt_tokens": 897,
+      "completion_tokens": 1914,
+      "written_at": "2026-12-22T11:19:57.525944Z"
+    },
+    "postpaid-bill": {
+      "sha256": "daa0824e51c2552404fb9ced8749ff0deabeb1e9dc048886f31eba815c4e7410",
+      "recipe_sha256": "4497a90f4eb00efdd394c6b360ca7a78415b71d69714314d96ba847d8cf50d2f",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "af849f04546ebdb329aafb90d435f1326b29a4d2",
+      "git_dirty": false,
+      "drafts": 2,
+      "prompt_tokens": 1462,
+      "completion_tokens": 2863,
+      "written_at": "2026-12-22T11:19:59.868398Z"
+    },
+    "recharge-not-credited": {
+      "sha256": "38a3b2a4a9b78bf2011a7ac47b3d614304785cce2474f98c2f54a9e12e9b3191",
+      "recipe_sha256": "4497a90f4eb00efdd394c6b360ca7a78415b71d69714314d96ba847d8cf50d2f",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "af849f04546ebdb329aafb90d435f1326b29a4d2",
+      "git_dirty": false,
+      "drafts": 3,
+      "prompt_tokens": 2511,
+      "completion_tokens": 4105,
+      "written_at": "2026-12-22T11:20:03.586259Z"
+    },
+    "refund-for-cod-orders": {
+      "sha256": "986273838ae51ab13860e63156dbf0f60fc6f88823526153aacb4ffd1d8a5041",
+      "recipe_sha256": "4497a90f4eb00efdd394c6b360ca7a78415b71d69714314d96ba847d8cf50d2f",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "af849f04546ebdb329aafb90d435f1326b29a4d2",
+      "git_dirty": false,
+      "drafts": 1,
+      "prompt_tokens": 888,
+      "completion_tokens": 1662,
+      "written_at": "2026-12-22T11:20:05.131653Z"
+    },
+    "refund-timelines": {
+      "sha256": "e84c84df9f05b8e210f771c93824a938845057976cbe3d1e969fc0de6902fee6",
+      "recipe_sha256": "4497a90f4eb00efdd394c6b360ca7a78415b71d69714314d96ba847d8cf50d2f",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "af849f04546ebdb329aafb90d435f1326b29a4d2",
+      "git_dirty": false,
+      "drafts": 1,
+      "prompt_tokens": 932,
+      "completion_tokens": 1207,
+      "written_at": "2026-12-22T11:20:06.534053Z"
+    },
+    "return-pickup": {
+      "sha256": "da2684e64672c705a443db19e1de38b388b8bb6ff1880845c1e72beb6fb3e10f",
+      "recipe_sha256": "4497a90f4eb00efdd394c6b360ca7a78415b71d69714314d96ba847d8cf50d2f",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "af849f04546ebdb329aafb90d435f1326b29a4d2",
+      "git_dirty": false,
+      "drafts": 1,
+      "prompt_tokens": 894,
+      "completion_tokens": 1279,
+      "written_at": "2026-12-22T11:20:07.906637Z"
+    },
+    "return-window": {
+      "sha256": "4a2364cce3c2c64a3479662967f630c5d7831709f39a70f44d51c3a13154b727",
+      "recipe_sha256": "4497a90f4eb00efdd394c6b360ca7a78415b71d69714314d96ba847d8cf50d2f",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "af849f04546ebdb329aafb90d435f1326b29a4d2",
+      "git_dirty": false,
+      "drafts": 2,
+      "prompt_tokens": 1705,
+      "completion_tokens": 2987,
+      "written_at": "2026-12-22T11:20:10.151341Z"
+    },
+    "sim-replacement": {
+      "sha256": "321b852895f516dd9e3f7ac2c705bebfc6e6a3408a48cfb8e62a4dd158c5456f",
+      "recipe_sha256": "4497a90f4eb00efdd394c6b360ca7a78415b71d69714314d96ba847d8cf50d2f",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "af849f04546ebdb329aafb90d435f1326b29a4d2",
+      "git_dirty": false,
+      "drafts": 1,
+      "prompt_tokens": 835,
+      "completion_tokens": 1939,
+      "written_at": "2026-12-22T11:20:11.701692Z"
+    },
+    "slow-data": {
+      "sha256": "85d254e46fcdb283c07c3534413d8886febbafb3999ee365cd8171a8f6b11cd5",
+      "recipe_sha256": "4497a90f4eb00efdd394c6b360ca7a78415b71d69714314d96ba847d8cf50d2f",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "af849f04546ebdb329aafb90d435f1326b29a4d2",
+      "git_dirty": false,
+      "drafts": 2,
+      "prompt_tokens": 1449,
+      "completion_tokens": 1862,
+      "written_at": "2026-12-22T11:20:13.581365Z"
+    },
+    "support-channels": {
+      "sha256": "4415f22358a30cb57423707d3da6eda8e6a905660574b4e9f40462620af41e40",
+      "recipe_sha256": "4497a90f4eb00efdd394c6b360ca7a78415b71d69714314d96ba847d8cf50d2f",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "af849f04546ebdb329aafb90d435f1326b29a4d2",
+      "git_dirty": false,
+      "drafts": 2,
+      "prompt_tokens": 2019,
+      "completion_tokens": 2225,
+      "written_at": "2026-12-22T11:20:16.058292Z"
+    },
+    "support-response-times": {
+      "sha256": "c6e258e641b43cc006d433495a4904f9fed0daaee8e1578118f1033af7dc3e77",
+      "recipe_sha256": "4497a90f4eb00efdd394c6b360ca7a78415b71d69714314d96ba847d8cf50d2f",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "af849f04546ebdb329aafb90d435f1326b29a4d2",
+      "git_dirty": false,
+      "drafts": 2,
+      "prompt_tokens": 1536,
+      "completion_tokens": 1596,
+      "written_at": "2026-12-22T11:20:18.320252Z"
+    },
+    "unauthorized-transaction": {
+      "sha256": "b1e58a75c9ba5267960aed7c5dbcdc24b1c867b1b29ee74b60d1ac06e43ce471",
+      "recipe_sha256": "4497a90f4eb00efdd394c6b360ca7a78415b71d69714314d96ba847d8cf50d2f",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "af849f04546ebdb329aafb90d435f1326b29a4d2",
+      "git_dirty": false,
+      "drafts": 2,
+      "prompt_tokens": 1549,
+      "completion_tokens": 2040,
+      "written_at": "2026-12-22T11:20:21.023807Z"
+    },
+    "update-bank-account": {
+      "sha256": "445c67812c27d78ae23161b3b2c2ca747e0b550dd999c01325eb1fcd76751c9d",
+      "recipe_sha256": "4497a90f4eb00efdd394c6b360ca7a78415b71d69714314d96ba847d8cf50d2f",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "af849f04546ebdb329aafb90d435f1326b29a4d2",
+      "git_dirty": false,
+      "drafts": 1,
+      "prompt_tokens": 824,
+      "completion_tokens": 1832,
+      "written_at": "2026-12-22T11:20:23.179184Z"
+    },
+    "update-contact-details": {
+      "sha256": "c1f688c500b9d61c37dd1d50df478749a8ad39452c50d196bd118707171fb50f",
+      "recipe_sha256": "4497a90f4eb00efdd394c6b360ca7a78415b71d69714314d96ba847d8cf50d2f",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "af849f04546ebdb329aafb90d435f1326b29a4d2",
+      "git_dirty": false,
+      "drafts": 1,
+      "prompt_tokens": 786,
+      "completion_tokens": 1947,
+      "written_at": "2026-12-22T11:20:24.853052Z"
+    },
+    "upi-pending-status": {
+      "sha256": "c84654a80ee9158b0877d703385d27c4c17f40ffd20b87345384c7b244cdd17f",
+      "recipe_sha256": "4497a90f4eb00efdd394c6b360ca7a78415b71d69714314d96ba847d8cf50d2f",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "af849f04546ebdb329aafb90d435f1326b29a4d2",
+      "git_dirty": false,
+      "drafts": 1,
+      "prompt_tokens": 819,
+      "completion_tokens": 1893,
+      "written_at": "2026-12-22T11:20:26.500720Z"
+    },
+    "wallet-limits": {
+      "sha256": "782ef69baa553f5fde5ffc8f0cf979b66bea2e3176462c7d8223fd11d85a7a97",
+      "recipe_sha256": "4497a90f4eb00efdd394c6b360ca7a78415b71d69714314d96ba847d8cf50d2f",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "af849f04546ebdb329aafb90d435f1326b29a4d2",
+      "git_dirty": false,
+      "drafts": 2,
+      "prompt_tokens": 1517,
+      "completion_tokens": 3259,
+      "written_at": "2026-12-22T11:20:29.074313Z"
+    },
+    "wallet-to-bank": {
+      "sha256": "2033cad71a26c854598c1db2cd76182446fb5da92a5cb1d002f08dc4ce6060a6",
+      "recipe_sha256": "4497a90f4eb00efdd394c6b360ca7a78415b71d69714314d96ba847d8cf50d2f",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "af849f04546ebdb329aafb90d435f1326b29a4d2",
+      "git_dirty": false,
+      "drafts": 4,
+      "prompt_tokens": 3375,
+      "completion_tokens": 4308,
+      "written_at": "2026-12-22T11:20:34.023681Z"
+    },
+    "wrong-item-received": {
+      "sha256": "cd2ee0526c4946bb23635d11361af6809b5454bc9f4527513477cc4958db8f36",
+      "recipe_sha256": "4497a90f4eb00efdd394c6b360ca7a78415b71d69714314d96ba847d8cf50d2f",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "af849f04546ebdb329aafb90d435f1326b29a4d2",
+      "git_dirty": false,
+      "drafts": 3,
+      "prompt_tokens": 2624,
+      "completion_tokens": 3928,
+      "written_at": "2026-12-22T11:20:37.857273Z"
+    }
+  }
+}
