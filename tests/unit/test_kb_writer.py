@@ -119,11 +119,28 @@ def test_a_rejected_draft_is_retried_with_the_problem_named(
     assert run.manifest()["wallet-caps"]["drafts"] == 2
 
 
-def test_an_empty_reply_is_asked_again_unchanged(tmp_path: Path) -> None:
+def test_the_log_names_problem_kinds_but_never_quotes_a_draft(
+    tmp_path: Path, caplog: pytest.LogCaptureFixture
+) -> None:
+    copied = "Secretive original wording that the teacher must never be shown"
+    overlap = _draft(json.dumps({"title": "Caps", "body": f"{BODY} {copied}."}))
+    run, transport = Run(tmp_path), ScriptedTransport(overlap, _draft(), _verdict("bad cap"), *GOOD)
+
+    assert run(transport) == 0
+    assert "secretive original wording" in _sent(transport, 1)  # the draft's own words, to fix
+    assert "too close to an existing document" in caplog.text
+    assert "teacher found 1 problems" in caplog.text
+    assert "secretive" not in caplog.text.lower()
+    assert "bad cap" not in caplog.text
+
+
+def test_an_empty_reply_is_not_asked_again_word_for_word(tmp_path: Path) -> None:
     run, transport = Run(tmp_path), ScriptedTransport(chat_completion(None), *GOOD)
 
     assert run(transport) == 0
-    assert _sent(transport, 1) == _sent(transport, 0)
+    first, second = (transport.calls[i][2]["messages"] for i in (0, 1))
+    assert second[:-1] == first
+    assert second[-1]["role"] == "user"
     assert run.manifest()["wallet-caps"]["prompt_tokens"] is None
 
 

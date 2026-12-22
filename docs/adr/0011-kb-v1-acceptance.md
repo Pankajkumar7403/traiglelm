@@ -18,6 +18,10 @@ have made them untrainable. The human does not review.
   single doc can be resampled until it reads well, which would be selection.
 - Inputs may be fixed from trial runs whose outputs are thrown away. Once the kept set is started,
   Claude does not change inputs because of what a kept doc says.
+- A set is discarded only because it is incomplete or a code or config fault was found, never because
+  of what its docs say. Logs name problem kinds and never quote drafts.
+- When a draft repeats 8 or more words of a reference, those words are quoted back from the draft.
+  The teacher learns that they match, but sees no other reference text.
 - Teachers are an explicit list of (model, weights, licence, host) in `config`. This replaces name
   patterns, which accepted closed and frontier-distilled models.
 - ADR-0005's "the generator raises on `frontier_draft` input" is met by the input type: the writer

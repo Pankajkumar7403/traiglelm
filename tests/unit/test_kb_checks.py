@@ -49,15 +49,26 @@ def test_a_faithful_draft_has_no_problems() -> None:
         ("Caps", f"{GOOD} {V0}", "too close to an existing document"),
     ],
 )
-def test_each_problem_is_named_without_quoting_v0(title: str, body: str, problem: str) -> None:
+def test_each_problem_is_named(title: str, body: str, problem: str) -> None:
     problems = draft_problems(FACTS, title, body, [V0])
 
     assert any(problem in p for p in problems), problems
-    assert not any("full KYC" in p for p in problems)
+
+
+def test_an_overlap_is_quoted_from_the_draft_and_nothing_more_of_the_reference() -> None:
+    body = f"{GOOD} Wallets with full KYC can hold a balance of plenty."
+
+    (problem,) = draft_problems(FACTS, "Caps", body, [V0])
+
+    assert '"wallets with full kyc can hold a balance of"' in problem
+    assert "stated limit" not in problem
 
 
 def test_shared_runs_ignore_case_punctuation_and_shorter_overlaps() -> None:
     assert shared_runs("a B, c d e f g h!", ["x a b c d e f g h y"], 8) == ["a b c d e f g h"]
+    assert shared_runs("a b c d e f g h i j", ["a b c d e f g h i"], 8) == ["a b c d e f g h i"]
+    twice = "a b c d e f g h x a b c d e f g h"
+    assert shared_runs(twice, ["a b c d e f g h"], 8) == ["a b c d e f g h"] * 2
     assert shared_runs("a b c d e f g", ["a b c d e f g"], 8) == []
     assert shared_runs("za b c d e f g h", ["a b c d e f g h"], 8) == []
 
