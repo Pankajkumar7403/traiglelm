@@ -101,6 +101,9 @@ class DecodingSettings(BaseModel):
     response_format: Literal["text", "json_object", "json_schema"] = "text"
     # None sends nothing; True/False is sent as `chat_template_kwargs` (vLLM, Qwen3 thinking).
     enable_thinking: bool | None = None
+    # None sends nothing, leaving the provider's default (high for the Cerebras teacher). Reasoning
+    # tokens count towards max_tokens.
+    reasoning_effort: Literal["none", "low", "medium", "high"] | None = None
 
     @model_validator(mode="after")
     def _sampling_is_pinned(self) -> Self:

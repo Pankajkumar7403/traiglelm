@@ -232,4 +232,6 @@ def _request_fields(
         }
     if decoding.enable_thinking is not None:
         fields["chat_template_kwargs"] = {"enable_thinking": decoding.enable_thinking}
+    if decoding.reasoning_effort is not None:
+        fields["reasoning_effort"] = decoding.reasoning_effort
     return fields

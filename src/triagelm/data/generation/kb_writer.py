@@ -74,10 +74,18 @@ def _save(path: Path, facts: DocFacts, title: str, body: str) -> None:
     replace_atomically(path, f"---\n{front}---\n{body.strip()}\n")
 
 
+def _tokens(result: Result) -> tuple[int | None, int | None]:
+    """Prompt and completion tokens over every call; None if the server omitted any."""
+    usages = [c.call.usage for c in result.completions]
+    known = [u for u in usages if u is not None]
+    if len(known) != len(usages):
+        return None, None
+    return sum(u.prompt_tokens for u in known), sum(u.completion_tokens for u in known)
+
+
 def _record(job: _Job, facts: DocFacts, result: Result) -> DocRecord:
     calls = [c.call for c in result.completions]
-    usages = [u for c in calls if (u := c.usage) is not None]
-    complete = len(usages) == len(calls)
+    prompt_tokens, completion_tokens = _tokens(result)
     return DocRecord(
         sha256=file_sha256(_doc_path(job.out, facts)),
         recipe_sha256=job.recipe,
@@ -93,8 +101,8 @@ def _record(job: _Job, facts: DocFacts, result: Result) -> DocRecord:
         git_sha=job.version.git_sha,
         git_dirty=job.version.dirty,
         drafts=result.drafts,
-        prompt_tokens=sum(u.prompt_tokens for u in usages) if complete else None,
-        completion_tokens=sum(u.completion_tokens for u in usages) if complete else None,
+        prompt_tokens=prompt_tokens,
+        completion_tokens=completion_tokens,
         written_at=datetime.now(UTC),
     )
 
@@ -128,6 +136,11 @@ def _write_all(job: _Job, client: ChatClient, todo: Sequence[DocFacts]) -> list[
         result = write_doc(client, facts, job.references, job.config.max_drafts)
         if result.draft is None:
             failed.append(facts.id)
+            logger.error(
+                "no draft of %s passed (%s prompt + %s completion tokens)",
+                facts.id,
+                *_tokens(result),
+            )
             continue
         _save(_doc_path(job.out, facts), facts, result.draft.title, result.draft.body)
         record = job.manifest.docs[facts.id] = _record(job, facts, result)

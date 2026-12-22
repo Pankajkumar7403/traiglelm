@@ -101,3 +101,14 @@ def test_an_endpoint_needs_no_route_but_a_chat_model_does() -> None:
         ChatModelConfig.model_validate(raw)
     with pytest.raises(ValidationError, match="credentials"):
         EndpointConfig.model_validate(raw | {"base_url": "https://u:p@example.com/v1"})
+
+
+@pytest.mark.parametrize("effort", [None, "low"])
+def test_reasoning_effort_is_sent_only_when_set(effort: str | None) -> None:
+    transport = ScriptedTransport(chat_completion("ok"))
+    config = _endpoint()
+    decoding = config.decoding.model_copy(update={"reasoning_effort": effort})
+
+    _client(transport, config.model_copy(update={"decoding": decoding})).complete(MESSAGES)
+
+    assert transport.calls[0][2].get("reasoning_effort") == effort

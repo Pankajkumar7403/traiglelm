@@ -127,13 +127,16 @@ def test_an_empty_reply_is_asked_again_unchanged(tmp_path: Path) -> None:
     assert run.manifest()["wallet-caps"]["prompt_tokens"] is None
 
 
-def test_one_doc_failing_every_draft_does_not_stop_the_others(tmp_path: Path) -> None:
+def test_one_doc_failing_every_draft_does_not_stop_the_others(
+    tmp_path: Path, caplog: pytest.LogCaptureFixture
+) -> None:
     run = Run(tmp_path, TWO)
     transport = ScriptedTransport(*[_draft("nope")] * 4, *GOOD)
 
     assert run(transport) == 1
     assert run.written() == ["wallet-top-ups"]
     assert list(run.manifest()) == ["wallet-top-ups"]
+    assert "wallet-caps passed (400 prompt + 160 completion tokens)" in caplog.text  # still paid
 
 
 def test_an_endpoint_failure_keeps_finished_docs(tmp_path: Path) -> None:

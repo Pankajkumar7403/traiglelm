@@ -9,7 +9,8 @@ max_drafts: 4
 decoding:
   temperature: 0.7
   top_p: 0.9
-  max_tokens: 4000  # room for the model's reasoning before the answer
+  max_tokens: 8000  # includes reasoning tokens
+  reasoning_effort: low  # at the default (high) most replies hit the token limit while reasoning
   seed: 20261222
   stop: []
   response_format: json_object
