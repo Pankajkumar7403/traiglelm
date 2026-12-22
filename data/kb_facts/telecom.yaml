@@ -1,0 +1,122 @@
+- id: bill-dispute
+  intents: [bill_query]
+  effective_date: 2026-01-01
+  topic: contested_charges
+  facts:
+    dispute_within: {max: 30, unit: days}
+    counted_from: bill_date
+    raised_from: bill_screen_in_app
+    late_fee_on_disputed_amount: false
+    rest_of_bill: pay_by_due_date
+    most_resolved_within: {max: 7, unit: working_days}
+    wrong_charge_outcome: credit_on_next_bill
+    unrequested_value_added_services: deactivated_and_fully_refunded
+- id: data-balance
+  intents: [data_balance]
+  effective_date: 2026-01-01
+  topic: usage_and_remaining_data
+  facts:
+    home_screen_shows: [remaining_data, talk_time, validity, daily_usage_history]
+    first_usage_alert: {exact: 50, unit: percent}
+    second_usage_alert: {exact: 90, unit: percent}
+    final_usage_alert: {exact: 100, unit: percent}
+    alerts_apply_to: [daily_data, monthly_data]
+    shown_usage_can_lag_by: {max: 30, unit: minutes}
+    postpaid_can_see: unbilled_usage_this_cycle
+    addon_packs_bought_from: same_screen
+    addon_data: added_on_top_of_plan
+- id: network-outage
+  intents: [network_issue]
+  effective_date: 2026-01-01
+  topic: service_disruption
+  facts:
+    planned_maintenance_notice: {exact: 24, unit: hours}
+    unplanned_outages_shown_on: service_status_page
+    status_searchable_by: pincode
+    status_shows: estimated_restoration_time
+    compensation_if_outage_longer_than: {min: 24, unit: hours}
+    prepaid_compensation: validity_extended_by_outage_duration
+    postpaid_compensation: pro_rata_rental_credit
+    single_customer_outage: usually_device_or_sim
+    handled_by: troubleshooting
+    outage_must_be_in: customer_area
+- id: new-sim-activation
+  intents: [sim_issue]
+  effective_date: 2026-01-01
+  topic: sim_activation
+  facts:
+    activation_time: {max: 4, unit: hours}
+    counted_from: identity_verification
+    verification_done: [in_store, at_doorstep]
+    needs: [sim_in_phone, confirmation_call_or_sms]
+    confirmation_prompted_by: welcome_message
+    number_port_time: {max: 3, unit: working_days}
+    old_sim_works_until_switch: true
+    if_not_active: support_checks_verification_rejection
+- id: plan-change
+  intents: [plan_change]
+  effective_date: 2026-01-01
+  topic: switching_plans
+  facts:
+    prepaid_change_by: recharging_with_new_plan
+    prepaid_default_start: after_current_plan
+    prepaid_immediate_if: customer_chooses_to_replace
+    postpaid_change_from: app
+    postpaid_changes_per_billing_cycle: {max: 1, unit: times}
+    upgrade_starts: immediately_with_pro_rata_charges
+    downgrade_starts: next_billing_cycle
+    postpaid_to_prepaid_needs: current_bill_paid
+    app_compares: [price, data, validity, included_services]
+- id: postpaid-bill
+  intents: [bill_query]
+  effective_date: 2026-01-01
+  topic: monthly_bill_contents
+  facts:
+    generated: same_date_every_month
+    due_after: {exact: 21, unit: days}
+    includes: [monthly_rental, extra_usage, value_added_services, one_time_charges, gst]
+    extra_usage_examples: [extra_data, international_calls]
+    first_or_changed_plan_bill: has_pro_rata_charges
+    first_bill_usually: higher_than_usual
+    itemised_bill_in: app
+    late_payment: fee_from_next_bill
+    due_counted_from: bill_generation
+- id: recharge-not-credited
+  intents: [recharge_not_credited]
+  effective_date: 2026-01-01
+  topic: unapplied_recharge
+  facts:
+    usually_applied_within: few_minutes
+    automatic_retry_after: {exact: 4, unit: hours}
+    if_still_fails: full_refund_to_source
+    failure_examples: [wrong_number_entered, plan_invalid_for_circle]
+    refund_timeline_follows: payment_method
+    wrong_but_valid_number_reversible: false
+    why_not_reversible: plan_already_used
+- id: sim-replacement
+  intents: [sim_issue]
+  effective_date: 2026-01-01
+  topic: replacement_sim
+  facts:
+    covers: [lost, stolen, damaged]
+    replaced_at: any_store
+    needs: original_photo_id
+    old_sim_blocked: immediately_on_replacement
+    keeps: [same_number, same_plan]
+    sms_paused_on_new_sim_for: {exact: 24, unit: hours}
+    sms_paused_directions: [incoming, outgoing]
+    lost_phone: report_from_app_first
+    report_effect: sim_blocked_until_replacement
+- id: slow-data
+  intents: [network_issue]
+  effective_date: 2026-01-01
+  topic: low_data_speed
+  facts:
+    most_common_cause: daily_high_speed_quota_used_up
+    reduced_speed_lasts_until: midnight
+    quota_shown_in: app
+    other_causes: [weak_indoor_signal, network_mode_3g_only, outdated_apn]
+    quick_fix: [restart_phone, toggle_airplane_mode]
+    support_checks_after: {exact: 2, unit: days}
+    condition: slow_everywhere_with_quota_left
+    support_can: [check_congestion, log_network_complaint]

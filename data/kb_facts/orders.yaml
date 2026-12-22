@@ -1,0 +1,209 @@
+- id: cancellation-after-dispatch
+  intents: [cancel_order, return_request]
+  effective_date: 2026-01-01
+  topic: stopping_shipped_orders
+  facts:
+    cancel_in_app: false
+    options: [refuse_at_door, accept_and_raise_return]
+    refused_prepaid_refund_starts_within: {max: 2, unit: business_days}
+    refund_counted_from: package_reaching_warehouse
+    then_follows: payment_method_refund_timeline
+    repeated_cod_refusal_can: disable_cash_on_delivery
+    cod_disabled_for: {exact: 90, unit: days}
+    return_must_be_within: return_window
+- id: cancellation-before-dispatch
+  intents: [cancel_order]
+  effective_date: 2026-01-01
+  topic: unshipped_order_cancellation
+  facts:
+    fee: none
+    cancelled_from: my_orders
+    allowed_until: dispatch
+    cancel_button_hidden_after: handover_to_courier
+    prepaid_refund_starts: immediately
+    refund_timeline_follows: original_payment_method
+    cash_on_delivery_refund: nothing_to_refund
+    items_can_be_cancelled_separately: true
+    cancelled_order_can_be_restored: false
+- id: change-delivery-address
+  intents: [change_delivery_address]
+  effective_date: 2026-01-01
+  topic: address_edits
+  facts:
+    changed_from: order_page
+    allowed_until: order_is_packed
+    new_address_must_be: [same_city, serviceable]
+    after_packing: cannot_change_label_printed
+    options_after_packing: [courier_holds_at_pickup_point, refuse_and_reorder]
+    contact_phone_editable_until: delivery
+- id: damaged-or-defective-item
+  intents: [damaged_item]
+  effective_date: 2026-01-01
+  topic: faulty_goods
+  facts:
+    report_physical_damage_within: {max: 48, unit: hours}
+    damage_report_needs: [item_photos, outer_packaging_photos]
+    report_defect_within: {max: 7, unit: days}
+    defect_example: phone_does_not_power_on
+    electronics_may_need: [technician_visit, remote_diagnosis]
+    approved_outcome: free_replacement
+    if_no_replacement: full_refund
+    later_defects_covered_by: brand_warranty
+    windows_counted_from: delivery
+- id: delivery-delay-compensation
+  intents: [delivery_delayed]
+  effective_date: 2026-01-01
+  topic: delayed_shipment_remedies
+  facts:
+    customer_options: [wait, refuse_at_door, return_after_delivery]
+    voucher_when_late_more_than: {min: 3, unit: business_days}
+    no_voucher_if_delay_from: [customer, address_issue, natural_event]
+    voucher_percent_of_order: {exact: 5, unit: percent}
+    voucher_cap: {max: 200, unit: rupees}
+    voucher_credited: after_delivery
+    support_can_force_delivery_day: false
+    support_can: [priority_handling, share_revised_date]
+    return_must_be_within: return_window
+- id: delivery-timelines
+  intents: [delivery_delayed, order_status]
+  effective_date: 2026-01-01
+  topic: shipping_durations
+  facts:
+    metro_delivery: {min: 3, max: 5, unit: business_days}
+    other_pincode_delivery: {min: 5, max: 7, unit: business_days}
+    remote_and_north_east_delivery: {max: 10, unit: business_days}
+    checkout_date_includes_this: true
+    not_business_days: [sundays, public_holidays]
+    working_days_equal_business_days: true
+    heavy_items: separate_schedule_on_product_page
+    heavy_item_examples: [furniture, large_appliances]
+    sale_event_extra_dispatch_time: {max: 1, unit: days}
+    sale_delay_shown_in_app: true
+- id: exchange-policy
+  intents: [exchange_request]
+  effective_date: 2026-01-01
+  topic: size_and_colour_swaps
+  facts:
+    eligible_categories: [fashion, footwear]
+    exchange_for: different_size_or_colour
+    exchange_window: {max: 10, unit: days}
+    window_counted_from: delivery
+    exchanges_per_order_item: once_only
+    fee: none
+    new_item_delivered_when: old_item_is_collected
+    if_out_of_stock: [exchange_option_hidden, return_for_refund]
+    different_product_exchange: return_and_reorder
+- id: missing-item-in-package
+  intents: [missing_item]
+  effective_date: 2026-01-01
+  topic: incomplete_package
+  facts:
+    covers: [missing_item, missing_part_like_charger]
+    report_within: {max: 48, unit: hours}
+    reported_from: my_orders
+    we_check: [packing_weight, warehouse_records]
+    check_usually_takes: {exact: 2, unit: business_days}
+    split_orders: packages_may_arrive_different_days
+    order_page_shows: expected_package_count
+    confirmed_missing_outcome: [resent_free, refunded]
+    windows_counted_from: delivery
+- id: non-returnable-items
+  intents: [return_request, policy_query]
+  effective_date: 2026-01-01
+  topic: return_exclusions
+  facts:
+    non_returnable: [innerwear, seal_broken_personal_care, seal_broken_beauty, perishable_groceries]
+    also_non_returnable: [gift_cards, digital_vouchers, software_licences, customised_or_engraved]
+    marked_on: product_page_before_purchase
+    non_returnable_arrives_damaged_or_expired: replacement_request_allowed
+    replacement_request_within: {max: 48, unit: hours}
+    request_needs: [item_photos, packaging_photos]
+    wrong_or_defective_items: follow_their_own_policies
+    those_policies_cover_non_returnable: true
+    windows_counted_from: delivery
+- id: order-tracking
+  intents: [order_status, delivery_delayed]
+  effective_date: 2026-01-01
+  topic: shipment_status
+  facts:
+    tracking_page_in: my_orders
+    available_from: order_confirmation
+    stages: [confirmed, packed, shipped, out_for_delivery, delivered]
+    tracking_can_lag_courier_by: {max: 12, unit: hours}
+    stage_updates_sent_by: [sms, app_notification]
+    trace_if_no_change_after_shipping: {min: 48, unit: hours}
+    trace_raised_with: courier
+    trace_first_update_within: {max: 24, unit: hours}
+    trace_result_within: {max: 5, unit: business_days}
+- id: refund-for-cod-orders
+  intents: [refund_status]
+  effective_date: 2026-01-01
+  topic: cod_money_back
+  facts:
+    refund_to: [in_app_wallet, bank_account]
+    chosen_when: raising_the_return
+    wallet_refund_within: {max: 24, unit: hours}
+    counted_from: quality_check
+    bank_refund_needs: verified_bank_account
+    bank_refund_time: {min: 3, max: 5, unit: working_days}
+    bank_refund_mode: neft
+    wrong_bank_details: credited_to_wallet_instead
+    customer_notified_of_bounce: true
+- id: refund-timelines
+  intents: [refund_status]
+  effective_date: 2026-01-01
+  topic: refund_speed
+  facts:
+    refund_starts_after: [cancellation_confirmed, return_passes_quality_check]
+    upi_refund: {min: 1, max: 3, unit: working_days}
+    net_banking_refund: {min: 3, max: 5, unit: working_days}
+    card_refund: {min: 5, max: 7, unit: working_days}
+    wallet_refund: {max: 24, unit: hours}
+    bank_statement_may_show_later: true
+    refund_reference_shown_on: order_page
+    reference_can_be_quoted_to: bank
+- id: return-pickup
+  intents: [return_request]
+  effective_date: 2026-01-01
+  topic: courier_collection
+  facts:
+    pickup_after: return_approval
+    collected_from: delivery_address
+    pickup_usually_within: {max: 2, unit: business_days}
+    pickup_date_shown_in: app
+    keep_item: packed_with_tags
+    courier_checks_item_at_door: true
+    pickup_cancelled_if: [item_used, item_incomplete, not_item_ordered]
+    failed_pickups_that_close_request: {exact: 2, unit: times}
+    can_raise_again_within: return_window
+    self_shipping: only_where_pickup_unavailable
+- id: return-window
+  intents: [return_request, policy_query]
+  effective_date: 2026-01-01
+  topic: return_eligibility
+  facts:
+    default_return_window: {max: 7, unit: days}
+    condition: [unused, original_tags, original_packaging]
+    fashion_and_footwear_window: {max: 10, unit: days}
+    no_change_of_mind_returns: [electronics, mobiles, appliances]
+    those_replaced_only_if: [damaged, defective, different_from_order]
+    those_refunded_only_if: no_replacement_available
+    damaged_report_within: {max: 48, unit: hours}
+    defective_or_different_report_within: {max: 7, unit: days}
+    window_shown_on: order_page
+    return_raised_from: my_orders
+    return_needs: [chosen_item, reason]
+    windows_counted_from: delivery
+- id: wrong-item-received
+  intents: [wrong_item]
+  effective_date: 2026-01-01
+  topic: incorrect_item
+  facts:
+    wrong_means_different: [model, size, colour, quantity]
+    request_raised_from: my_orders
+    report_within: {max: 7, unit: days}
+    applies_to_non_returnable_items: true
+    request_needs: [item_photos, shipping_label_photo]
+    correct_item_sent: free_after_pickup
+    if_out_of_stock: full_refund_to_original_method
+    windows_counted_from: delivery

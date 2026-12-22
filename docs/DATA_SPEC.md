@@ -68,6 +68,10 @@ title, blank line, body), sorted by id. Any rule break raises `KBError` naming t
   training (ADR-0002, ADR-0005). In T2.1 the open-weight teacher writes KB v1 from a structured
   facts table, not from v0 prose.
 
+The facts table is `data/kb_facts/<domain>.yaml` (`triagelm.data.kb_facts`): per doc, the id,
+intents, effective date, a topic slug and facts that are quantities, flags or slugs of at most
+6 words. A test keeps its ids, metadata and numbers equal to v0.
+
 ## Versioning
 Every dataset build writes `data/processed/<name>/MANIFEST.json`: git SHA, config hash,
 source counts, filter stats, dedupe stats, created_at.

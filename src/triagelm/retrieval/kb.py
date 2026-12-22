@@ -11,10 +11,10 @@ from collections import Counter
 from collections.abc import Hashable
 from datetime import date
 from pathlib import Path
-from typing import Any, Literal
+from typing import Annotated, Any, Literal
 
 import yaml
-from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, ValidationError
 
 from triagelm.schemas import Intent, PolicySnippet, Provenance
 
@@ -30,25 +30,28 @@ class KBError(ValueError):
     """A KB file or directory breaks the format. The message names the offending path."""
 
 
+def _are_unique(intents: tuple[Intent, ...]) -> tuple[Intent, ...]:
+    if len(set(intents)) != len(intents):
+        raise ValueError(f"duplicate intents: {[i.value for i in intents]}")
+    return intents
+
+
+DocId = Annotated[str, Field(pattern=r"^[a-z0-9]+(?:-[a-z0-9]+)*$")]
+DocIntents = Annotated[tuple[Intent, ...], Field(min_length=1), AfterValidator(_are_unique)]
+
+
 class PolicyDoc(BaseModel):
     """One validated policy document. KB-internal: only `PolicySnippet` leaves this package."""
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
-    id: str = Field(pattern=r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+    id: DocId
     title: str = Field(pattern=r"^[^\r\n]*\S[^\r\n]*$")  # one non-blank line
     domain: Domain
-    intents: tuple[Intent, ...] = Field(min_length=1)
+    intents: DocIntents
     effective_date: date = Field(strict=True)  # an unquoted YAML date, not a number or string
     provenance: Provenance
     body: str = Field(min_length=1)
-
-    @field_validator("intents")
-    @classmethod
-    def _intents_are_unique(cls, v: tuple[Intent, ...]) -> tuple[Intent, ...]:
-        if len(set(v)) != len(v):
-            raise ValueError(f"duplicate intents: {[i.value for i in v]}")
-        return v
 
 
 class _UniqueKeyLoader(yaml.SafeLoader):
@@ -70,6 +73,15 @@ def _construct_unique_mapping(
 _UniqueKeyLoader.add_constructor(
     yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, _construct_unique_mapping
 )
+
+
+def load_yaml_unique(text: str) -> object:
+    """`yaml.safe_load` that rejects duplicate mapping keys. Raises `yaml.YAMLError`."""
+    # _UniqueKeyLoader subclasses SafeLoader, so this constructs plain data only.
+    try:
+        return yaml.load(text, Loader=_UniqueKeyLoader)
+    except ValueError as e:  # PyYAML lets an impossible date such as 2026-13-01 escape as this
+        raise yaml.YAMLError(f"invalid value: {e}") from e
 
 
 def load_kb(kb_dir: Path) -> list[PolicySnippet]:
@@ -153,7 +165,7 @@ def _split_front_matter(text: str, path: Path) -> tuple[dict[str, Any], str]:
     if end is None:
         raise KBError(f"{path}: front matter is not closed with '---'")
     try:
-        meta = yaml.load("\n".join(lines[1:end]), Loader=_UniqueKeyLoader)
+        meta = load_yaml_unique("\n".join(lines[1:end]))
     except yaml.YAMLError as e:
         raise KBError(f"{path}: invalid YAML front matter: {e}") from e
     if not isinstance(meta, dict):

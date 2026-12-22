@@ -1,0 +1,85 @@
+- id: account-closure
+  intents: [close_account]
+  effective_date: 2026-01-01
+  topic: closure_conditions
+  facts:
+    closed_from: profile_section
+    requires: [no_open_orders, no_pending_refunds, no_unpaid_bills, no_active_emis]
+    wallet_balance_must_be: zero_or_transferred_to_bank
+    cooling_off_period: {exact: 30, unit: days}
+    login_during_cooling_off: cancels_the_closure
+    same_mobile_can_open_new_account: true
+    not_carried_to_new_account: [order_history, cashback, rewards]
+- id: account-lock
+  intents: [login_issue]
+  effective_date: 2026-01-01
+  topic: temporary_lockout
+  facts:
+    failed_attempts_that_lock: {exact: 5, unit: times}
+    failed_attempt_types: [wrong_password, wrong_otp]
+    lock_duration: {exact: 24, unit: hours}
+    lifts_automatically: true
+    support_can_unlock_earlier: false
+    still_works_during_lock: [wallet_payments_elsewhere, card_payments_elsewhere]
+    if_not_the_customer: [change_password_after_lock, review_recent_logins]
+    recent_logins_shown_in: security_settings
+    login_record_shows: [device, location]
+- id: data-deletion
+  intents: [close_account, policy_query]
+  effective_date: 2026-01-01
+  topic: personal_data_erasure
+  facts:
+    requested_from: privacy_section_in_profile
+    requested_when: asking_for_account_closure
+    deletion_starts: after_closure_is_final
+    deletion_completed_within: {max: 30, unit: days}
+    retained_as_law_requires: [invoices, payment_records, kyc_documents]
+    data_copy_downloadable_before_deletion: true
+    marketing_optout_without_deleting_account: true
+    deletion_counted_from: final_closure
+- id: login-troubleshooting
+  intents: [login_issue]
+  effective_date: 2026-01-01
+  topic: sign_in_problems
+  facts:
+    login_methods: [mobile_number_with_otp, password_if_set]
+    password_reset_by: otp_to_registered_number
+    common_causes: [outdated_app, changed_mobile_number, wrong_phone_date_or_time]
+    usual_fix: [update_app, check_number]
+    lost_registered_number: update_through_account_recovery
+- id: otp-not-received
+  intents: [otp_not_received]
+  effective_date: 2026-01-01
+  topic: missing_otp
+  facts:
+    delivered_by: sms_to_registered_number
+    otp_valid_for: {exact: 10, unit: minutes}
+    resend_allowed_after: {exact: 30, unit: seconds}
+    resends_per_hour: {max: 5, unit: times}
+    do_not_disturb_blocks_otp: false
+    common_causes: [weak_signal, full_sms_inbox, recently_ported_number, replaced_number, spam_filter]
+    alternative_for_login: otp_by_voice_call
+- id: update-bank-account
+  intents: [update_account_details]
+  effective_date: 2026-01-01
+  topic: bank_account_update
+  facts:
+    changed_from: profile_section
+    used_for: [refunds, wallet_transfers]
+    verification_deposit: {exact: 1, unit: rupees}
+    verification_match: holder_name_against_kyc_name
+    joint_account_allowed_if: customer_is_a_holder
+    new_account_wallet_transfer_hold: {exact: 24, unit: hours}
+    refunds_in_progress_go_to: previously_linked_account
+    deposit_made_by: us
+- id: update-contact-details
+  intents: [update_account_details]
+  effective_date: 2026-01-01
+  topic: identity_and_contact_updates
+  facts:
+    email_changed_in: profile_section
+    email_confirmed_by: link_sent_to_new_address
+    mobile_change_needs: otp_on_old_and_new
+    old_number_unavailable: account_recovery_with_selfie_and_id
+    recovery_takes_up_to: {max: 48, unit: hours}
+    name_or_birth_date_change: fresh_kyc_matching_documents

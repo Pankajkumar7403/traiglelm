@@ -4,13 +4,15 @@ Newest first. Each entry: date, task ID, what changed, what's next, open questio
 Claude reads the top of this file after context compaction (SessionStart hook).
 
 ## Current focus
-Task: T2.1b KB facts table (next; T1.3d and T1.4b wait for the human's baseline runs).
-Next step: plan T2.1b: typed facts (numbers, windows, conditions; no prose) per v0 doc, loader + coverage test.
-  T2.1c/d need a teacher endpoint from the human (open-weight model, e.g. Qwen3 or DeepSeek-V3 on a GPU or hosted API).
+Task: T2.1c KB v1 writer (next; T1.3d and T1.4b wait for the baseline runs).
+Next step: plan T2.1c: `TeacherConfig` (qwen-3.8-27b on Cerebras, licence recorded), writer from `data/kb_facts`,
+  8-word overlap check against v0, import-linter exception (ADR-0010); ask before the paid run.
   To run a baseline: `uv run python -m triagelm.evaluation.cli --model configs/models/<m>.yaml --dataset <jsonl> --system <name>`.
 Blockers: none for T2.1b.
 
 ## Log
+- 2026-12-22 T2.1b: `data/kb_facts/*.yaml` (50 docs: quantities, flags, slugs of at most 6 words, so no v0 prose)
+  and `data/kb_facts.load_kb_facts`; tests keep ids, metadata and numbers equal to v0; `retrieval.kb.load_yaml_unique`.
 - 2026-12-22 T0.4 done: the human promoted test_v0 (150 records); a test pins frozen bytes to the manifest and the
   reviewed candidates. T0.1 done: first push, CI green on 23cf26a.
 - 2026-12-18 T2.1a (ADR-0010): `inference/client.py` `ChatClient.complete -> Completion` extracted from `ChatModel` (transport,

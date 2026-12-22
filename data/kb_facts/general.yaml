@@ -1,0 +1,82 @@
+- id: feedback
+  intents: [feedback]
+  effective_date: 2026-01-01
+  topic: ratings_and_suggestions
+  facts:
+    can_rate_in_app: [orders, deliveries, support_conversations]
+    comments_allowed: true
+    ratings_of: [delivery_partners, support_agents]
+    ratings_shared_with: their_teams
+    ratings_shared_every: week
+    ratings_used_for: training
+    suggestions_sent_from: help_share_feedback
+    every_item_gets_a_reply: false
+    issues_needing_action: raise_a_support_ticket
+- id: fraud-awareness
+  intents: [unauthorized_transaction, policy_query]
+  effective_date: 2026-01-01
+  topic: scam_prevention
+  facts:
+    we_never_ask_for: [otp, pin, cvv, password, card_number]
+    never_asked_through: [phone, sms, email, chat]
+    we_ask_to_install_screen_sharing: false
+    refund_needs_qr_scan_or_pin: false
+    upi_pin_is_only_for: sending_money
+    report_suspicious_contact_from: the_app
+    if_otp_was_shared: [block_wallet, block_our_cards, call_bank_for_others]
+    block_when: immediately
+    block_from: the_app
+- id: grievance-process
+  intents: [complaint]
+  effective_date: 2026-01-01
+  topic: complaint_handling
+  facts:
+    every_complaint_gets: ticket_number
+    acknowledged_within: {max: 24, unit: hours}
+    most_resolved_within: {max: 7, unit: working_days}
+    escalate_to: grievance_officer
+    escalate_if: [unsatisfied_with_resolution, unresolved_past_deadline]
+    unresolved_escalation_after: {exact: 15, unit: days}
+    escalated_from: ticket_page
+    officer_replies_within: {max: 10, unit: working_days}
+    ticket_history_visible_in_app: true
+    reopen_closed_ticket_within: {max: 7, unit: days}
+- id: human-agent-escalation
+  intents: [request_human, complaint]
+  effective_date: 2026-01-01
+  topic: handover_to_person
+  facts:
+    can_ask_at_any_point_in: chat
+    history_passed_to_agent: true
+    waiting_time_shown_before_handover: true
+    suspected_fraud_goes_to: fraud_team
+    routed_to_senior_agent: [legal_notice, threat, repeated_contact_same_unresolved_issue]
+    repeated_contact_means: {exact: 3, unit: times}
+    only_human_agents_can_raise: priority_tickets
+- id: support-channels
+  intents: [request_human, policy_query]
+  effective_date: 2026-01-01
+  topic: contact_options
+  facts:
+    chat_available_hours_per_day: {exact: 24, unit: hours}
+    chat_answered_first_by: virtual_assistant
+    human_handover_on_request: true
+    phone_support_opens: {exact: 8, unit: am}
+    phone_support_closes: {exact: 10, unit: pm}
+    phone_support_days: every_day
+    phone_number_listed_in: help_section
+    email_reply_within: {max: 24, unit: hours}
+    fraud_and_blocked_cards_handled: any_hour_including_phone
+- id: support-response-times
+  intents: [complaint, policy_query]
+  effective_date: 2026-01-01
+  topic: reply_and_resolution_targets
+  facts:
+    virtual_assistant_answers_within: {max: 2, unit: minutes}
+    human_agent_usually_within: {max: 10, unit: minutes}
+    email_and_ticket_reply_within: {max: 24, unit: hours}
+    refund_or_payment_trace_up_to: {max: 7, unit: working_days}
+    courier_investigation_up_to: {max: 5, unit: business_days}
+    fraud_investigation_up_to: {max: 10, unit: working_days}
+    ticket_shows: expected_resolution_date
+    customer_notified_if_date_changes: true

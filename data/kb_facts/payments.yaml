@@ -1,0 +1,178 @@
+- id: card-blocked
+  intents: [card_blocked]
+  effective_date: 2026-01-01
+  topic: card_blocks
+  facts:
+    applies_to: [debit_cards_we_issue, credit_cards_we_issue]
+    other_bank_cards: handled_by_that_bank
+    can_be_blocked_by: [customer_from_app, us]
+    we_block_for: [repeated_wrong_pin, suspected_fraud]
+    wrong_pin_block_lifts_after: {exact: 24, unit: hours}
+    temporary_customer_block: unblock_from_app
+    fraud_block_lifts_when: transactions_confirmed_with_fraud_team
+    permanent_block_reversible: false
+    replacement_card_from: the_app
+- id: card-declined
+  intents: [card_blocked, payment_failed]
+  effective_date: 2026-01-01
+  topic: card_decline_reasons
+  facts:
+    common_causes:
+      - insufficient_balance_or_limit
+      - wrong_expiry_or_cvv
+      - online_payments_disabled
+      - daily_limit_reached
+    enabled_separately: [international_use, contactless_use]
+    settings_changed_in: bank_app
+    decline_reason_shown_in: payment_history
+    usual_workaround: another_payment_method
+- id: cashback-rules
+  intents: [cashback_missing]
+  effective_date: 2026-01-01
+  topic: cashback_crediting
+  facts:
+    credited_to: in_app_wallet
+    credited_after: return_window_closes
+    usually_within: {max: 7, unit: days}
+    offer_page_shows: [minimum_order_value, maximum_cashback, usage_limit]
+    cancelled_if: [order_cancelled, order_returned, offer_overused]
+    expected_date_shown_on: order_page
+- id: double-charge
+  intents: [double_charged]
+  effective_date: 2026-01-01
+  topic: duplicate_payment
+  facts:
+    usual_cause: retry_while_first_still_processing
+    payments_kept_against_order: only_one
+    duplicate_refunded: automatically_to_source
+    upi_refund: {min: 1, max: 3, unit: working_days}
+    net_banking_refund: {min: 3, max: 5, unit: working_days}
+    card_refund: {min: 5, max: 7, unit: working_days}
+    both_shown_in: order_payment_history
+    escalate_if_not_refunded_after: {exact: 7, unit: working_days}
+    escalation_needs: both_transaction_ids
+- id: emi-conversion
+  intents: [emi_query]
+  effective_date: 2026-01-01
+  topic: instalment_options
+  facts:
+    order_value_must_exceed: {min: 3000, unit: rupees}
+    pay_with: [eligible_credit_cards, some_debit_cards, pay_later_plan]
+    requires: completed_kyc
+    tenure: {min: 3, max: 24, unit: months}
+    no_cost_emi_means: interest_given_as_upfront_discount
+    bank_may_still_charge: [processing_fee, gst_on_interest]
+    amounts_shown: before_payment
+    convert_after_payment: depends_on_bank_in_bank_app
+- id: emi-foreclosure
+  intents: [emi_query]
+  effective_date: 2026-01-01
+  topic: early_emi_closure
+  facts:
+    pay_later_close: any_time_from_app
+    pay_later_close_by_paying: outstanding_principal
+    pay_later_foreclosure_charge: none
+    pay_later_interest_charged_up_to: closure_date
+    card_emi_foreclosure_by: issuing_bank
+    card_emi_fee_up_to: {max: 3, unit: percent}
+    fee_based_on: outstanding_amount
+    on_order_return: emi_plan_cancelled
+    card_emi_cancelled_by: issuing_bank
+    returned_card_emi_interest_maybe_kept: true
+    further_instalments_charged_after_return: false
+- id: failed-payment-reversal
+  intents: [payment_failed]
+  effective_date: 2026-01-01
+  topic: debit_without_order
+  facts:
+    order_placed: false
+    reversed: automatically_to_source_account
+    usually_within: {max: 2, unit: working_days}
+    at_most: {max: 5, unit: working_days}
+    request_needed: false
+    support_can_trace_after_deadline: true
+    trace_needs: transaction_id_or_utr
+    utr_found_in: [bank_statement, upi_app]
+- id: kyc-documents
+  intents: [kyc_issue]
+  effective_date: 2026-01-01
+  topic: identity_verification
+  facts:
+    required: pan_card
+    one_address_proof_of: [aadhaar, passport, voter_id, driving_licence]
+    uploaded_in: app
+    followed_by: [video_verification_or_selfie_match]
+    usually_verified_within: {max: 24, unit: hours}
+    at_most: {max: 48, unit: hours}
+    until_complete_wallet_limit: minimum_level
+    unavailable_examples_until_complete: [pay_later, emi]
+    status_shown_in: profile_section
+    status_changes_from_pending_to: [verified, rejected]
+    applies_to: full_kyc
+- id: kyc-rejection
+  intents: [kyc_issue]
+  effective_date: 2026-01-01
+  topic: failed_verification
+  facts:
+    reasons: [blurred_or_cut_off, name_mismatch, birth_date_mismatch]
+    other_reasons: [expired_document, selfie_mismatch]
+    rejection_reason_shown_in: app
+    resubmit: immediately_after_fixing
+    spelling_or_initial_mismatch: correct_source_record_first
+    rejections_before_video_call: {exact: 3, unit: times}
+- id: unauthorized-transaction
+  intents: [unauthorized_transaction]
+  effective_date: 2026-01-01
+  topic: unrecognised_transaction_report
+  facts:
+    do_first: [block_wallet, block_our_cards, call_bank_for_others]
+    then: report_to_us
+    zero_liability_if_reported_within: {max: 5, unit: working_days}
+    counted_from: transaction_alert
+    zero_liability_needs: investigation_confirms_unauthorised
+    handled_by: fraud_team
+    customer_gets: case_number
+    investigation_finishes_within: {max: 10, unit: working_days}
+    confirmed_amounts_credited_by: end_of_investigation_period
+    block_when: immediately
+    block_from: the_app
+- id: upi-pending-status
+  intents: [payment_failed]
+  effective_date: 2026-01-01
+  topic: unconfirmed_upi_payment
+  facts:
+    pending_means: bank_has_not_confirmed
+    resolves_on_its_own_within: {max: 48, unit: hours}
+    outcomes: [succeeds_and_order_confirmed, fails_and_money_reversed]
+    pay_again_while_pending: false
+    paying_again_risk: both_payments_go_through
+    success_after_cancel_refunded_within: {max: 3, unit: working_days}
+- id: wallet-limits
+  intents: [wallet_issue]
+  effective_date: 2026-01-01
+  topic: wallet_caps
+  facts:
+    minimum_kyc_balance_cap: {max: 10000, unit: rupees}
+    minimum_kyc_use: purchases_only
+    full_kyc_balance_cap: {max: 200000, unit: rupees}
+    full_kyc_allows: transfer_to_bank
+    adding_over_limit: declined_before_payment
+    inactive_after_unused: {exact: 12, unit: months}
+    reactivation: from_app_with_fresh_otp
+    balance_ever_lost: false
+    current_limit_shown_on: wallet_screen
+- id: wallet-to-bank
+  intents: [wallet_issue]
+  effective_date: 2026-01-01
+  topic: wallet_withdrawal
+  facts:
+    requires: full_kyc
+    destination: own_verified_bank_account
+    free_transfer_per_month: {max: 25000, unit: rupees}
+    fee_above_that: {exact: 1, unit: percent}
+    most_arrive_within: {max: 2, unit: hours}
+    all_arrive_within: {max: 1, unit: working_days}
+    failed_transfer: money_returns_to_wallet
+    failed_transfer_return_within: {max: 24, unit: hours}
+    failure_example: closed_bank_account
+    not_transferable: [cashback_balance, promotional_balance]
