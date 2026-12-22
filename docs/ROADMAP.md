@@ -5,13 +5,13 @@ Each task has acceptance criteria. Don't start a task until the previous milesto
 Status: `[ ]` todo, `[~]` in progress, `[x]` done.
 
 ## M0: Foundations (week 1)
-- [~] **T0.1 Repo scaffold green.** AC: `make setup && make check` pass locally and in CI.
+- [x] **T0.1 Repo scaffold green.** AC: `make setup && make check` pass locally and in CI.
 - [x] **T0.2 Schemas v1.** Intent enum (30-35), tool specs (6-8), `TriageOutput` validation rules. AC: 100% branch coverage on `schemas.py`.
 - [x] **T0.3 Policy KB v0.** 40-80 markdown docs in `data/kb/`. AC: loader returns `PolicySnippet`s; test checks IDs are unique.
   - [x] **T0.3a Format + loader.** AC: loader and validation tested on fixtures; duplicate IDs raise.
   - [x] **T0.3b Content.** AC: 40-80 docs with provenance (ADR-0005); content tests green.
   - [x] **T0.3c Provenance enforcement** (ADR-0005). `TrainingExample` rejects non-trainable snippets/records and non-`train` splits; `EvalRecord.provenance`; import-linter contracts for `data` and `training`. AC: tests for each rejection; `make imports` enforces the new boundaries.
-- [~] **T0.4 Test set v0** (ADR-0006: Claude-drafted, model cross-labelled; a human-written `test_v1` supersedes it). 150 labelled messages in `data/eval/frozen/test_v0.jsonl`. AC: all parse as `EvalRecord`.
+- [x] **T0.4 Test set v0** (ADR-0006: Claude-drafted, model cross-labelled; a human-written `test_v1` supersedes it). 150 labelled messages in `data/eval/frozen/test_v0.jsonl`. AC: all parse as `EvalRecord`.
   - [x] **T0.4a Test-set tooling.** `data/test_set.py`: strict JSONL loader, write-once promotion into `frozen/` (human runs it), Cohen's kappa. AC: tests with hand-computed kappa; promotion refuses overwrite and non-`test_frozen` records.
   - [x] **T0.4b Content.** ADR-0006 on authorship (specs say human-written; the human delegated it); 150 candidates; independent blind second labelling; adjudication log. AC: all parse as `EvalRecord`; kappa reported.
 

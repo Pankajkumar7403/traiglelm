@@ -1,5 +1,6 @@
-"""Content checks on the test_v0 candidates (ADR-0006) before the human promotes them."""
+"""Content checks on test_v0 (ADR-0006): the candidates and the promoted frozen set."""
 
+import hashlib
 import json
 import re
 from collections import Counter
@@ -11,11 +12,12 @@ import pytest
 
 from triagelm.config import load_eval_gate
 from triagelm.data.agreement import cohen_kappa
-from triagelm.data.test_set import load_records, normalise_text
+from triagelm.data.test_set import check_manifest, load_records, normalise_text
 from triagelm.schemas import EvalRecord, Intent, Language
 
 ROOT = Path(__file__).resolve().parents[2]
 CANDIDATES = ROOT / "data" / "eval" / "candidates"
+FROZEN = ROOT / "data" / "eval" / "frozen" / "test_v0.jsonl"
 EXPECTED_RECORDS = 150
 MIN_PER_INTENT = 3
 MIN_SHARE_PER_LANGUAGE = 0.2
@@ -25,6 +27,8 @@ ANNOTATIONS = [f"{rnd}.labels_{who}" for rnd in ROUNDS for who in "ab"]
 KAPPA_FIELDS = ("intent", "urgency", "language", "tool")
 EXACT_FIELDS = ("tool_args", "entities")
 REPORTED_DECIMALS = 3
+# Changing the frozen set means changing this line, so it cannot pass review unnoticed.
+FROZEN_SHA256 = "35c628be4e41561a9a5f56cc73fd623a6c4714fc61441f8c03ec754d372e95fb"
 QUOTED = re.compile(r'"([^"|\n]+(?:\n[^"|\n]+)?)"')  # one quote, may wrap once, never across cells
 
 
@@ -53,6 +57,13 @@ def _copies(sources: list[str]) -> dict[str, list[str]]:
 
 def test_has_the_expected_number_of_records() -> None:
     assert len(_records()) == EXPECTED_RECORDS
+
+
+def test_frozen_set_is_the_reviewed_candidates_and_matches_its_manifest() -> None:
+    digest = hashlib.sha256(FROZEN.read_bytes()).hexdigest()
+    assert digest == FROZEN_SHA256
+    assert check_manifest(FROZEN, digest, EXPECTED_RECORDS)
+    assert tuple(load_records(FROZEN)) == _records()
 
 
 def test_every_record_is_an_untrainable_test_record() -> None:

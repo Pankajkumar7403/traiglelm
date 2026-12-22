@@ -8,9 +8,11 @@ Task: T2.1b KB facts table (next; T1.3d and T1.4b wait for the human's baseline 
 Next step: plan T2.1b: typed facts (numbers, windows, conditions; no prose) per v0 doc, loader + coverage test.
   T2.1c/d need a teacher endpoint from the human (open-weight model, e.g. Qwen3 or DeepSeek-V3 on a GPU or hosted API).
   To run a baseline: `uv run python -m triagelm.evaluation.cli --model configs/models/<m>.yaml --dataset <jsonl> --system <name>`.
-Blockers: T0.1 CI half needs a GitHub remote + first push (human). T0.4 promotion: human runs the command in docs/plans/T0.4-test-set.md. Default branch renamed `master` -> `main`.
+Blockers: none for T2.1b.
 
 ## Log
+- 2026-12-22 T0.4 done: the human promoted test_v0 (150 records); a test pins frozen bytes to the manifest and the
+  reviewed candidates. T0.1 done: first push, CI green on 23cf26a.
 - 2026-12-18 T2.1a (ADR-0010): `inference/client.py` `ChatClient.complete -> Completion` extracted from `ChatModel` (transport,
   key, retries, diagnostics in one place); `EndpointConfig` split from `ChatModelConfig`; T2.1 split a-d. Generation will call
   models only via this client from `data.generation` (contract exception lands in T2.1c). 494 tests.
