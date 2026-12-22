@@ -5,13 +5,13 @@ from __future__ import annotations
 import hashlib
 import json
 from pathlib import Path
-from typing import Literal, Self, TypeVar
+from typing import Annotated, Literal, Self, TypeVar
 from urllib.parse import urlsplit
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from triagelm.schemas import Route, output_json_schema
+from triagelm.schemas import Language, Route, output_json_schema
 
 _Config = TypeVar("_Config", bound=BaseModel)
 _LOOPBACK_HOSTS = frozenset({"localhost", "127.0.0.1", "::1"})
@@ -174,6 +174,30 @@ class TeacherConfig(EndpointConfig):
 
 def load_teacher_config(path: Path) -> TeacherConfig:
     return _load_yaml(path, TeacherConfig)
+
+
+Tone = Literal["calm", "polite", "annoyed", "worried", "confused", "rushed"]
+Length = Literal["very_short", "short", "medium"]
+Typos = Literal["none", "few", "many"]
+_Weight = Annotated[int, Field(ge=1)]
+
+
+class MessagePlanConfig(BaseModel):
+    """How generated training messages vary (configs/message_plan.yaml, T2.1d)."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    seed: int
+    year: int = Field(ge=2000, le=2100)
+    optional_slot_rate: float = Field(ge=0.0, le=1.0)
+    languages: dict[Language, _Weight] = Field(min_length=1)
+    tones: dict[Tone, _Weight] = Field(min_length=1)
+    lengths: dict[Length, _Weight] = Field(min_length=1)
+    typos: dict[Typos, _Weight] = Field(min_length=1)
+
+
+def load_message_plan_config(path: Path) -> MessagePlanConfig:
+    return _load_yaml(path, MessagePlanConfig)
 
 
 class RunSettings(BaseModel):

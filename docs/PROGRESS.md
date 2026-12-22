@@ -4,13 +4,15 @@ Newest first. Each entry: date, task ID, what changed, what's next, open questio
 Claude reads the top of this file after context compaction (SessionStart hook).
 
 ## Current focus
-Task: T2.1d message generation (next; T1.3d and T1.4b wait for the baseline runs).
-Next step: plan T2.1d: seeded plan of (intent, language, persona, slots), several messages per teacher call to keep
-  the cost down, trial, then ask the human before the paid run. ADR-0011 applies to messages too: decide it in the plan.
+Task: T2.1d2 scenario writer (docs/plans/T2.1d-messages.md, ADR-0012).
+Next step: `data/generation/` module where the teacher proposes situations with labels per intent and per escalation
+  reason; code checks plus a blind teacher call accept them. Fake teacher first; the real run needs the human's yes.
   To run a baseline: `uv run python -m triagelm.evaluation.cli --model configs/models/<m>.yaml --dataset <jsonl> --system <name>`.
-Blockers: none for building T2.1d; its paid run needs the human's yes.
+Blockers: none for building T2.1d2-d3; its paid run needs the human's yes.
 
 ## Log
+- 2026-12-22 T2.1d1: ADR-0012 (teacher proposes situations and labels; a Claude-written scenario file failed the audit
+  and was discarded). `data/scenarios.py` contract, `data/message_plan.py` seeded plan, `configs/message_plan.yaml`.
 - 2026-12-22 T2.1c2 done: KB v1 (`data/kb_v1/`), 49 `open_weight` docs by qwen-3.8-27b with a MANIFEST; `card-declined`
   failed every draft and is left out. `test_kb_v1_content.py` checks ids, hashes, recipe and every code check.
 - 2026-12-22 T2.1c2 second run 45/50, discarded: retries could not help (fixed seed, no hint which wording overlapped).

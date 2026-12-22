@@ -1,0 +1,8 @@
+# How generated training messages vary (T2.1d). Weights are relative.
+seed: 20261223
+year: 2026  # for dates and billing months
+optional_slot_rate: 0.5
+languages: {hinglish: 5, en: 3, hi: 2}
+tones: {calm: 1, polite: 1, annoyed: 1, worried: 1, confused: 1, rushed: 1}
+lengths: {very_short: 2, short: 5, medium: 3}
+typos: {none: 5, few: 4, many: 1}
