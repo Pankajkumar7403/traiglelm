@@ -19,3 +19,4 @@ mlruns/
 *.safetensors
 .claude/settings.local.json
 .import_linter_cache/
+debug.log
