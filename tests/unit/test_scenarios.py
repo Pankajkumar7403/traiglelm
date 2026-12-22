@@ -27,6 +27,11 @@ def test_a_valid_scenario_with_names_and_an_instrument() -> None:
     assert Scenario.model_validate(raw).payment_method == "card"
 
 
+def test_a_network_generation_is_not_an_identifier() -> None:
+    raw = BASE | {"situation": "Happy that 5G works at home"}
+    assert Scenario.model_validate(raw).situation.endswith("home")
+
+
 def test_an_emi_situation_may_name_the_card_it_runs_on() -> None:
     raw = BASE | {"intent": "emi_query", "payment_method": "emi"}
     raw["situation"] = "Wants to convert a credit card purchase to EMI"

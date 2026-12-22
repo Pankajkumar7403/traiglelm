@@ -51,9 +51,9 @@ _METHOD_OF: Mapping[Intent, PaymentMethod] = {
 }
 _ALWAYS_HIGH: frozenset[EscalationReason] = frozenset({"fraud", "legal", "abuse"})
 # A situation with an identifier or a date would put an entity in the message that no slot records.
-# "May" is left out: it is mostly the verb.
+# "May" is left out (mostly the verb), and 4G or 5G is allowed.
 _SPECIFICS = re.compile(
-    r"\d|\b(?:january|february|march|april|june|july|august|september|october|november|december)\b",
+    r"\d(?!g\b)|\b(?:january|february|march|april|june|july|august|september|october|november|december)\b",
     re.IGNORECASE,
 )
 

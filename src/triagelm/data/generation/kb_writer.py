@@ -11,7 +11,6 @@ import inspect
 import logging
 import os
 from collections.abc import Mapping, Sequence
-from datetime import UTC, datetime
 from pathlib import Path
 from typing import NamedTuple
 
@@ -28,11 +27,13 @@ from triagelm.data.generation.manifest import (
     DocRecord,
     KBManifest,
     ManifestError,
+    call_record,
     file_sha256,
     load_manifest,
     recipe_sha256,
     save_manifest,
     sha256_text,
+    token_totals,
 )
 from triagelm.data.kb_facts import DocFacts, load_kb_facts
 from triagelm.inference.client import ChatClient, ChatClientError, Transport, urllib_transport
@@ -74,37 +75,9 @@ def _save(path: Path, facts: DocFacts, title: str, body: str) -> None:
     replace_atomically(path, f"---\n{front}---\n{body.strip()}\n")
 
 
-def _tokens(result: Result) -> tuple[int | None, int | None]:
-    """Prompt and completion tokens over every call; None if the server omitted any."""
-    usages = [c.call.usage for c in result.completions]
-    known = [u for u in usages if u is not None]
-    if len(known) != len(usages):
-        return None, None
-    return sum(u.prompt_tokens for u in known), sum(u.completion_tokens for u in known)
-
-
 def _record(job: _Job, facts: DocFacts, result: Result) -> DocRecord:
-    calls = [c.call for c in result.completions]
-    prompt_tokens, completion_tokens = _tokens(result)
-    return DocRecord(
-        sha256=file_sha256(_doc_path(job.out, facts)),
-        recipe_sha256=job.recipe,
-        model=job.config.model,
-        served_models=tuple(sorted({c.served_model for c in calls if c.served_model})),
-        system_fingerprints=tuple(
-            sorted({c.system_fingerprint for c in calls if c.system_fingerprint})
-        ),
-        weights=job.config.weights,
-        licence=job.config.licence,
-        base_url=job.config.base_url,
-        decoding=job.config.decoding,
-        git_sha=job.version.git_sha,
-        git_dirty=job.version.dirty,
-        drafts=result.drafts,
-        prompt_tokens=prompt_tokens,
-        completion_tokens=completion_tokens,
-        written_at=datetime.now(UTC),
-    )
+    made = call_record(job.config, job.version, job.recipe, result.completions, result.drafts)
+    return DocRecord(**made.model_dump(), sha256=file_sha256(_doc_path(job.out, facts)))
 
 
 def _missing(job: _Job, facts: Sequence[DocFacts]) -> list[DocFacts]:
@@ -139,7 +112,7 @@ def _write_all(job: _Job, client: ChatClient, todo: Sequence[DocFacts]) -> list[
             logger.error(
                 "no draft of %s passed (%s prompt + %s completion tokens)",
                 facts.id,
-                *_tokens(result),
+                *token_totals(result.completions),
             )
             continue
         _save(_doc_path(job.out, facts), facts, result.draft.title, result.draft.body)

@@ -176,6 +176,20 @@ def load_teacher_config(path: Path) -> TeacherConfig:
     return _load_yaml(path, TeacherConfig)
 
 
+class ScenarioConfig(BaseModel):
+    """How many situations the teacher proposes and keeps per job (configs/scenarios.yaml)."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    proposals: int = Field(ge=1, le=20)
+    keep: int = Field(ge=1, le=99)
+    max_similarity: float = Field(ge=0.0, le=1.0)
+
+
+def load_scenario_config(path: Path) -> ScenarioConfig:
+    return _load_yaml(path, ScenarioConfig)
+
+
 Tone = Literal["calm", "polite", "annoyed", "worried", "confused", "rushed"]
 Length = Literal["very_short", "short", "medium"]
 Typos = Literal["none", "few", "many"]

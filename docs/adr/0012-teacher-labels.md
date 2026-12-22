@@ -40,4 +40,6 @@ produce trainable data. The human was told of this reading.
   example situations, topic lists or diversity hints.
 - Common support situations will still coincide with `test_v0`. MinHash can't see that. Headline
   claims wait for `test_v1`.
+- The blind call sees situations in batches. Others are mixed in, but for the first jobs there are few,
+  so agreement there is somewhat flattered.
 - One model proposes and checks, so its systematic labelling errors survive. The data card says so.

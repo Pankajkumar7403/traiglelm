@@ -1,0 +1,4 @@
+# How many situations the teacher proposes per job (T2.1d2, ADR-0012). Fixed before the kept run.
+proposals: 8  # asked for in each call
+keep: 6  # the first that pass, per job
+max_similarity: 0.6  # word overlap (Jaccard) with any kept situation; above it is a repeat

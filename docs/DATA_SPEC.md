@@ -78,6 +78,13 @@ teacher model, weights, licence, decoding, commit, drafts and token counts. v1 h
 draft of `card-declined` failed the checks, so it is left out. v1 therefore says nothing about why
 card payments are declined; don't assume v0 and v1 cover the same topics (T4.1).
 
+## Training scenarios
+`data/scenarios.json` (T2.1d2, ADR-0012) is written by
+`python -m triagelm.data.generation.scenario_writer`: one job per intent and per escalation reason,
+each with the scenarios it kept, their hash, and the same teacher, recipe and token record as a KB v1
+doc. Load it with `load_scenario_set`, which refuses edited scenarios. A scenario's `id` is the split
+group of every message made from it.
+
 ## Versioning
 Every dataset build writes `data/processed/<name>/MANIFEST.json`: git SHA, config hash,
 source counts, filter stats, dedupe stats, created_at.
