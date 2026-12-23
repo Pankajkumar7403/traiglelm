@@ -155,7 +155,7 @@ def write_job(
         logger.warning("%s: reply %d, %d kept, rejected: %s", job.id, attempt, len(kept), counts)
         retry = (
             f"{len(kept)} situations are accepted so far. Problems with the others: {counts}. "
-            f"Propose {settings.proposals} more, different from all of the above."
+            f"Propose {settings.proposals} more in the same format, different from all above."
         )
         messages = [
             *messages,

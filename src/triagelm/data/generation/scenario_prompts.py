@@ -55,7 +55,12 @@ names of people or companies.
 Both are lists from: {_KEYS}. Never put the same key in both. Use [] for none.
 - products: if product_name is in needs or may, 4 products that fit the situation, in lower case, \
 at most 4 words each, without brands; otherwise []. plans: the same for plan_name and made-up \
-mobile plan names that contain a letter."""
+mobile plan names that contain a letter.
+
+Reply with one JSON object holding exactly these fields for every item:
+{{{{"items": [{{{{"situation": "...", "intent": "...", "urgency": "...", "tool": "...", \
+"reason": null, "payment_method": null, "needs": [], "may": [], "products": [], \
+"plans": []}}}}]}}}}"""
 
 _LABEL = """You label customer-support situations for an Indian app that offers shopping, \
 payments, a wallet and mobile service. Label each numbered situation on its own.
@@ -119,14 +124,17 @@ def propose_messages(job: Job, count: int) -> list[ChatMessage]:
             f"Every situation has intent {job.intent.value}: the customer "
             f"{INTENT_DEFINITIONS[job.intent]}. Allowed tools here: {tools}."
         )
+        if _ESCALATE not in job.tools:
+            kind += " Reason is always null: propose nothing that calls for an escalation reason."
     else:
         assert job.reason is not None  # a job has one or the other
         kind = (
             f"Every situation uses tool {_ESCALATE} with reason {job.reason}: "
-            f"{ESCALATION_REASON_DEFINITIONS[job.reason]}. Pick the intent that fits each one, "
+            f"{ESCALATION_REASON_DEFINITIONS[job.reason]}. The sentence itself must "
+            "make that reason plain to someone who sees nothing else. Pick the intent that fits, "
             f"and use different intents where you can.\nIntents:\n{_intents()}"
         )
-    ask = f'{kind}\nPropose {count} situations. Reply with one JSON object: {{"items": [...]}}.'
+    ask = f"{kind}\nPropose {count} situations."
     return [
         ChatMessage(role="system", content=_PROPOSE.format(rules=f"\n{_guide()}")),
         ChatMessage(role="user", content=ask),
