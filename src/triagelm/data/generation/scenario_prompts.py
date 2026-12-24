@@ -15,6 +15,7 @@ from triagelm.schemas import (
     ESCALATION_REASON_DEFINITIONS,
     INTENT_DEFINITIONS,
     URGENCY_DEFINITIONS,
+    URGENCY_RULES,
     EntityKey,
     EscalationReason,
     Intent,
@@ -107,7 +108,9 @@ def _intents() -> str:
 
 def _guide() -> str:
     return (
-        f"Urgency:\n{_bullets(URGENCY_DEFINITIONS)}\n\n"
+        f"Urgency:\n{_bullets(URGENCY_DEFINITIONS)}\n"
+        + "".join(f"- {rule}\n" for rule in URGENCY_RULES)
+        + "\n"
         f"Escalation reasons:\n{_bullets(ESCALATION_REASON_DEFINITIONS)}\n\n{_RULES}"
     )
 

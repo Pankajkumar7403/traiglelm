@@ -133,6 +133,27 @@ URGENCY_DEFINITIONS: Mapping[Urgency, str] = MappingProxyType(
     }
 )
 
+# How the levels apply to common cases (ADR-0013). Mirrors the list under the urgency table.
+URGENCY_RULES: tuple[str, ...] = (
+    (
+        "A refund is `high` only when the customer says it is late or overdue, or that this is a "
+        "repeat contact. A plain status ask is `medium`."
+    ),
+    "A blocked or declined card is `medium` unless there's fraud or lost money.",
+    "A failed transfer with no debit mentioned is `medium`.",
+    (
+        "A routine request (return, exchange, profile or bank-detail change) with no delay, "
+        "deadline or money at risk is `low`. A lost registered number is `medium`, because "
+        "account access is at risk."
+    ),
+    '"Not shipped yet" with an empty tracking page counts as degraded, so `medium`.',
+    "A SIM that doesn't work at all (new or damaged) counts as service fully down, so `high`.",
+    (
+        "A policy question stays `low` even when a suspicious event prompted it, unless the "
+        "customer reports a loss or shared credentials."
+    ),
+)
+
 LANGUAGE_DEFINITIONS: Mapping[Language, str] = MappingProxyType(
     {
         Language.ENGLISH: "English only, including a message with no Hindi words",

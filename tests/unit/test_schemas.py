@@ -15,6 +15,7 @@ from triagelm.schemas import (
     LANGUAGE_DEFINITIONS,
     TRAINABLE_PROVENANCE,
     URGENCY_DEFINITIONS,
+    URGENCY_RULES,
     BillArgs,
     CancelOrder,
     CheckServiceStatus,
@@ -291,3 +292,10 @@ def test_definitions_mirror_the_taxonomy_tables(
 ) -> None:
     assert set(mirror) == values
     assert {str(k): v for k, v in mirror.items()} == _taxonomy_table(heading)
+
+
+def test_urgency_rules_mirror_the_taxonomy_doc() -> None:
+    text = TAXONOMY.read_text(encoding="utf-8")
+    block = text.split("product rules since ADR-0013):\n")[1].split("\n## ")[0]
+    bullets = [" ".join(b.split()) for b in re.split(r"^- ", block, flags=re.M)[1:]]
+    assert list(URGENCY_RULES) == bullets

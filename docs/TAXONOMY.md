@@ -83,7 +83,7 @@ Examples below are illustrations only; never copy them into `data/eval/frozen/`.
 | `medium` | delayed or degraded, no money lost yet |
 | `low` | information, plans, feedback |
 
-Notes from the test_v0 adjudication:
+Urgency rules (from the test_v0 adjudication; product rules since ADR-0013):
 - A refund is `high` only when the customer says it is late or overdue, or that this is a repeat
   contact. A plain status ask is `medium`.
 - A blocked or declined card is `medium` unless there's fraud or lost money.

@@ -11,6 +11,8 @@ Next step: several messages and replies per teacher call, then code checks, a bl
 Blockers: none for building T2.1d2-d3; its paid run needs the human's yes.
 
 ## Log
+- 2026-12-24 ADR-0013: the human adopted the TAXONOMY urgency notes as product rules (`schemas.URGENCY_RULES`, given to
+  the teacher). All `test_v0` results of models trained on this data are optimistic.
 - 2026-12-23 T2.1d2 trial (5 jobs, discarded, USD 0.11, 28 of 30 kept). Fix: prompts show the JSON shape and say when a
   reason applies. Open question for the human before the kept run: adopt the TAXONOMY urgency notes as product rules?
 - 2026-12-22 T2.1d2: `data/generation/scenario_{prompts,drafting,writer}.py`: 39 jobs (33 intents, 6 escalation reasons),

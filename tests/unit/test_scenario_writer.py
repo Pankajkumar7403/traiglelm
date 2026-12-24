@@ -19,7 +19,7 @@ from triagelm.data.generation.scenario_writer import load_scenario_set, main
 from triagelm.data.scenarios import Scenario
 from triagelm.inference.client import ChatClient, Transport
 from triagelm.inference.http import HttpResponse
-from triagelm.schemas import Intent
+from triagelm.schemas import URGENCY_RULES, Intent
 
 ROOT = Path(__file__).resolve().parents[2]
 USAGE = {"usage": {"prompt_tokens": 100, "completion_tokens": 40}, "model": "served-qwen"}
@@ -377,6 +377,11 @@ def test_only_jobs_without_escalation_are_told_to_leave_the_reason_empty() -> No
     asks = {job.id: propose_messages(job, 8)[1].content for job in JOBS}
     told = {job_id for job_id, ask in asks.items() if "Reason is always null" in ask}
     assert told == {job.id for job in JOBS if "escalate_to_human" not in job.tools}
+
+
+def test_the_teacher_gets_the_urgency_rules_to_propose_and_to_label() -> None:
+    for prompt in (propose_messages(JOBS[0], 8)[0].content, label_prompt()):
+        assert [rule for rule in URGENCY_RULES if rule not in prompt] == []
 
 
 def test_similarity_is_word_overlap() -> None:

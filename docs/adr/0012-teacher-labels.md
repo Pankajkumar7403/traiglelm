@@ -34,13 +34,14 @@ produce trainable data. The human was told of this reading.
   the checks and the sampling weights, and small fixed spellings in code (amount forms, `+91`,
   instrument names). They shape the data.
 - Labelling rules 6-7 and the TAXONOMY urgency notes came from the test_v0 adjudication (ADR-0006).
-  The teacher gets rules 6-7, because it can't label correctly without them, but not the urgency
-  notes, which describe test situations. Results on `test_v0` keep that disclosure.
+  The teacher gets rules 6-7, because it can't label correctly without them, and since ADR-0013
+  the urgency notes too. Results on `test_v0` keep that disclosure.
 - Without the urgency notes the teacher can label urgency differently from TAXONOMY: in the first
   trial every blocked-card case was `low`, where the note says `medium`. Urgency has no headline metric
-  but is a product output. Only the human can adopt the notes as product rules for the teacher.
+  but is a product output. The human then adopted the notes as product rules: ADR-0013.
 - Claude drafted `test_v0` and saw an audit list of overlapping situations. So the prompts carry no
-  example situations, topic lists or diversity hints.
+  example situations, topic lists or diversity hints beyond the cases named in rules 6-7 and the
+  urgency rules (ADR-0013).
 - Common support situations will still coincide with `test_v0`. MinHash can't see that. Headline
   claims wait for `test_v1`.
 - The blind call sees situations in batches. Others are mixed in, but for the first jobs there are few,
