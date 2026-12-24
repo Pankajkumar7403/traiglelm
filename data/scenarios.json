@@ -1,0 +1,5450 @@
+{
+  "jobs": {
+    "order_status": {
+      "recipe_sha256": "ca589ad7be3eeda39cfcf94ca0784e9d61cb1b6cda9e2f2a531ebc6b2885e9a2",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "4e2c8c569d5bde47b3421810372e7345a338dca3",
+      "git_dirty": false,
+      "drafts": 2,
+      "prompt_tokens": 6042,
+      "completion_tokens": 6859,
+      "written_at": "2026-12-24T06:33:32.556638Z",
+      "sha256": "f391e99488276fecd1af44af0af014890b27d778e5da64ddc6bc7473983094d8",
+      "scenarios": [
+        {
+          "id": "order_status-00",
+          "intent": "order_status",
+          "situation": "Customer placed an order yesterday and wants to check the current tracking status.",
+          "urgency": "low",
+          "tool": "get_order_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "order_id"
+          ],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "order_status-01",
+          "intent": "order_status",
+          "situation": "Customer wants to confirm whether their newly placed order has been shipped yet.",
+          "urgency": "low",
+          "tool": "get_order_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "order_id"
+          ],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "order_status-02",
+          "intent": "order_status",
+          "situation": "Customer wants to know if their order has been dispatched from the seller's end.",
+          "urgency": "low",
+          "tool": "get_order_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "order_id"
+          ],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "order_status-03",
+          "intent": "order_status",
+          "situation": "Customer wants to know the expected delivery date for their recently placed order.",
+          "urgency": "low",
+          "tool": "get_order_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "pincode"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "order_status-04",
+          "intent": "order_status",
+          "situation": "The tracking page for the customer's order is completely blank with no information at all.",
+          "urgency": "medium",
+          "tool": "get_order_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "order_id"
+          ],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "order_status-05",
+          "intent": "order_status",
+          "situation": "Customer wants to check if their order has been packed and handed to the courier.",
+          "urgency": "low",
+          "tool": "get_order_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "order_id"
+          ],
+          "may": [],
+          "products": [],
+          "plans": []
+        }
+      ]
+    },
+    "delivery_delayed": {
+      "recipe_sha256": "ca589ad7be3eeda39cfcf94ca0784e9d61cb1b6cda9e2f2a531ebc6b2885e9a2",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "4e2c8c569d5bde47b3421810372e7345a338dca3",
+      "git_dirty": false,
+      "drafts": 2,
+      "prompt_tokens": 4624,
+      "completion_tokens": 7187,
+      "written_at": "2026-12-24T06:33:36.356935Z",
+      "sha256": "2fb9d67625a3c0a5ef404041507dc7d7caca5584fc2014a9db409fcbd129fcc3",
+      "scenarios": [
+        {
+          "id": "delivery_delayed-00",
+          "intent": "delivery_delayed",
+          "situation": "Customer ordered shoes via upi and delivery is past the promised date, wants to know if it is still in transit.",
+          "urgency": "medium",
+          "tool": "get_order_status",
+          "reason": null,
+          "payment_method": "upi",
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "pincode"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "delivery_delayed-01",
+          "intent": "delivery_delayed",
+          "situation": "Customer ordered a jacket using a card and delivery is several days late, wants to check the tracking status.",
+          "urgency": "medium",
+          "tool": "get_order_status",
+          "reason": null,
+          "payment_method": "card",
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "date",
+            "product_name"
+          ],
+          "products": [
+            "winter jacket",
+            "leather jacket",
+            "denim jacket",
+            "sport jacket"
+          ],
+          "plans": []
+        },
+        {
+          "id": "delivery_delayed-02",
+          "intent": "delivery_delayed",
+          "situation": "Customer ordered a water purifier via netbanking and delivery is a week past the promised date, wants a status update.",
+          "urgency": "medium",
+          "tool": "get_order_status",
+          "reason": null,
+          "payment_method": "netbanking",
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "date"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "delivery_delayed-03",
+          "intent": "delivery_delayed",
+          "situation": "Customer ordered a specific item using wallet and delivery is past the promised date, wants to know when it will be delivered.",
+          "urgency": "medium",
+          "tool": "get_order_status",
+          "reason": null,
+          "payment_method": "wallet",
+          "needs": [
+            "order_id",
+            "product_name"
+          ],
+          "may": [
+            "pincode"
+          ],
+          "products": [
+            "robot vacuum",
+            "stick vacuum",
+            "canister vacuum",
+            "handheld vacuum"
+          ],
+          "plans": []
+        },
+        {
+          "id": "delivery_delayed-04",
+          "intent": "delivery_delayed",
+          "situation": "Customer ordered a watch using a card and delivery is late, wants to know the latest delivery estimate.",
+          "urgency": "medium",
+          "tool": "get_order_status",
+          "reason": null,
+          "payment_method": "card",
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "product_name",
+            "pincode"
+          ],
+          "products": [
+            "smart watch",
+            "analog watch",
+            "fitness watch",
+            "digital watch"
+          ],
+          "plans": []
+        },
+        {
+          "id": "delivery_delayed-05",
+          "intent": "delivery_delayed",
+          "situation": "Customer ordered a book via cod and delivery is past the promised date, wants to check if it is still being shipped.",
+          "urgency": "medium",
+          "tool": "get_order_status",
+          "reason": null,
+          "payment_method": "cod",
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "phone_number"
+          ],
+          "products": [],
+          "plans": []
+        }
+      ]
+    },
+    "cancel_order": {
+      "recipe_sha256": "ca589ad7be3eeda39cfcf94ca0784e9d61cb1b6cda9e2f2a531ebc6b2885e9a2",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "4e2c8c569d5bde47b3421810372e7345a338dca3",
+      "git_dirty": false,
+      "drafts": 1,
+      "prompt_tokens": 2855,
+      "completion_tokens": 3681,
+      "written_at": "2026-12-24T06:33:38.460975Z",
+      "sha256": "3a44c6b80d61fb251188cdf2f56860a50132c2a341b753093d865a5e639353f6",
+      "scenarios": [
+        {
+          "id": "cancel_order-00",
+          "intent": "cancel_order",
+          "situation": "Customer wants to cancel an order that has not yet been shipped because they changed their mind.",
+          "urgency": "low",
+          "tool": "cancel_order",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "order_id"
+          ],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "cancel_order-01",
+          "intent": "cancel_order",
+          "situation": "Customer wants to cancel an order placed with UPI because they accidentally selected the wrong item.",
+          "urgency": "low",
+          "tool": "cancel_order",
+          "reason": null,
+          "payment_method": "upi",
+          "needs": [
+            "order_id"
+          ],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "cancel_order-02",
+          "intent": "cancel_order",
+          "situation": "Customer wants to cancel an order because the delivery address is wrong and they cannot update it.",
+          "urgency": "low",
+          "tool": "cancel_order",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "pincode"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "cancel_order-03",
+          "intent": "cancel_order",
+          "situation": "Customer wants to cancel a mobile phone order because they found a better deal at another store.",
+          "urgency": "low",
+          "tool": "cancel_order",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "product_name"
+          ],
+          "products": [
+            "smartphone",
+            "budget phone",
+            "foldable phone",
+            "gaming phone"
+          ],
+          "plans": []
+        },
+        {
+          "id": "cancel_order-04",
+          "intent": "cancel_order",
+          "situation": "Customer wants to cancel an order paid with a card because the seller says the item is out of stock.",
+          "urgency": "low",
+          "tool": "cancel_order",
+          "reason": null,
+          "payment_method": "card",
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "card_last4"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "cancel_order-05",
+          "intent": "cancel_order",
+          "situation": "Customer wants to cancel an order paid via netbanking because they no longer need the item at all.",
+          "urgency": "low",
+          "tool": "cancel_order",
+          "reason": null,
+          "payment_method": "netbanking",
+          "needs": [
+            "order_id"
+          ],
+          "may": [],
+          "products": [],
+          "plans": []
+        }
+      ]
+    },
+    "return_request": {
+      "recipe_sha256": "ca589ad7be3eeda39cfcf94ca0784e9d61cb1b6cda9e2f2a531ebc6b2885e9a2",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "4e2c8c569d5bde47b3421810372e7345a338dca3",
+      "git_dirty": false,
+      "drafts": 2,
+      "prompt_tokens": 6607,
+      "completion_tokens": 13604,
+      "written_at": "2026-12-24T06:33:45.665076Z",
+      "sha256": "9b35ff2511397a19fea5725e2eaf05ea4b281d91d61033494c3ab51edbd1ae14",
+      "scenarios": [
+        {
+          "id": "return_request-00",
+          "intent": "return_request",
+          "situation": "Customer wants to return a product before the return window closes and is worried about missing the deadline.",
+          "urgency": "medium",
+          "tool": "get_order_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "product_name"
+          ],
+          "products": [
+            "kitchen mixer",
+            "air fryer",
+            "toaster",
+            "blender"
+          ],
+          "plans": []
+        },
+        {
+          "id": "return_request-01",
+          "intent": "return_request",
+          "situation": "Customer wants to return an item that was purchased using UPI payment.",
+          "urgency": "low",
+          "tool": "get_order_status",
+          "reason": null,
+          "payment_method": "upi",
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "product_name"
+          ],
+          "products": [
+            "headphones",
+            "smartwatch",
+            "power bank",
+            "earbuds"
+          ],
+          "plans": []
+        },
+        {
+          "id": "return_request-02",
+          "intent": "return_request",
+          "situation": "Customer wants to return an item that has not been shipped yet and the tracking page is empty.",
+          "urgency": "medium",
+          "tool": "get_order_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "product_name"
+          ],
+          "products": [
+            "cooking pan",
+            "cutlery set",
+            "dinner set",
+            "spice container"
+          ],
+          "plans": []
+        },
+        {
+          "id": "return_request-03",
+          "intent": "return_request",
+          "situation": "Customer wants to return an item but the return pickup has not been arranged for a long time.",
+          "urgency": "medium",
+          "tool": "get_order_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "product_name"
+          ],
+          "products": [
+            "office chair",
+            "desk lamp",
+            "notebook",
+            "pen set"
+          ],
+          "plans": []
+        },
+        {
+          "id": "return_request-04",
+          "intent": "return_request",
+          "situation": "Customer wants to return an item but cannot find the order in their account and provides their phone number.",
+          "urgency": "low",
+          "tool": "get_order_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "phone_number"
+          ],
+          "may": [
+            "product_name"
+          ],
+          "products": [
+            "shampoo bottle",
+            "face cream",
+            "hair dryer",
+            "body lotion"
+          ],
+          "plans": []
+        },
+        {
+          "id": "return_request-05",
+          "intent": "return_request",
+          "situation": "Customer wants to return a product that was bought using a card and the item does not match the description.",
+          "urgency": "low",
+          "tool": "get_order_status",
+          "reason": null,
+          "payment_method": "card",
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "product_name"
+          ],
+          "products": [
+            "silk scarf",
+            "cotton socks",
+            "wool sweater",
+            "linen shirt"
+          ],
+          "plans": []
+        }
+      ]
+    },
+    "exchange_request": {
+      "recipe_sha256": "ca589ad7be3eeda39cfcf94ca0784e9d61cb1b6cda9e2f2a531ebc6b2885e9a2",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "4e2c8c569d5bde47b3421810372e7345a338dca3",
+      "git_dirty": false,
+      "drafts": 2,
+      "prompt_tokens": 6287,
+      "completion_tokens": 9030,
+      "written_at": "2026-12-24T06:33:50.619612Z",
+      "sha256": "ce3d5b6c15cf771f286e9ee63f8808c684d7deff725b48256c46ff021e33d302",
+      "scenarios": [
+        {
+          "id": "exchange_request-00",
+          "intent": "exchange_request",
+          "situation": "Customer wants to exchange a black phone cover for a blue one from the same order.",
+          "urgency": "low",
+          "tool": "get_order_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "product_name"
+          ],
+          "products": [
+            "silicone phone cover",
+            "clear phone case",
+            "leather phone cover",
+            "magnetic phone case"
+          ],
+          "plans": []
+        },
+        {
+          "id": "exchange_request-01",
+          "intent": "exchange_request",
+          "situation": "Customer wants to exchange a kitchen mixer for a different model with more features.",
+          "urgency": "low",
+          "tool": "get_order_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "product_name"
+          ],
+          "products": [
+            "electric kitchen mixer",
+            "hand blender",
+            "stand mixer",
+            "food processor"
+          ],
+          "plans": []
+        },
+        {
+          "id": "exchange_request-02",
+          "intent": "exchange_request",
+          "situation": "Customer wants to exchange a winter jacket for a lightweight summer shirt instead.",
+          "urgency": "low",
+          "tool": "get_order_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "product_name"
+          ],
+          "products": [
+            "winter jacket",
+            "summer linen shirt",
+            "lightweight polo shirt",
+            "breathable cotton shirt"
+          ],
+          "plans": []
+        },
+        {
+          "id": "exchange_request-03",
+          "intent": "exchange_request",
+          "situation": "Customer wants to exchange a blue kurta for a white one of the same size.",
+          "urgency": "low",
+          "tool": "get_order_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "product_name"
+          ],
+          "products": [
+            "cotton kurta",
+            "linen kurta",
+            "silk kurta",
+            "embroidered kurta"
+          ],
+          "plans": []
+        },
+        {
+          "id": "exchange_request-04",
+          "intent": "exchange_request",
+          "situation": "Customer wants to exchange a red handbag for a black one from their recent order.",
+          "urgency": "low",
+          "tool": "get_order_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "product_name"
+          ],
+          "products": [
+            "leather handbag",
+            "canvas handbag",
+            "tote handbag",
+            "crossbody handbag"
+          ],
+          "plans": []
+        },
+        {
+          "id": "exchange_request-05",
+          "intent": "exchange_request",
+          "situation": "Customer wants to exchange a grey hoodie for a navy blue one from the same order.",
+          "urgency": "low",
+          "tool": "get_order_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "product_name"
+          ],
+          "products": [
+            "cotton hoodie",
+            "fleece hoodie",
+            "zip up hoodie",
+            "pullover hoodie"
+          ],
+          "plans": []
+        }
+      ]
+    },
+    "refund_status": {
+      "recipe_sha256": "ca589ad7be3eeda39cfcf94ca0784e9d61cb1b6cda9e2f2a531ebc6b2885e9a2",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "4e2c8c569d5bde47b3421810372e7345a338dca3",
+      "git_dirty": false,
+      "drafts": 2,
+      "prompt_tokens": 6223,
+      "completion_tokens": 7979,
+      "written_at": "2026-12-24T06:33:55.233419Z",
+      "sha256": "4264542ad5d74bf0069dc780cb234629d0aac846cfc2ec3578fb67766ab50d35",
+      "scenarios": [
+        {
+          "id": "refund_status-00",
+          "intent": "refund_status",
+          "situation": "Customer returned an item last week and wants to know when the refund will arrive.",
+          "urgency": "medium",
+          "tool": "get_refund_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "date",
+            "amount"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "refund_status-01",
+          "intent": "refund_status",
+          "situation": "Customer says the refund for a returned order is overdue and wants to know the status.",
+          "urgency": "high",
+          "tool": "get_refund_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "date",
+            "amount"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "refund_status-02",
+          "intent": "refund_status",
+          "situation": "Customer returned a product paid by card and wants to check the refund status.",
+          "urgency": "medium",
+          "tool": "get_refund_status",
+          "reason": null,
+          "payment_method": "card",
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "card_last4",
+            "amount"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "refund_status-03",
+          "intent": "refund_status",
+          "situation": "Customer exchanged an item paid via upi and wants to know the refund status.",
+          "urgency": "medium",
+          "tool": "get_refund_status",
+          "reason": null,
+          "payment_method": "upi",
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "amount"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "refund_status-04",
+          "intent": "refund_status",
+          "situation": "Customer returned a wireless earbuds order and wants to check when the refund will be processed.",
+          "urgency": "medium",
+          "tool": "get_refund_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "product_name",
+            "amount"
+          ],
+          "products": [
+            "wireless earbuds",
+            "smartphone charger",
+            "bluetooth speaker",
+            "smartwatch strap"
+          ],
+          "plans": []
+        },
+        {
+          "id": "refund_status-05",
+          "intent": "refund_status",
+          "situation": "Customer returned an item and wants to know when the refund will be credited.",
+          "urgency": "medium",
+          "tool": "get_refund_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "date",
+            "amount"
+          ],
+          "products": [],
+          "plans": []
+        }
+      ]
+    },
+    "wrong_item": {
+      "recipe_sha256": "ca589ad7be3eeda39cfcf94ca0784e9d61cb1b6cda9e2f2a531ebc6b2885e9a2",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "4e2c8c569d5bde47b3421810372e7345a338dca3",
+      "git_dirty": false,
+      "drafts": 3,
+      "prompt_tokens": 11317,
+      "completion_tokens": 16077,
+      "written_at": "2026-12-24T06:34:03.919244Z",
+      "sha256": "f353fb32bb50b001c0ad3550aa64f99d6d5b276e5d9a6371692be061035b21d6",
+      "scenarios": [
+        {
+          "id": "wrong_item-00",
+          "intent": "wrong_item",
+          "situation": "Customer got a food grinder instead of a kitchen mixer and needs the right item before a wedding next week.",
+          "urgency": "medium",
+          "tool": "get_order_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "order_id",
+            "date"
+          ],
+          "may": [
+            "product_name"
+          ],
+          "products": [
+            "kitchen mixer",
+            "food grinder",
+            "blender jar",
+            "chopper attachment"
+          ],
+          "plans": []
+        },
+        {
+          "id": "wrong_item-01",
+          "intent": "wrong_item",
+          "situation": "Customer received a textbook set instead of a children's storybook set and needs it before the school term begins.",
+          "urgency": "medium",
+          "tool": "get_order_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "order_id",
+            "date"
+          ],
+          "may": [
+            "product_name"
+          ],
+          "products": [
+            "storybook set",
+            "textbook set",
+            "pencil box",
+            "notebook bundle"
+          ],
+          "plans": []
+        },
+        {
+          "id": "wrong_item-02",
+          "intent": "wrong_item",
+          "situation": "Customer received a green tea pack instead of a black tea pack and wants the correct one delivered.",
+          "urgency": "medium",
+          "tool": "get_order_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "product_name"
+          ],
+          "products": [
+            "green tea pack",
+            "black tea pack",
+            "herbal tea pack",
+            "oolong tea pack"
+          ],
+          "plans": []
+        },
+        {
+          "id": "wrong_item-03",
+          "intent": "wrong_item",
+          "situation": "Customer got a toddler toy car instead of a board game and wants the right item shipped.",
+          "urgency": "medium",
+          "tool": "get_order_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "product_name"
+          ],
+          "products": [
+            "board game",
+            "toddler toy car",
+            "puzzle set",
+            "building blocks"
+          ],
+          "plans": []
+        },
+        {
+          "id": "wrong_item-04",
+          "intent": "wrong_item",
+          "situation": "Customer received canvas sneakers instead of leather sneakers and wants the correct pair delivered.",
+          "urgency": "medium",
+          "tool": "get_order_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "product_name"
+          ],
+          "products": [
+            "canvas sneakers",
+            "leather sneakers",
+            "sports shoes",
+            "casual loafers"
+          ],
+          "plans": []
+        },
+        {
+          "id": "wrong_item-05",
+          "intent": "wrong_item",
+          "situation": "Customer got a basic smartwatch instead of a gps smartwatch and wants the right model shipped.",
+          "urgency": "medium",
+          "tool": "get_order_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "product_name"
+          ],
+          "products": [
+            "gps smartwatch",
+            "basic smartwatch",
+            "fitness band",
+            "smart ring"
+          ],
+          "plans": []
+        }
+      ]
+    },
+    "damaged_item": {
+      "recipe_sha256": "ca589ad7be3eeda39cfcf94ca0784e9d61cb1b6cda9e2f2a531ebc6b2885e9a2",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "4e2c8c569d5bde47b3421810372e7345a338dca3",
+      "git_dirty": false,
+      "drafts": 2,
+      "prompt_tokens": 6461,
+      "completion_tokens": 12999,
+      "written_at": "2026-12-24T06:34:10.949391Z",
+      "sha256": "fcdb9a6cb5bc274b307d74f331f0c6fa6c2190b45c65a24e51514af67780fb1e",
+      "scenarios": [
+        {
+          "id": "damaged_item-00",
+          "intent": "damaged_item",
+          "situation": "Customer received a phone screen protector with scratches and wants a replacement delivered to their address.",
+          "urgency": "low",
+          "tool": "get_order_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "product_name"
+          ],
+          "products": [
+            "phone screen protector",
+            "tempered glass protector",
+            "anti glare film",
+            "privacy screen guard"
+          ],
+          "plans": []
+        },
+        {
+          "id": "damaged_item-01",
+          "intent": "damaged_item",
+          "situation": "Customer got a pair of curtains with a torn hem and wants a new pair sent to their pincode.",
+          "urgency": "low",
+          "tool": "get_order_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "order_id",
+            "pincode"
+          ],
+          "may": [
+            "product_name"
+          ],
+          "products": [
+            "cotton curtains",
+            "sheer curtains",
+            "blackout curtains",
+            "linen curtains"
+          ],
+          "plans": []
+        },
+        {
+          "id": "damaged_item-02",
+          "intent": "damaged_item",
+          "situation": "Customer received a kitchen knife with a chipped blade and wants an exchange for a working one.",
+          "urgency": "low",
+          "tool": "get_order_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "product_name"
+          ],
+          "products": [
+            "kitchen knife",
+            "chef knife",
+            "paring knife",
+            "bread knife"
+          ],
+          "plans": []
+        },
+        {
+          "id": "damaged_item-03",
+          "intent": "damaged_item",
+          "situation": "Customer got a leather wallet with a peeling finish and wants a refund.",
+          "urgency": "low",
+          "tool": "get_order_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "product_name",
+            "amount"
+          ],
+          "products": [
+            "leather wallet",
+            "canvas wallet",
+            "metal wallet",
+            "card holder"
+          ],
+          "plans": []
+        },
+        {
+          "id": "damaged_item-04",
+          "intent": "damaged_item",
+          "situation": "Customer received a pair of reading glasses with a scratched lens and wants a replacement.",
+          "urgency": "low",
+          "tool": "get_order_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "product_name"
+          ],
+          "products": [
+            "reading glasses",
+            "blue light glasses",
+            "sunglasses",
+            "prescription glasses"
+          ],
+          "plans": []
+        },
+        {
+          "id": "damaged_item-05",
+          "intent": "damaged_item",
+          "situation": "Customer got a yoga mat with a torn corner and wants a refund via upi.",
+          "urgency": "low",
+          "tool": "get_order_status",
+          "reason": null,
+          "payment_method": "upi",
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "product_name",
+            "amount"
+          ],
+          "products": [
+            "yoga mat",
+            "exercise mat",
+            "pilates mat",
+            "gym mat"
+          ],
+          "plans": []
+        }
+      ]
+    },
+    "missing_item": {
+      "recipe_sha256": "ca589ad7be3eeda39cfcf94ca0784e9d61cb1b6cda9e2f2a531ebc6b2885e9a2",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "4e2c8c569d5bde47b3421810372e7345a338dca3",
+      "git_dirty": false,
+      "drafts": 2,
+      "prompt_tokens": 6562,
+      "completion_tokens": 12118,
+      "written_at": "2026-12-24T06:34:17.205293Z",
+      "sha256": "236e4cc311319b1288f4bebcfb4f690f4cae9cdf99149cbeffa16e1b9fce5cfb",
+      "scenarios": [
+        {
+          "id": "missing_item-00",
+          "intent": "missing_item",
+          "situation": "Customer received a smartphone order but the charging cable was missing from the box and wants it sent separately.",
+          "urgency": "medium",
+          "tool": "get_order_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "phone_number",
+            "product_name"
+          ],
+          "products": [
+            "smartphone",
+            "charging cable",
+            "phone case",
+            "screen protector"
+          ],
+          "plans": []
+        },
+        {
+          "id": "missing_item-01",
+          "intent": "missing_item",
+          "situation": "Customer ordered a kitchen appliance set and the measuring cup was missing, requesting a replacement be dispatched.",
+          "urgency": "medium",
+          "tool": "get_order_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "product_name"
+          ],
+          "products": [
+            "measuring cup",
+            "mixing bowl",
+            "kitchen knife set",
+            "spatula set"
+          ],
+          "plans": []
+        },
+        {
+          "id": "missing_item-02",
+          "intent": "missing_item",
+          "situation": "Customer received a skincare kit paid with wallet but the face wash tube was missing and wants it sent.",
+          "urgency": "medium",
+          "tool": "get_order_status",
+          "reason": null,
+          "payment_method": "wallet",
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "product_name"
+          ],
+          "products": [
+            "face wash tube",
+            "moisturizer cream",
+            "sunscreen lotion",
+            "toner bottle"
+          ],
+          "plans": []
+        },
+        {
+          "id": "missing_item-03",
+          "intent": "missing_item",
+          "situation": "Customer received a gift hamper but the chocolate box was missing and wants a replacement before the event.",
+          "urgency": "medium",
+          "tool": "get_order_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "product_name"
+          ],
+          "products": [
+            "chocolate box",
+            "dried fruit pack",
+            "candle set",
+            "greeting card"
+          ],
+          "plans": []
+        },
+        {
+          "id": "missing_item-04",
+          "intent": "missing_item",
+          "situation": "Customer ordered a bookshelf paid by card and the assembly hardware pack was missing, requesting it be sent.",
+          "urgency": "medium",
+          "tool": "get_order_status",
+          "reason": null,
+          "payment_method": "card",
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "product_name"
+          ],
+          "products": [
+            "wooden shelf",
+            "assembly hardware pack",
+            "desk lamp",
+            "storage box"
+          ],
+          "plans": []
+        },
+        {
+          "id": "missing_item-05",
+          "intent": "missing_item",
+          "situation": "Customer received a tablet order but the stylus pen was missing from the box and wants it sent separately.",
+          "urgency": "medium",
+          "tool": "get_order_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "product_name"
+          ],
+          "products": [
+            "tablet",
+            "stylus pen",
+            "screen protector",
+            "tablet stand"
+          ],
+          "plans": []
+        }
+      ]
+    },
+    "change_delivery_address": {
+      "recipe_sha256": "ca589ad7be3eeda39cfcf94ca0784e9d61cb1b6cda9e2f2a531ebc6b2885e9a2",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "4e2c8c569d5bde47b3421810372e7345a338dca3",
+      "git_dirty": false,
+      "drafts": 1,
+      "prompt_tokens": 2909,
+      "completion_tokens": 3820,
+      "written_at": "2026-12-24T06:34:19.534203Z",
+      "sha256": "e333c87e228be43205150f8b0af0bf3598ca141eee3696dc5ddfce89ef16f7a8",
+      "scenarios": [
+        {
+          "id": "change_delivery_address-00",
+          "intent": "change_delivery_address",
+          "situation": "Customer typed the wrong pincode while ordering a product and wants to correct the delivery address before it ships.",
+          "urgency": "low",
+          "tool": "get_order_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "order_id",
+            "phone_number"
+          ],
+          "may": [
+            "pincode",
+            "product_name"
+          ],
+          "products": [
+            "wireless earbuds",
+            "running shoes",
+            "kitchen mixer grinder",
+            "phone case"
+          ],
+          "plans": []
+        },
+        {
+          "id": "change_delivery_address-01",
+          "intent": "change_delivery_address",
+          "situation": "Customer ordered a gift for a friend and wants to redirect the package to a different address in another city.",
+          "urgency": "low",
+          "tool": "get_order_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "order_id",
+            "phone_number"
+          ],
+          "may": [
+            "pincode",
+            "product_name"
+          ],
+          "products": [
+            "scented candle set",
+            "leather wallet",
+            "wooden photo frame",
+            "silk scarf"
+          ],
+          "plans": []
+        },
+        {
+          "id": "change_delivery_address-02",
+          "intent": "change_delivery_address",
+          "situation": "Customer recently moved to a new flat and wants to update the delivery address for a pending order.",
+          "urgency": "low",
+          "tool": "get_order_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "order_id",
+            "phone_number"
+          ],
+          "may": [
+            "pincode",
+            "product_name"
+          ],
+          "products": [
+            "blender jar",
+            "desk lamp",
+            "yoga mat",
+            "stainless steel bottle"
+          ],
+          "plans": []
+        },
+        {
+          "id": "change_delivery_address-03",
+          "intent": "change_delivery_address",
+          "situation": "Customer wants the order delivered to their office address instead of their home address.",
+          "urgency": "low",
+          "tool": "get_order_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "order_id",
+            "phone_number"
+          ],
+          "may": [
+            "pincode",
+            "product_name"
+          ],
+          "products": [
+            "notebook set",
+            "pen holder",
+            "mouse pad",
+            "laptop stand"
+          ],
+          "plans": []
+        },
+        {
+          "id": "change_delivery_address-04",
+          "intent": "change_delivery_address",
+          "situation": "Customer's house is under renovation and wants the package sent to a relative's address instead.",
+          "urgency": "low",
+          "tool": "get_order_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "order_id",
+            "phone_number"
+          ],
+          "may": [
+            "pincode",
+            "product_name"
+          ],
+          "products": [
+            "curtains",
+            "bed sheet set",
+            "wall clock",
+            "floor lamp"
+          ],
+          "plans": []
+        },
+        {
+          "id": "change_delivery_address-05",
+          "intent": "change_delivery_address",
+          "situation": "Customer entered the wrong apartment number in the same building and wants to fix the delivery address.",
+          "urgency": "low",
+          "tool": "get_order_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "order_id",
+            "phone_number"
+          ],
+          "may": [
+            "pincode",
+            "product_name"
+          ],
+          "products": [
+            "coffee maker",
+            "toaster oven",
+            "spice grinder",
+            "air fryer"
+          ],
+          "plans": []
+        }
+      ]
+    },
+    "payment_failed": {
+      "recipe_sha256": "ca589ad7be3eeda39cfcf94ca0784e9d61cb1b6cda9e2f2a531ebc6b2885e9a2",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "4e2c8c569d5bde47b3421810372e7345a338dca3",
+      "git_dirty": false,
+      "drafts": 2,
+      "prompt_tokens": 6689,
+      "completion_tokens": 14313,
+      "written_at": "2026-12-24T06:34:26.785557Z",
+      "sha256": "0522a1d32a5928e3d4d465753dddc87adefa9b1cc36dabdcf81d6f59994db726",
+      "scenarios": [
+        {
+          "id": "payment_failed-00",
+          "intent": "payment_failed",
+          "situation": "Customer tried to buy a phone case using UPI, the payment failed with no debit, and wants to know what went wrong.",
+          "urgency": "medium",
+          "tool": "get_transaction_status",
+          "reason": null,
+          "payment_method": "upi",
+          "needs": [
+            "transaction_id"
+          ],
+          "may": [
+            "order_id",
+            "amount",
+            "product_name"
+          ],
+          "products": [
+            "phone case",
+            "screen protector",
+            "phone cover",
+            "earphone case"
+          ],
+          "plans": []
+        },
+        {
+          "id": "payment_failed-01",
+          "intent": "payment_failed",
+          "situation": "Customer's card payment was deducted for an online order but the order was never confirmed, and wants the money back.",
+          "urgency": "high",
+          "tool": "get_transaction_status",
+          "reason": null,
+          "payment_method": "card",
+          "needs": [
+            "transaction_id",
+            "order_id"
+          ],
+          "may": [
+            "amount",
+            "card_last4",
+            "product_name"
+          ],
+          "products": [
+            "wireless headphones",
+            "smart watch",
+            "bluetooth speaker",
+            "phone charger"
+          ],
+          "plans": []
+        },
+        {
+          "id": "payment_failed-02",
+          "intent": "payment_failed",
+          "situation": "Customer tried to pay an electricity bill through netbanking, the transaction failed and no money was deducted, and wants to retry.",
+          "urgency": "medium",
+          "tool": "get_transaction_status",
+          "reason": null,
+          "payment_method": "netbanking",
+          "needs": [
+            "transaction_id"
+          ],
+          "may": [
+            "amount",
+            "billing_month"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "payment_failed-03",
+          "intent": "payment_failed",
+          "situation": "Customer tried to recharge a mobile number using UPI, the payment failed without any debit, and wants to try again.",
+          "urgency": "medium",
+          "tool": "get_transaction_status",
+          "reason": null,
+          "payment_method": "upi",
+          "needs": [
+            "transaction_id",
+            "phone_number"
+          ],
+          "may": [
+            "amount",
+            "plan_name"
+          ],
+          "products": [],
+          "plans": [
+            "data sprint plan",
+            "voice plus pack",
+            "unlimited talk plan",
+            "basic connect pack"
+          ]
+        },
+        {
+          "id": "payment_failed-04",
+          "intent": "payment_failed",
+          "situation": "Customer's card payment for a grocery order was deducted but the order shows as cancelled, and wants to know where the money went.",
+          "urgency": "high",
+          "tool": "get_transaction_status",
+          "reason": null,
+          "payment_method": "card",
+          "needs": [
+            "transaction_id",
+            "order_id"
+          ],
+          "may": [
+            "amount",
+            "card_last4",
+            "product_name"
+          ],
+          "products": [
+            "rice packet",
+            "cooking oil bottle",
+            "detergent bar",
+            "biscuit box"
+          ],
+          "plans": []
+        },
+        {
+          "id": "payment_failed-05",
+          "intent": "payment_failed",
+          "situation": "Customer paid for a laptop bag using UPI, the money was deducted but the order never appeared in their account, and wants the refund.",
+          "urgency": "high",
+          "tool": "get_transaction_status",
+          "reason": null,
+          "payment_method": "upi",
+          "needs": [
+            "transaction_id",
+            "order_id"
+          ],
+          "may": [
+            "amount",
+            "product_name"
+          ],
+          "products": [
+            "laptop bag",
+            "phone holder",
+            "usb cable",
+            "mouse pad"
+          ],
+          "plans": []
+        }
+      ]
+    },
+    "double_charged": {
+      "recipe_sha256": "ca589ad7be3eeda39cfcf94ca0784e9d61cb1b6cda9e2f2a531ebc6b2885e9a2",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "4e2c8c569d5bde47b3421810372e7345a338dca3",
+      "git_dirty": false,
+      "drafts": 1,
+      "prompt_tokens": 2911,
+      "completion_tokens": 4086,
+      "written_at": "2026-12-24T06:34:29.140032Z",
+      "sha256": "3c3bcc927c7ef8640d83bce911f5c0f757e74ad54dd0b90cd2b1df59a77ffeb6",
+      "scenarios": [
+        {
+          "id": "double_charged-00",
+          "intent": "double_charged",
+          "situation": "Customer was charged twice via upi for a single online order and wants the extra amount refunded.",
+          "urgency": "high",
+          "tool": "get_transaction_status",
+          "reason": null,
+          "payment_method": "upi",
+          "needs": [
+            "transaction_id"
+          ],
+          "may": [
+            "order_id",
+            "amount",
+            "date"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "double_charged-01",
+          "intent": "double_charged",
+          "situation": "Customer noticed two identical card charges for one purchase and requests a refund for the duplicate.",
+          "urgency": "high",
+          "tool": "get_transaction_status",
+          "reason": null,
+          "payment_method": "card",
+          "needs": [
+            "transaction_id"
+          ],
+          "may": [
+            "order_id",
+            "amount",
+            "date"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "double_charged-02",
+          "intent": "double_charged",
+          "situation": "Customer was debited twice from netbanking for a single order and wants the duplicate reversed.",
+          "urgency": "high",
+          "tool": "get_transaction_status",
+          "reason": null,
+          "payment_method": "netbanking",
+          "needs": [
+            "transaction_id"
+          ],
+          "may": [
+            "order_id",
+            "amount",
+            "date"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "double_charged-03",
+          "intent": "double_charged",
+          "situation": "Customer's wallet was deducted twice for a mobile recharge and they want the extra amount back.",
+          "urgency": "high",
+          "tool": "get_transaction_status",
+          "reason": null,
+          "payment_method": "wallet",
+          "needs": [
+            "transaction_id"
+          ],
+          "may": [
+            "amount",
+            "date"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "double_charged-04",
+          "intent": "double_charged",
+          "situation": "Customer was charged twice via emi for a single purchase and wants the duplicate installment cancelled.",
+          "urgency": "high",
+          "tool": "get_transaction_status",
+          "reason": null,
+          "payment_method": "emi",
+          "needs": [
+            "transaction_id"
+          ],
+          "may": [
+            "order_id",
+            "amount"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "double_charged-05",
+          "intent": "double_charged",
+          "situation": "Customer paid via upi for a mobile recharge and was debited twice, requesting a refund.",
+          "urgency": "high",
+          "tool": "get_transaction_status",
+          "reason": null,
+          "payment_method": "upi",
+          "needs": [
+            "transaction_id"
+          ],
+          "may": [
+            "amount",
+            "date"
+          ],
+          "products": [],
+          "plans": []
+        }
+      ]
+    },
+    "unauthorized_transaction": {
+      "recipe_sha256": "ca589ad7be3eeda39cfcf94ca0784e9d61cb1b6cda9e2f2a531ebc6b2885e9a2",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "4e2c8c569d5bde47b3421810372e7345a338dca3",
+      "git_dirty": false,
+      "drafts": 1,
+      "prompt_tokens": 2886,
+      "completion_tokens": 5792,
+      "written_at": "2026-12-24T06:34:32.201479Z",
+      "sha256": "83acb35f411083b68351b94c2ff07fdb6bcfad9473e123a1f6b6509d7efb131d",
+      "scenarios": [
+        {
+          "id": "unauthorized_transaction-00",
+          "intent": "unauthorized_transaction",
+          "situation": "Customer sees a UPI debit in their statement for a purchase they never made and wants the money returned.",
+          "urgency": "high",
+          "tool": "escalate_to_human",
+          "reason": "fraud",
+          "payment_method": "upi",
+          "needs": [
+            "amount"
+          ],
+          "may": [
+            "transaction_id",
+            "phone_number",
+            "date"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "unauthorized_transaction-01",
+          "intent": "unauthorized_transaction",
+          "situation": "Customer's card was charged at a store they never visited and they want the transaction reversed immediately.",
+          "urgency": "high",
+          "tool": "escalate_to_human",
+          "reason": "fraud",
+          "payment_method": "card",
+          "needs": [
+            "amount"
+          ],
+          "may": [
+            "transaction_id",
+            "card_last4",
+            "phone_number",
+            "date"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "unauthorized_transaction-02",
+          "intent": "unauthorized_transaction",
+          "situation": "Customer's netbanking account was debited for a transaction they don't recognize and they want it investigated.",
+          "urgency": "high",
+          "tool": "escalate_to_human",
+          "reason": "fraud",
+          "payment_method": "netbanking",
+          "needs": [
+            "amount"
+          ],
+          "may": [
+            "transaction_id",
+            "phone_number",
+            "date"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "unauthorized_transaction-03",
+          "intent": "unauthorized_transaction",
+          "situation": "Customer sees a UPI transfer to an unknown number in their history and wants the money back.",
+          "urgency": "high",
+          "tool": "escalate_to_human",
+          "reason": "fraud",
+          "payment_method": "upi",
+          "needs": [
+            "amount"
+          ],
+          "may": [
+            "transaction_id",
+            "phone_number",
+            "date"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "unauthorized_transaction-04",
+          "intent": "unauthorized_transaction",
+          "situation": "Customer's card was used for an online purchase they didn't make and they want it blocked and refunded.",
+          "urgency": "high",
+          "tool": "escalate_to_human",
+          "reason": "fraud",
+          "payment_method": "card",
+          "needs": [
+            "amount"
+          ],
+          "may": [
+            "transaction_id",
+            "card_last4",
+            "phone_number",
+            "date"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "unauthorized_transaction-05",
+          "intent": "unauthorized_transaction",
+          "situation": "Customer finds multiple small wallet debits they didn't authorize and wants all of them reversed.",
+          "urgency": "high",
+          "tool": "escalate_to_human",
+          "reason": "fraud",
+          "payment_method": "wallet",
+          "needs": [
+            "amount"
+          ],
+          "may": [
+            "transaction_id",
+            "phone_number",
+            "date"
+          ],
+          "products": [],
+          "plans": []
+        }
+      ]
+    },
+    "card_blocked": {
+      "recipe_sha256": "ca589ad7be3eeda39cfcf94ca0784e9d61cb1b6cda9e2f2a531ebc6b2885e9a2",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "4e2c8c569d5bde47b3421810372e7345a338dca3",
+      "git_dirty": false,
+      "drafts": 2,
+      "prompt_tokens": 6352,
+      "completion_tokens": 9855,
+      "written_at": "2026-12-24T06:34:37.860724Z",
+      "sha256": "cf4649f407a5ec22a6536c1e31c78fdc2bb495ebee0e2183a172047fb1b6798f",
+      "scenarios": [
+        {
+          "id": "card_blocked-00",
+          "intent": "card_blocked",
+          "situation": "Customer's card shows as blocked in the app and they want to know the unblocking steps.",
+          "urgency": "medium",
+          "tool": "none",
+          "reason": null,
+          "payment_method": "card",
+          "needs": [
+            "card_last4"
+          ],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "card_blocked-01",
+          "intent": "card_blocked",
+          "situation": "Customer's card was auto-blocked by the system and they want to know how to reactivate it.",
+          "urgency": "medium",
+          "tool": "none",
+          "reason": null,
+          "payment_method": "card",
+          "needs": [
+            "card_last4"
+          ],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "card_blocked-02",
+          "intent": "card_blocked",
+          "situation": "Customer's card keeps getting blocked after each use and they want to know why this happens.",
+          "urgency": "medium",
+          "tool": "none",
+          "reason": null,
+          "payment_method": "card",
+          "needs": [
+            "card_last4"
+          ],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "card_blocked-03",
+          "intent": "card_blocked",
+          "situation": "Customer's card was blocked after a password reset and they want to know how to restore it.",
+          "urgency": "medium",
+          "tool": "none",
+          "reason": null,
+          "payment_method": "card",
+          "needs": [
+            "card_last4"
+          ],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "card_blocked-04",
+          "intent": "card_blocked",
+          "situation": "Customer's card is showing a blocked status and they want to know the general unblocking process.",
+          "urgency": "medium",
+          "tool": "none",
+          "reason": null,
+          "payment_method": "card",
+          "needs": [],
+          "may": [
+            "card_last4"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "card_blocked-05",
+          "intent": "card_blocked",
+          "situation": "Customer's card was blocked for exceeding a daily limit and they want to know how to raise it.",
+          "urgency": "medium",
+          "tool": "none",
+          "reason": null,
+          "payment_method": "card",
+          "needs": [
+            "card_last4"
+          ],
+          "may": [],
+          "products": [],
+          "plans": []
+        }
+      ]
+    },
+    "kyc_issue": {
+      "recipe_sha256": "ca589ad7be3eeda39cfcf94ca0784e9d61cb1b6cda9e2f2a531ebc6b2885e9a2",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "4e2c8c569d5bde47b3421810372e7345a338dca3",
+      "git_dirty": false,
+      "drafts": 2,
+      "prompt_tokens": 6615,
+      "completion_tokens": 13242,
+      "written_at": "2026-12-24T06:34:45.023971Z",
+      "sha256": "58711a4e18cdffb0e757bbaccd551cf6b3aa45c8e77f29f2c5b6ef1301ec4cd3",
+      "scenarios": [
+        {
+          "id": "kyc_issue-00",
+          "intent": "kyc_issue",
+          "situation": "Customer's KYC has been pending for several days and they cannot make any UPI payments from the app.",
+          "urgency": "medium",
+          "tool": "get_kyc_status",
+          "reason": null,
+          "payment_method": "upi",
+          "needs": [
+            "phone_number"
+          ],
+          "may": [
+            "date"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "kyc_issue-01",
+          "intent": "kyc_issue",
+          "situation": "Customer submitted KYC documents last week but the status still shows pending and they want an update.",
+          "urgency": "medium",
+          "tool": "get_kyc_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "phone_number"
+          ],
+          "may": [
+            "date"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "kyc_issue-02",
+          "intent": "kyc_issue",
+          "situation": "Customer's KYC is stuck in processing and they cannot complete a mobile recharge for their number.",
+          "urgency": "medium",
+          "tool": "get_kyc_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "phone_number"
+          ],
+          "may": [
+            "amount",
+            "plan_name"
+          ],
+          "products": [],
+          "plans": [
+            "talk plus monthly",
+            "data burst weekly",
+            "night saver pack",
+            "unlimited talk daily"
+          ]
+        },
+        {
+          "id": "kyc_issue-03",
+          "intent": "kyc_issue",
+          "situation": "Customer's KYC is still pending and they are unable to link a new bank account for payments.",
+          "urgency": "medium",
+          "tool": "get_kyc_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "phone_number"
+          ],
+          "may": [
+            "date"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "kyc_issue-04",
+          "intent": "kyc_issue",
+          "situation": "Customer's KYC was rejected and their account is now locked, preventing them from accessing any service.",
+          "urgency": "high",
+          "tool": "get_kyc_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "phone_number"
+          ],
+          "may": [
+            "date"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "kyc_issue-05",
+          "intent": "kyc_issue",
+          "situation": "Customer's KYC shows as pending and they want to know which documents are still missing from their submission.",
+          "urgency": "medium",
+          "tool": "get_kyc_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "phone_number"
+          ],
+          "may": [
+            "date"
+          ],
+          "products": [],
+          "plans": []
+        }
+      ]
+    },
+    "emi_query": {
+      "recipe_sha256": "ca589ad7be3eeda39cfcf94ca0784e9d61cb1b6cda9e2f2a531ebc6b2885e9a2",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "4e2c8c569d5bde47b3421810372e7345a338dca3",
+      "git_dirty": false,
+      "drafts": 1,
+      "prompt_tokens": 2857,
+      "completion_tokens": 5325,
+      "written_at": "2026-12-24T06:34:48.932480Z",
+      "sha256": "3b1c6ffadd77d139919f3e35c9500157ca4e892f7a587a98f32776b3f80461e9",
+      "scenarios": [
+        {
+          "id": "emi_query-00",
+          "intent": "emi_query",
+          "situation": "A customer wants to know the monthly EMI amount for their recent order.",
+          "urgency": "low",
+          "tool": "none",
+          "reason": null,
+          "payment_method": "emi",
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "product_name"
+          ],
+          "products": [
+            "wireless earbuds",
+            "smart watch",
+            "blender",
+            "backpack"
+          ],
+          "plans": []
+        },
+        {
+          "id": "emi_query-01",
+          "intent": "emi_query",
+          "situation": "A customer asks when their next EMI instalment will be deducted from their account.",
+          "urgency": "low",
+          "tool": "none",
+          "reason": null,
+          "payment_method": "emi",
+          "needs": [
+            "order_id"
+          ],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "emi_query-02",
+          "intent": "emi_query",
+          "situation": "A customer wants to know if they can convert their one-time payment into EMI instalments.",
+          "urgency": "low",
+          "tool": "none",
+          "reason": null,
+          "payment_method": "emi",
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "product_name"
+          ],
+          "products": [
+            "laptop",
+            "headphones",
+            "water purifier",
+            "shoes"
+          ],
+          "plans": []
+        },
+        {
+          "id": "emi_query-03",
+          "intent": "emi_query",
+          "situation": "A customer asks what the total amount payable across all EMI instalments will be.",
+          "urgency": "low",
+          "tool": "none",
+          "reason": null,
+          "payment_method": "emi",
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "product_name"
+          ],
+          "products": [
+            "air conditioner",
+            "television",
+            "washing machine",
+            "fridge"
+          ],
+          "plans": []
+        },
+        {
+          "id": "emi_query-04",
+          "intent": "emi_query",
+          "situation": "A customer wants to know if they can extend their EMI tenure to a longer period.",
+          "urgency": "low",
+          "tool": "none",
+          "reason": null,
+          "payment_method": "emi",
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "product_name"
+          ],
+          "products": [
+            "smartphone",
+            "laptop",
+            "camera",
+            "gaming console"
+          ],
+          "plans": []
+        },
+        {
+          "id": "emi_query-05",
+          "intent": "emi_query",
+          "situation": "A customer asks whether a specific product they want to buy is eligible for EMI.",
+          "urgency": "low",
+          "tool": "none",
+          "reason": null,
+          "payment_method": "emi",
+          "needs": [],
+          "may": [
+            "product_name"
+          ],
+          "products": [
+            "drone",
+            "electric scooter",
+            "gaming laptop",
+            "soundbar"
+          ],
+          "plans": []
+        }
+      ]
+    },
+    "cashback_missing": {
+      "recipe_sha256": "ca589ad7be3eeda39cfcf94ca0784e9d61cb1b6cda9e2f2a531ebc6b2885e9a2",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "4e2c8c569d5bde47b3421810372e7345a338dca3",
+      "git_dirty": false,
+      "drafts": 2,
+      "prompt_tokens": 6508,
+      "completion_tokens": 13624,
+      "written_at": "2026-12-24T06:34:56.068283Z",
+      "sha256": "01f57cb7437b2262f649419f7630852ad6cea332c3dcd3161124270fc04c0103",
+      "scenarios": [
+        {
+          "id": "cashback_missing-00",
+          "intent": "cashback_missing",
+          "situation": "Customer bought a product with their card and the cashback was supposed to be in their account but they haven't received it.",
+          "urgency": "medium",
+          "tool": "get_transaction_status",
+          "reason": null,
+          "payment_method": "card",
+          "needs": [
+            "transaction_id",
+            "card_last4"
+          ],
+          "may": [
+            "amount"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "cashback_missing-01",
+          "intent": "cashback_missing",
+          "situation": "Customer used their wallet to pay and the cashback reward points were not added to their account.",
+          "urgency": "medium",
+          "tool": "get_transaction_status",
+          "reason": null,
+          "payment_method": "wallet",
+          "needs": [
+            "transaction_id"
+          ],
+          "may": [
+            "amount"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "cashback_missing-02",
+          "intent": "cashback_missing",
+          "situation": "Customer bought a phone with netbanking and the cashback on that order hasn't been received yet.",
+          "urgency": "medium",
+          "tool": "get_transaction_status",
+          "reason": null,
+          "payment_method": "netbanking",
+          "needs": [
+            "transaction_id"
+          ],
+          "may": [
+            "amount",
+            "product_name"
+          ],
+          "products": [
+            "smartphone",
+            "feature phone",
+            "tablet",
+            "smartwatch"
+          ],
+          "plans": []
+        },
+        {
+          "id": "cashback_missing-03",
+          "intent": "cashback_missing",
+          "situation": "Customer made a cash on delivery purchase and the promised cashback hasn't appeared in their account.",
+          "urgency": "medium",
+          "tool": "get_transaction_status",
+          "reason": null,
+          "payment_method": "cod",
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "amount"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "cashback_missing-04",
+          "intent": "cashback_missing",
+          "situation": "Customer paid with UPI for a mobile recharge and the cashback on the recharge is missing.",
+          "urgency": "medium",
+          "tool": "get_transaction_status",
+          "reason": null,
+          "payment_method": "upi",
+          "needs": [
+            "transaction_id"
+          ],
+          "may": [
+            "amount",
+            "plan_name"
+          ],
+          "products": [],
+          "plans": [
+            "super saver",
+            "data delight",
+            "talk more",
+            "net booster"
+          ]
+        },
+        {
+          "id": "cashback_missing-05",
+          "intent": "cashback_missing",
+          "situation": "Customer bought a laptop on EMI and the cashback promised at checkout has not been credited.",
+          "urgency": "medium",
+          "tool": "get_transaction_status",
+          "reason": null,
+          "payment_method": "emi",
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "product_name",
+            "amount"
+          ],
+          "products": [
+            "laptop",
+            "desktop computer",
+            "gaming laptop",
+            "all in one pc"
+          ],
+          "plans": []
+        }
+      ]
+    },
+    "wallet_issue": {
+      "recipe_sha256": "ca589ad7be3eeda39cfcf94ca0784e9d61cb1b6cda9e2f2a531ebc6b2885e9a2",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "4e2c8c569d5bde47b3421810372e7345a338dca3",
+      "git_dirty": false,
+      "drafts": 2,
+      "prompt_tokens": 6553,
+      "completion_tokens": 15180,
+      "written_at": "2026-12-24T06:35:03.850992Z",
+      "sha256": "fcc8989b564b2b7e53de9814899b812c0520686cbe59f316eb2c596ec9ba542a",
+      "scenarios": [
+        {
+          "id": "wallet_issue-00",
+          "intent": "wallet_issue",
+          "situation": "Customer tried to send money from wallet to a friend but the transfer failed and no debit was made from the wallet.",
+          "urgency": "medium",
+          "tool": "get_transaction_status",
+          "reason": null,
+          "payment_method": "wallet",
+          "needs": [
+            "transaction_id"
+          ],
+          "may": [
+            "amount",
+            "phone_number"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "wallet_issue-01",
+          "intent": "wallet_issue",
+          "situation": "Customer's wallet top-up was debited from their bank account but the wallet balance did not increase and they want a refund.",
+          "urgency": "high",
+          "tool": "get_transaction_status",
+          "reason": null,
+          "payment_method": "wallet",
+          "needs": [
+            "transaction_id",
+            "amount"
+          ],
+          "may": [
+            "phone_number",
+            "card_last4"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "wallet_issue-02",
+          "intent": "wallet_issue",
+          "situation": "Customer paid a store using wallet but the transaction is still showing as pending and the store has not confirmed receipt.",
+          "urgency": "medium",
+          "tool": "get_transaction_status",
+          "reason": null,
+          "payment_method": "wallet",
+          "needs": [
+            "transaction_id",
+            "order_id"
+          ],
+          "may": [
+            "amount",
+            "phone_number"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "wallet_issue-03",
+          "intent": "wallet_issue",
+          "situation": "Customer's wallet shows a negative balance after a failed payment attempt and they want the balance corrected.",
+          "urgency": "high",
+          "tool": "get_transaction_status",
+          "reason": null,
+          "payment_method": "wallet",
+          "needs": [
+            "transaction_id"
+          ],
+          "may": [
+            "amount",
+            "phone_number"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "wallet_issue-04",
+          "intent": "wallet_issue",
+          "situation": "Customer's wallet balance did not increase after a top-up completed successfully and they want the balance credited.",
+          "urgency": "high",
+          "tool": "get_transaction_status",
+          "reason": null,
+          "payment_method": "wallet",
+          "needs": [
+            "transaction_id"
+          ],
+          "may": [
+            "amount",
+            "phone_number"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "wallet_issue-05",
+          "intent": "wallet_issue",
+          "situation": "Customer sent money from their wallet to another user but the recipient has not received it and wants to know the status.",
+          "urgency": "medium",
+          "tool": "get_transaction_status",
+          "reason": null,
+          "payment_method": "wallet",
+          "needs": [
+            "transaction_id"
+          ],
+          "may": [
+            "amount",
+            "phone_number"
+          ],
+          "products": [],
+          "plans": []
+        }
+      ]
+    },
+    "network_issue": {
+      "recipe_sha256": "ca589ad7be3eeda39cfcf94ca0784e9d61cb1b6cda9e2f2a531ebc6b2885e9a2",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "4e2c8c569d5bde47b3421810372e7345a338dca3",
+      "git_dirty": false,
+      "drafts": 1,
+      "prompt_tokens": 2914,
+      "completion_tokens": 5170,
+      "written_at": "2026-12-24T06:35:06.752714Z",
+      "sha256": "eba83b2c5024006d0fc4183b9c80e9556f3aea22583963722af8df7a94739bcd",
+      "scenarios": [
+        {
+          "id": "network_issue-00",
+          "intent": "network_issue",
+          "situation": "Customer has no signal at all in their usual area and wants to know if there is a network outage.",
+          "urgency": "high",
+          "tool": "check_service_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "phone_number"
+          ],
+          "may": [
+            "pincode"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "network_issue-01",
+          "intent": "network_issue",
+          "situation": "Customer's mobile data is extremely slow and pages take minutes to load, and they want a status check.",
+          "urgency": "medium",
+          "tool": "check_service_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "phone_number"
+          ],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "network_issue-02",
+          "intent": "network_issue",
+          "situation": "Customer's calls keep dropping every few minutes and they want to know if it is a network problem.",
+          "urgency": "medium",
+          "tool": "check_service_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "phone_number"
+          ],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "network_issue-03",
+          "intent": "network_issue",
+          "situation": "Customer lost all signal after a phone update and wants to confirm the network is working.",
+          "urgency": "high",
+          "tool": "check_service_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "phone_number"
+          ],
+          "may": [
+            "pincode"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "network_issue-04",
+          "intent": "network_issue",
+          "situation": "Customer's data speed has been very poor for several days and they want to verify the network status.",
+          "urgency": "medium",
+          "tool": "check_service_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "phone_number"
+          ],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "network_issue-05",
+          "intent": "network_issue",
+          "situation": "Customer's signal is very weak and calls are unreliable, and they want a network status check.",
+          "urgency": "medium",
+          "tool": "check_service_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "phone_number"
+          ],
+          "may": [
+            "pincode"
+          ],
+          "products": [],
+          "plans": []
+        }
+      ]
+    },
+    "recharge_not_credited": {
+      "recipe_sha256": "ca589ad7be3eeda39cfcf94ca0784e9d61cb1b6cda9e2f2a531ebc6b2885e9a2",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "4e2c8c569d5bde47b3421810372e7345a338dca3",
+      "git_dirty": false,
+      "drafts": 2,
+      "prompt_tokens": 6638,
+      "completion_tokens": 12827,
+      "written_at": "2026-12-24T06:35:13.562546Z",
+      "sha256": "202b5e350b14792a4753c484423d276d0613703aaef7983b0183953a4b2edb7c",
+      "scenarios": [
+        {
+          "id": "recharge_not_credited-00",
+          "intent": "recharge_not_credited",
+          "situation": "Customer recharged via netbanking for a monthly data plan but the data has not been credited to their number.",
+          "urgency": "medium",
+          "tool": "get_transaction_status",
+          "reason": null,
+          "payment_method": "netbanking",
+          "needs": [
+            "phone_number",
+            "transaction_id"
+          ],
+          "may": [
+            "amount",
+            "date",
+            "plan_name"
+          ],
+          "products": [],
+          "plans": [
+            "monthly data essential",
+            "data plus monthly",
+            "surf monthly basic",
+            "data value pack"
+          ]
+        },
+        {
+          "id": "recharge_not_credited-01",
+          "intent": "recharge_not_credited",
+          "situation": "Customer paid with wallet for a voice topup but the call balance has not been added to their number.",
+          "urgency": "medium",
+          "tool": "get_transaction_status",
+          "reason": null,
+          "payment_method": "wallet",
+          "needs": [
+            "phone_number",
+            "transaction_id"
+          ],
+          "may": [
+            "amount",
+            "date",
+            "plan_name"
+          ],
+          "products": [],
+          "plans": [
+            "voice topup basic",
+            "call credit pack",
+            "talk value add",
+            "voice boost mini"
+          ]
+        },
+        {
+          "id": "recharge_not_credited-02",
+          "intent": "recharge_not_credited",
+          "situation": "Customer recharged via upi for a weekly combo plan but the plan has not appeared on their number yet.",
+          "urgency": "medium",
+          "tool": "get_transaction_status",
+          "reason": null,
+          "payment_method": "upi",
+          "needs": [
+            "phone_number",
+            "transaction_id"
+          ],
+          "may": [
+            "amount",
+            "date",
+            "plan_name"
+          ],
+          "products": [],
+          "plans": [
+            "weekly combo lite",
+            "seven day bundle",
+            "talk and data week",
+            "combo mini weekly"
+          ]
+        },
+        {
+          "id": "recharge_not_credited-03",
+          "intent": "recharge_not_credited",
+          "situation": "Customer used card to recharge a data boost plan but the extra data was not credited to their number.",
+          "urgency": "medium",
+          "tool": "get_transaction_status",
+          "reason": null,
+          "payment_method": "card",
+          "needs": [
+            "phone_number",
+            "transaction_id"
+          ],
+          "may": [
+            "amount",
+            "date",
+            "plan_name"
+          ],
+          "products": [],
+          "plans": [
+            "data boost plus",
+            "extra data surge",
+            "data refill weekly",
+            "boost data pack"
+          ]
+        },
+        {
+          "id": "recharge_not_credited-04",
+          "intent": "recharge_not_credited",
+          "situation": "Customer recharged via upi for a monthly streaming bundle but the plan has not been activated on their number.",
+          "urgency": "medium",
+          "tool": "get_transaction_status",
+          "reason": null,
+          "payment_method": "upi",
+          "needs": [
+            "phone_number",
+            "transaction_id"
+          ],
+          "may": [
+            "amount",
+            "date",
+            "plan_name"
+          ],
+          "products": [],
+          "plans": [
+            "stream monthly bundle",
+            "video data monthly",
+            "entertainment data pack",
+            "stream plus monthly"
+          ]
+        },
+        {
+          "id": "recharge_not_credited-05",
+          "intent": "recharge_not_credited",
+          "situation": "Customer paid with netbanking for a talktime plan but the voice balance has not been reflected on their number.",
+          "urgency": "medium",
+          "tool": "get_transaction_status",
+          "reason": null,
+          "payment_method": "netbanking",
+          "needs": [
+            "phone_number",
+            "transaction_id"
+          ],
+          "may": [
+            "amount",
+            "date",
+            "plan_name"
+          ],
+          "products": [],
+          "plans": [
+            "talktime value pack",
+            "voice credit monthly",
+            "call balance basic",
+            "talk value simple"
+          ]
+        }
+      ]
+    },
+    "bill_query": {
+      "recipe_sha256": "ca589ad7be3eeda39cfcf94ca0784e9d61cb1b6cda9e2f2a531ebc6b2885e9a2",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "4e2c8c569d5bde47b3421810372e7345a338dca3",
+      "git_dirty": false,
+      "drafts": 2,
+      "prompt_tokens": 6413,
+      "completion_tokens": 10108,
+      "written_at": "2026-12-24T06:35:19.287438Z",
+      "sha256": "2b1d897aeaba2af9abfced7ccf69dc811f4375efee3a1a84950d1d8bdc944cbd",
+      "scenarios": [
+        {
+          "id": "bill_query-00",
+          "intent": "bill_query",
+          "situation": "Customer sees an unfamiliar charge on their latest bill and wants to know what it is for.",
+          "urgency": "medium",
+          "tool": "get_bill_details",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "billing_month"
+          ],
+          "may": [
+            "transaction_id",
+            "phone_number"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "bill_query-01",
+          "intent": "bill_query",
+          "situation": "Customer was charged for a plan they say they already cancelled and wants the charge removed.",
+          "urgency": "medium",
+          "tool": "get_bill_details",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "billing_month",
+            "plan_name"
+          ],
+          "may": [
+            "phone_number"
+          ],
+          "products": [],
+          "plans": [
+            "smart connect plus",
+            "data burst max",
+            "value talk lite",
+            "unlimited edge pro"
+          ]
+        },
+        {
+          "id": "bill_query-02",
+          "intent": "bill_query",
+          "situation": "Customer says their bill includes a late fee they believe is wrong because they paid on time.",
+          "urgency": "medium",
+          "tool": "get_bill_details",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "billing_month"
+          ],
+          "may": [
+            "phone_number",
+            "date"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "bill_query-03",
+          "intent": "bill_query",
+          "situation": "Customer notices a charge for a returned product on their bill and wants to know why it still appears.",
+          "urgency": "medium",
+          "tool": "get_bill_details",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "billing_month",
+            "order_id"
+          ],
+          "may": [
+            "product_name",
+            "phone_number"
+          ],
+          "products": [
+            "wireless earbuds",
+            "phone case",
+            "charging cable",
+            "screen protector"
+          ],
+          "plans": []
+        },
+        {
+          "id": "bill_query-04",
+          "intent": "bill_query",
+          "situation": "Customer was auto-debited for a plan renewal they say they already switched from and questions the amount.",
+          "urgency": "medium",
+          "tool": "get_bill_details",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "billing_month",
+            "plan_name"
+          ],
+          "may": [
+            "phone_number",
+            "transaction_id"
+          ],
+          "products": [],
+          "plans": [
+            "premium data boost",
+            "talk time saver",
+            "family share pack",
+            "night owl unlimited"
+          ]
+        },
+        {
+          "id": "bill_query-05",
+          "intent": "bill_query",
+          "situation": "Customer asks for the itemized breakdown of charges on their current bill to verify accuracy.",
+          "urgency": "low",
+          "tool": "get_bill_details",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "billing_month"
+          ],
+          "may": [
+            "phone_number"
+          ],
+          "products": [],
+          "plans": []
+        }
+      ]
+    },
+    "plan_change": {
+      "recipe_sha256": "ca589ad7be3eeda39cfcf94ca0784e9d61cb1b6cda9e2f2a531ebc6b2885e9a2",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "4e2c8c569d5bde47b3421810372e7345a338dca3",
+      "git_dirty": false,
+      "drafts": 1,
+      "prompt_tokens": 2896,
+      "completion_tokens": 5175,
+      "written_at": "2026-12-24T06:35:22.184662Z",
+      "sha256": "3ad09976ad200a6d0c3300cc2442c59295c8cc2f393edc19a22a7a63bfd322f5",
+      "scenarios": [
+        {
+          "id": "plan_change-00",
+          "intent": "plan_change",
+          "situation": "A customer wants to switch to a cheaper plan because they barely use data on their current plan.",
+          "urgency": "low",
+          "tool": "none",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "phone_number"
+          ],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "plan_change-01",
+          "intent": "plan_change",
+          "situation": "A customer wants to compare two data plans before deciding which one to switch to.",
+          "urgency": "low",
+          "tool": "none",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "phone_number"
+          ],
+          "may": [
+            "plan_name"
+          ],
+          "products": [],
+          "plans": [
+            "zeta connect",
+            "nova pulse",
+            "orbit plus",
+            "vertex flow"
+          ]
+        },
+        {
+          "id": "plan_change-02",
+          "intent": "plan_change",
+          "situation": "A customer wants to know if they can upgrade their plan to get more voice minutes.",
+          "urgency": "low",
+          "tool": "none",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "phone_number"
+          ],
+          "may": [
+            "plan_name"
+          ],
+          "products": [],
+          "plans": [
+            "zeta connect",
+            "nova pulse",
+            "orbit plus",
+            "vertex flow"
+          ]
+        },
+        {
+          "id": "plan_change-03",
+          "intent": "plan_change",
+          "situation": "A customer wants to change from a postpaid plan to a prepaid plan for their number.",
+          "urgency": "low",
+          "tool": "none",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "phone_number"
+          ],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "plan_change-04",
+          "intent": "plan_change",
+          "situation": "A customer wants to downgrade their plan because they now have home wifi and use less data.",
+          "urgency": "low",
+          "tool": "none",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "phone_number"
+          ],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "plan_change-05",
+          "intent": "plan_change",
+          "situation": "A customer wants to know if switching plans mid-cycle will cost extra or lose remaining benefits.",
+          "urgency": "low",
+          "tool": "none",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "phone_number"
+          ],
+          "may": [
+            "plan_name"
+          ],
+          "products": [],
+          "plans": [
+            "zeta connect",
+            "nova pulse",
+            "orbit plus",
+            "vertex flow"
+          ]
+        }
+      ]
+    },
+    "sim_issue": {
+      "recipe_sha256": "ca589ad7be3eeda39cfcf94ca0784e9d61cb1b6cda9e2f2a531ebc6b2885e9a2",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "4e2c8c569d5bde47b3421810372e7345a338dca3",
+      "git_dirty": false,
+      "drafts": 2,
+      "prompt_tokens": 6285,
+      "completion_tokens": 11458,
+      "written_at": "2026-12-24T06:35:28.709426Z",
+      "sha256": "d10b695f1f718a311bae1a66c8c5655fd088bc5b150c36e376fd42728a53abf5",
+      "scenarios": [
+        {
+          "id": "sim_issue-00",
+          "intent": "sim_issue",
+          "situation": "New SIM inserted but no network appears at all, customer wants the issue checked.",
+          "urgency": "high",
+          "tool": "check_service_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "phone_number"
+          ],
+          "may": [
+            "order_id"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "sim_issue-01",
+          "intent": "sim_issue",
+          "situation": "New SIM was activated but no network after two days, customer wants help.",
+          "urgency": "high",
+          "tool": "check_service_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "phone_number"
+          ],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "sim_issue-02",
+          "intent": "sim_issue",
+          "situation": "SIM stopped working after a network update with no calls or data at all.",
+          "urgency": "high",
+          "tool": "check_service_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "phone_number"
+          ],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "sim_issue-03",
+          "intent": "sim_issue",
+          "situation": "Customer's SIM card is not detected by the phone at all, wants it fixed.",
+          "urgency": "high",
+          "tool": "check_service_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "phone_number"
+          ],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "sim_issue-04",
+          "intent": "sim_issue",
+          "situation": "SIM was activated but still shows no service after waiting, customer wants help.",
+          "urgency": "high",
+          "tool": "check_service_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "phone_number"
+          ],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "sim_issue-05",
+          "intent": "sim_issue",
+          "situation": "Customer's SIM was replaced but the new one is not working at all.",
+          "urgency": "high",
+          "tool": "check_service_status",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "phone_number"
+          ],
+          "may": [],
+          "products": [],
+          "plans": []
+        }
+      ]
+    },
+    "data_balance": {
+      "recipe_sha256": "ca589ad7be3eeda39cfcf94ca0784e9d61cb1b6cda9e2f2a531ebc6b2885e9a2",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "4e2c8c569d5bde47b3421810372e7345a338dca3",
+      "git_dirty": false,
+      "drafts": 1,
+      "prompt_tokens": 2886,
+      "completion_tokens": 3673,
+      "written_at": "2026-12-24T06:35:31.112328Z",
+      "sha256": "9976bee4e26ff595d1aa46eee65583b562f772f3cb64f2881acf350adb3bebee",
+      "scenarios": [
+        {
+          "id": "data_balance-00",
+          "intent": "data_balance",
+          "situation": "A customer wants to check how much data is left on their current mobile number.",
+          "urgency": "low",
+          "tool": "get_bill_details",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "phone_number"
+          ],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "data_balance-01",
+          "intent": "data_balance",
+          "situation": "A customer asks for the remaining talktime on their postpaid number for this billing cycle.",
+          "urgency": "low",
+          "tool": "get_bill_details",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "phone_number"
+          ],
+          "may": [
+            "billing_month"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "data_balance-02",
+          "intent": "data_balance",
+          "situation": "A customer is unsure which plan they are on and wants to see their remaining data balance.",
+          "urgency": "low",
+          "tool": "get_bill_details",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "phone_number"
+          ],
+          "may": [
+            "plan_name"
+          ],
+          "products": [],
+          "plans": [
+            "zest max",
+            "pulse lite",
+            "turbo go",
+            "wave pro"
+          ]
+        },
+        {
+          "id": "data_balance-03",
+          "intent": "data_balance",
+          "situation": "A customer wants to check their data balance before travelling to a different state this weekend.",
+          "urgency": "low",
+          "tool": "get_bill_details",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "phone_number"
+          ],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "data_balance-04",
+          "intent": "data_balance",
+          "situation": "A customer wants to know how much talktime is left after a recent recharge on their number.",
+          "urgency": "low",
+          "tool": "get_bill_details",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "phone_number"
+          ],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "data_balance-05",
+          "intent": "data_balance",
+          "situation": "A customer is confused about whether data rollover was applied and wants to check their balance.",
+          "urgency": "low",
+          "tool": "get_bill_details",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "phone_number"
+          ],
+          "may": [
+            "plan_name"
+          ],
+          "products": [],
+          "plans": [
+            "swift plus",
+            "nova edge",
+            "flux basic",
+            "orbit prime"
+          ]
+        }
+      ]
+    },
+    "login_issue": {
+      "recipe_sha256": "ca589ad7be3eeda39cfcf94ca0784e9d61cb1b6cda9e2f2a531ebc6b2885e9a2",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "4e2c8c569d5bde47b3421810372e7345a338dca3",
+      "git_dirty": false,
+      "drafts": 4,
+      "prompt_tokens": 15546,
+      "completion_tokens": 20845,
+      "written_at": "2026-12-24T06:35:43.264810Z",
+      "sha256": "f91294016ac6323663a3a8500130376f6bfded9b20578584984b5df8a85c16ca",
+      "scenarios": [
+        {
+          "id": "login_issue-00",
+          "intent": "login_issue",
+          "situation": "Customer's login screen shows a captcha that never loads and they cannot proceed to enter their credentials.",
+          "urgency": "medium",
+          "tool": "none",
+          "reason": null,
+          "payment_method": null,
+          "needs": [],
+          "may": [
+            "phone_number"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "login_issue-01",
+          "intent": "login_issue",
+          "situation": "Customer's account was locked for a suspicious login from a new device and they want it unlocked.",
+          "urgency": "high",
+          "tool": "none",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "phone_number"
+          ],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "login_issue-02",
+          "intent": "login_issue",
+          "situation": "Customer's password reset email is not arriving in their inbox and they cannot regain access.",
+          "urgency": "medium",
+          "tool": "none",
+          "reason": null,
+          "payment_method": null,
+          "needs": [],
+          "may": [
+            "phone_number"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "login_issue-03",
+          "intent": "login_issue",
+          "situation": "Customer's app crashes immediately when they tap the login button after a recent update.",
+          "urgency": "medium",
+          "tool": "none",
+          "reason": null,
+          "payment_method": null,
+          "needs": [],
+          "may": [
+            "phone_number"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "login_issue-04",
+          "intent": "login_issue",
+          "situation": "Customer's login keeps showing a generic error message even though they are entering the correct password.",
+          "urgency": "medium",
+          "tool": "none",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "phone_number"
+          ],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "login_issue-05",
+          "intent": "login_issue",
+          "situation": "Customer's two-factor authentication code is not being generated on their device and they cannot finish logging in.",
+          "urgency": "medium",
+          "tool": "none",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "phone_number"
+          ],
+          "may": [],
+          "products": [],
+          "plans": []
+        }
+      ]
+    },
+    "otp_not_received": {
+      "recipe_sha256": "ca589ad7be3eeda39cfcf94ca0784e9d61cb1b6cda9e2f2a531ebc6b2885e9a2",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "4e2c8c569d5bde47b3421810372e7345a338dca3",
+      "git_dirty": false,
+      "drafts": 2,
+      "prompt_tokens": 6504,
+      "completion_tokens": 13992,
+      "written_at": "2026-12-24T06:35:51.198110Z",
+      "sha256": "da2fd64dfa7499c4a097914ddaf763293bbb682bfb8d9506004e1f65748c12ab",
+      "scenarios": [
+        {
+          "id": "otp_not_received-00",
+          "intent": "otp_not_received",
+          "situation": "Customer reports OTP messages are arriving with significant delay and wants to know the expected maximum delivery window.",
+          "urgency": "medium",
+          "tool": "none",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "phone_number"
+          ],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "otp_not_received-01",
+          "intent": "otp_not_received",
+          "situation": "Customer says OTPs have not been arriving at all and wants to know what alternative delivery channels are available.",
+          "urgency": "medium",
+          "tool": "none",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "phone_number"
+          ],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "otp_not_received-02",
+          "intent": "otp_not_received",
+          "situation": "Customer is not receiving OTPs and wants to know how many resend attempts are permitted before a cooldown period begins.",
+          "urgency": "medium",
+          "tool": "none",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "phone_number"
+          ],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "otp_not_received-03",
+          "intent": "otp_not_received",
+          "situation": "Customer reports that OTPs stopped arriving after a local network disruption and wants to know when delivery is expected to resume.",
+          "urgency": "medium",
+          "tool": "none",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "phone_number"
+          ],
+          "may": [
+            "date"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "otp_not_received-04",
+          "intent": "otp_not_received",
+          "situation": "Customer is unable to receive OTPs on a newly activated number and wants to know the typical activation delay for OTP delivery.",
+          "urgency": "medium",
+          "tool": "none",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "phone_number"
+          ],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "otp_not_received-05",
+          "intent": "otp_not_received",
+          "situation": "Customer says OTPs are not arriving and wants to know whether a specific carrier or region is currently affected.",
+          "urgency": "medium",
+          "tool": "none",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "phone_number"
+          ],
+          "may": [
+            "pincode"
+          ],
+          "products": [],
+          "plans": []
+        }
+      ]
+    },
+    "update_account_details": {
+      "recipe_sha256": "ca589ad7be3eeda39cfcf94ca0784e9d61cb1b6cda9e2f2a531ebc6b2885e9a2",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "4e2c8c569d5bde47b3421810372e7345a338dca3",
+      "git_dirty": false,
+      "drafts": 1,
+      "prompt_tokens": 2872,
+      "completion_tokens": 5971,
+      "written_at": "2026-12-24T06:35:54.650721Z",
+      "sha256": "8b6f9f2fb7ed1a9605f6d6a1d8dca8ad8e4f7b73e1c9a4e1f5c7605d4c254084",
+      "scenarios": [
+        {
+          "id": "update_account_details-00",
+          "intent": "update_account_details",
+          "situation": "Customer wants to update their email address on the account to a new one.",
+          "urgency": "low",
+          "tool": "none",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "phone_number"
+          ],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "update_account_details-01",
+          "intent": "update_account_details",
+          "situation": "Customer's registered phone number is inactive and they want to update it to a new number.",
+          "urgency": "medium",
+          "tool": "none",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "phone_number"
+          ],
+          "may": [
+            "order_id"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "update_account_details-02",
+          "intent": "update_account_details",
+          "situation": "Customer wants to change the bank account linked for upi transactions.",
+          "urgency": "low",
+          "tool": "none",
+          "reason": null,
+          "payment_method": "upi",
+          "needs": [
+            "phone_number"
+          ],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "update_account_details-03",
+          "intent": "update_account_details",
+          "situation": "Customer wants to update their full name on the account to match a new document.",
+          "urgency": "low",
+          "tool": "none",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "phone_number"
+          ],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "update_account_details-04",
+          "intent": "update_account_details",
+          "situation": "Customer lost their old phone and wants to update the registered number on the account.",
+          "urgency": "medium",
+          "tool": "none",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "phone_number"
+          ],
+          "may": [
+            "order_id"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "update_account_details-05",
+          "intent": "update_account_details",
+          "situation": "Customer wants to update the bank details used for card payments on the platform.",
+          "urgency": "low",
+          "tool": "none",
+          "reason": null,
+          "payment_method": "card",
+          "needs": [
+            "phone_number"
+          ],
+          "may": [
+            "card_last4"
+          ],
+          "products": [],
+          "plans": []
+        }
+      ]
+    },
+    "close_account": {
+      "recipe_sha256": "ca589ad7be3eeda39cfcf94ca0784e9d61cb1b6cda9e2f2a531ebc6b2885e9a2",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "4e2c8c569d5bde47b3421810372e7345a338dca3",
+      "git_dirty": false,
+      "drafts": 3,
+      "prompt_tokens": 10864,
+      "completion_tokens": 18589,
+      "written_at": "2026-12-24T06:36:04.926262Z",
+      "sha256": "9878698a8a559a3a21eba4b2a60d8421c539a9ca1a9fcc417d094d6c087e6b1a",
+      "scenarios": [
+        {
+          "id": "close_account-00",
+          "intent": "close_account",
+          "situation": "A customer wants to close their account because they no longer use the app and want to remove all personal data.",
+          "urgency": "low",
+          "tool": "none",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "phone_number"
+          ],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "close_account-01",
+          "intent": "close_account",
+          "situation": "A customer wants to close their account and remove all linked payment methods before the deletion is processed.",
+          "urgency": "low",
+          "tool": "none",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "phone_number"
+          ],
+          "may": [
+            "card_last4"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "close_account-02",
+          "intent": "close_account",
+          "situation": "A customer wants to close their account after a failed UPI transaction where money was debited but not credited.",
+          "urgency": "high",
+          "tool": "none",
+          "reason": null,
+          "payment_method": "upi",
+          "needs": [
+            "phone_number",
+            "transaction_id",
+            "amount"
+          ],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "close_account-03",
+          "intent": "close_account",
+          "situation": "A customer wants to close their account because they are moving abroad and no longer need the service.",
+          "urgency": "low",
+          "tool": "none",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "phone_number"
+          ],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "close_account-04",
+          "intent": "close_account",
+          "situation": "A customer wants to close their account and confirm that all stored personal data will be permanently erased.",
+          "urgency": "low",
+          "tool": "none",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "phone_number"
+          ],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "close_account-05",
+          "intent": "close_account",
+          "situation": "A customer wants to close their account because they prefer shopping through a family member's account instead.",
+          "urgency": "low",
+          "tool": "none",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "phone_number"
+          ],
+          "may": [],
+          "products": [],
+          "plans": []
+        }
+      ]
+    },
+    "policy_query": {
+      "recipe_sha256": "ca589ad7be3eeda39cfcf94ca0784e9d61cb1b6cda9e2f2a531ebc6b2885e9a2",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "4e2c8c569d5bde47b3421810372e7345a338dca3",
+      "git_dirty": false,
+      "drafts": 1,
+      "prompt_tokens": 2873,
+      "completion_tokens": 4832,
+      "written_at": "2026-12-24T06:36:07.591393Z",
+      "sha256": "64f67777cd1f171d345f1ef43555ab3c07cb3b51b232d4c97b392fdf1facca0f",
+      "scenarios": [
+        {
+          "id": "policy_query-00",
+          "intent": "policy_query",
+          "situation": "Customer asks what the return window is for electronic items purchased through the app.",
+          "urgency": "low",
+          "tool": "none",
+          "reason": null,
+          "payment_method": null,
+          "needs": [],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "policy_query-01",
+          "intent": "policy_query",
+          "situation": "Customer asks whether wallet balance can be sent to another person's wallet on the platform.",
+          "urgency": "low",
+          "tool": "none",
+          "reason": null,
+          "payment_method": "wallet",
+          "needs": [],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "policy_query-02",
+          "intent": "policy_query",
+          "situation": "Customer asks if the app can be used to make payments at a physical store.",
+          "urgency": "low",
+          "tool": "none",
+          "reason": null,
+          "payment_method": null,
+          "needs": [],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "policy_query-03",
+          "intent": "policy_query",
+          "situation": "Customer asks what happens to their wallet balance if they uninstall the application.",
+          "urgency": "low",
+          "tool": "none",
+          "reason": null,
+          "payment_method": "wallet",
+          "needs": [],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "policy_query-04",
+          "intent": "policy_query",
+          "situation": "Customer asks whether there is a daily limit on UPI transactions made through the app.",
+          "urgency": "low",
+          "tool": "none",
+          "reason": null,
+          "payment_method": "upi",
+          "needs": [],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "policy_query-05",
+          "intent": "policy_query",
+          "situation": "Customer asks what the maximum order amount is for cash on delivery payments.",
+          "urgency": "low",
+          "tool": "none",
+          "reason": null,
+          "payment_method": "cod",
+          "needs": [],
+          "may": [],
+          "products": [],
+          "plans": []
+        }
+      ]
+    },
+    "complaint": {
+      "recipe_sha256": "ca589ad7be3eeda39cfcf94ca0784e9d61cb1b6cda9e2f2a531ebc6b2885e9a2",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "4e2c8c569d5bde47b3421810372e7345a338dca3",
+      "git_dirty": false,
+      "drafts": 3,
+      "prompt_tokens": 10604,
+      "completion_tokens": 18608,
+      "written_at": "2026-12-24T06:36:17.946063Z",
+      "sha256": "6f2fe8077d4222127dba70ba70df2f01cf3be589ef7cd8b2fc65df9473787d4e",
+      "scenarios": [
+        {
+          "id": "complaint-00",
+          "intent": "complaint",
+          "situation": "Customer is frustrated that the app repeatedly crashes whenever they try to browse products and wants this fixed.",
+          "urgency": "medium",
+          "tool": "none",
+          "reason": null,
+          "payment_method": null,
+          "needs": [],
+          "may": [
+            "phone_number"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "complaint-01",
+          "intent": "complaint",
+          "situation": "Customer is dissatisfied that no notification was sent when the price of a product in their cart increased before purchase.",
+          "urgency": "low",
+          "tool": "none",
+          "reason": null,
+          "payment_method": null,
+          "needs": [],
+          "may": [
+            "product_name"
+          ],
+          "products": [
+            "bluetooth speaker",
+            "running shoes",
+            "kitchen mixer grinder",
+            "smartphone screen guard"
+          ],
+          "plans": []
+        },
+        {
+          "id": "complaint-02",
+          "intent": "complaint",
+          "situation": "Customer is frustrated that they had to wait an unusually long time on hold before reaching a support agent.",
+          "urgency": "low",
+          "tool": "none",
+          "reason": null,
+          "payment_method": null,
+          "needs": [],
+          "may": [
+            "phone_number"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "complaint-03",
+          "intent": "complaint",
+          "situation": "Customer is unhappy that the app does not support their preferred language and they find it hard to navigate the interface.",
+          "urgency": "low",
+          "tool": "none",
+          "reason": null,
+          "payment_method": null,
+          "needs": [],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "complaint-04",
+          "intent": "complaint",
+          "situation": "Customer is dissatisfied that the customer support is only available during limited hours and they cannot get help at night.",
+          "urgency": "low",
+          "tool": "none",
+          "reason": null,
+          "payment_method": null,
+          "needs": [],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "complaint-05",
+          "intent": "complaint",
+          "situation": "Customer is unhappy that the privacy settings in the app are too complex and they cannot figure out how to control their data sharing.",
+          "urgency": "low",
+          "tool": "none",
+          "reason": null,
+          "payment_method": null,
+          "needs": [],
+          "may": [],
+          "products": [],
+          "plans": []
+        }
+      ]
+    },
+    "request_human": {
+      "recipe_sha256": "ca589ad7be3eeda39cfcf94ca0784e9d61cb1b6cda9e2f2a531ebc6b2885e9a2",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "4e2c8c569d5bde47b3421810372e7345a338dca3",
+      "git_dirty": false,
+      "drafts": 3,
+      "prompt_tokens": 10432,
+      "completion_tokens": 19033,
+      "written_at": "2026-12-24T06:36:28.023657Z",
+      "sha256": "0d3ea813ec1a7651a58ffffee0da960cf10a1759d526b0d60168d91aa9032c42",
+      "scenarios": [
+        {
+          "id": "request_human-00",
+          "intent": "request_human",
+          "situation": "The customer finds the chatbot unhelpful and asks to be connected to a human agent.",
+          "urgency": "low",
+          "tool": "escalate_to_human",
+          "reason": "customer_request",
+          "payment_method": null,
+          "needs": [],
+          "may": [
+            "phone_number"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "request_human-01",
+          "intent": "request_human",
+          "situation": "The customer asks for a human agent because they prefer speaking to a person for their query.",
+          "urgency": "low",
+          "tool": "escalate_to_human",
+          "reason": "customer_request",
+          "payment_method": null,
+          "needs": [],
+          "may": [
+            "phone_number"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "request_human-02",
+          "intent": "request_human",
+          "situation": "The customer requests a human callback because automated responses did not address their concern.",
+          "urgency": "low",
+          "tool": "escalate_to_human",
+          "reason": "customer_request",
+          "payment_method": null,
+          "needs": [],
+          "may": [
+            "phone_number"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "request_human-03",
+          "intent": "request_human",
+          "situation": "The customer asks for a human agent to help them navigate the app features.",
+          "urgency": "low",
+          "tool": "escalate_to_human",
+          "reason": "customer_request",
+          "payment_method": null,
+          "needs": [],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "request_human-04",
+          "intent": "request_human",
+          "situation": "The customer demands a human representative because they are dissatisfied with the automated system.",
+          "urgency": "low",
+          "tool": "escalate_to_human",
+          "reason": "customer_request",
+          "payment_method": null,
+          "needs": [],
+          "may": [
+            "phone_number"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "request_human-05",
+          "intent": "request_human",
+          "situation": "The customer asks to speak with a human agent for a general account inquiry.",
+          "urgency": "low",
+          "tool": "escalate_to_human",
+          "reason": "customer_request",
+          "payment_method": null,
+          "needs": [],
+          "may": [
+            "phone_number"
+          ],
+          "products": [],
+          "plans": []
+        }
+      ]
+    },
+    "feedback": {
+      "recipe_sha256": "ca589ad7be3eeda39cfcf94ca0784e9d61cb1b6cda9e2f2a531ebc6b2885e9a2",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "4e2c8c569d5bde47b3421810372e7345a338dca3",
+      "git_dirty": false,
+      "drafts": 1,
+      "prompt_tokens": 2863,
+      "completion_tokens": 4559,
+      "written_at": "2026-12-24T06:36:30.721405Z",
+      "sha256": "8842ed51132a71f00994186e16bf9a9a306d16f7c7a273d21253d146be760c68",
+      "scenarios": [
+        {
+          "id": "feedback-00",
+          "intent": "feedback",
+          "situation": "Customer praises the fast delivery of a wireless earphone they recently ordered.",
+          "urgency": "low",
+          "tool": "none",
+          "reason": null,
+          "payment_method": null,
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "product_name"
+          ],
+          "products": [
+            "wireless earphones",
+            "bluetooth speaker",
+            "smart watch",
+            "phone case"
+          ],
+          "plans": []
+        },
+        {
+          "id": "feedback-01",
+          "intent": "feedback",
+          "situation": "Customer suggests adding a dark mode option to the app interface.",
+          "urgency": "low",
+          "tool": "none",
+          "reason": null,
+          "payment_method": null,
+          "needs": [],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "feedback-02",
+          "intent": "feedback",
+          "situation": "Customer praises the support agent for resolving a refund issue within hours.",
+          "urgency": "low",
+          "tool": "none",
+          "reason": null,
+          "payment_method": null,
+          "needs": [],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "feedback-03",
+          "intent": "feedback",
+          "situation": "Customer suggests a feature to compare multiple mobile plans side by side.",
+          "urgency": "low",
+          "tool": "none",
+          "reason": null,
+          "payment_method": null,
+          "needs": [],
+          "may": [
+            "plan_name"
+          ],
+          "products": [],
+          "plans": [
+            "zeta max",
+            "alpha plus",
+            "beta go",
+            "gamma pro"
+          ]
+        },
+        {
+          "id": "feedback-04",
+          "intent": "feedback",
+          "situation": "Customer suggests improving delivery notifications so they can track parcels in real time.",
+          "urgency": "low",
+          "tool": "none",
+          "reason": null,
+          "payment_method": null,
+          "needs": [],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "feedback-05",
+          "intent": "feedback",
+          "situation": "Customer praises the easy mobile recharge experience and suggests adding a family plan option.",
+          "urgency": "low",
+          "tool": "none",
+          "reason": null,
+          "payment_method": null,
+          "needs": [],
+          "may": [
+            "plan_name"
+          ],
+          "products": [],
+          "plans": [
+            "nova family",
+            "pulse duo",
+            "spark share",
+            "link connect"
+          ]
+        }
+      ]
+    },
+    "other": {
+      "recipe_sha256": "ca589ad7be3eeda39cfcf94ca0784e9d61cb1b6cda9e2f2a531ebc6b2885e9a2",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "4e2c8c569d5bde47b3421810372e7345a338dca3",
+      "git_dirty": false,
+      "drafts": 4,
+      "prompt_tokens": 15044,
+      "completion_tokens": 13271,
+      "written_at": "2026-12-24T06:36:39.193776Z",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "scenarios": []
+    },
+    "escalate-fraud": {
+      "recipe_sha256": "ca589ad7be3eeda39cfcf94ca0784e9d61cb1b6cda9e2f2a531ebc6b2885e9a2",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "4e2c8c569d5bde47b3421810372e7345a338dca3",
+      "git_dirty": false,
+      "drafts": 3,
+      "prompt_tokens": 10372,
+      "completion_tokens": 24613,
+      "written_at": "2026-12-24T06:36:52.114210Z",
+      "sha256": "c1863280cfee19302259a5cb730ba44acb2f9315423227a999aa9d8e7991e143",
+      "scenarios": [
+        {
+          "id": "escalate-fraud-00",
+          "intent": "unauthorized_transaction",
+          "situation": "Customer sees a transaction on their card they never made and wants it investigated.",
+          "urgency": "high",
+          "tool": "escalate_to_human",
+          "reason": "fraud",
+          "payment_method": "card",
+          "needs": [
+            "transaction_id",
+            "card_last4"
+          ],
+          "may": [
+            "amount",
+            "date"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "escalate-fraud-01",
+          "intent": "login_issue",
+          "situation": "Customer cannot log in because someone else changed their password and they suspect account takeover.",
+          "urgency": "high",
+          "tool": "escalate_to_human",
+          "reason": "fraud",
+          "payment_method": null,
+          "needs": [
+            "phone_number"
+          ],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "escalate-fraud-02",
+          "intent": "unauthorized_transaction",
+          "situation": "Customer found a netbanking debit for a purchase they never made and wants it reversed.",
+          "urgency": "high",
+          "tool": "escalate_to_human",
+          "reason": "fraud",
+          "payment_method": "netbanking",
+          "needs": [
+            "transaction_id"
+          ],
+          "may": [
+            "amount",
+            "date"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "escalate-fraud-03",
+          "intent": "card_blocked",
+          "situation": "Customer's card was blocked after someone used it without permission and they need it sorted.",
+          "urgency": "high",
+          "tool": "escalate_to_human",
+          "reason": "fraud",
+          "payment_method": "card",
+          "needs": [
+            "card_last4"
+          ],
+          "may": [
+            "amount",
+            "date"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "escalate-fraud-04",
+          "intent": "update_account_details",
+          "situation": "Customer's bank details were changed to an unknown account by someone else and they want them fixed.",
+          "urgency": "high",
+          "tool": "escalate_to_human",
+          "reason": "fraud",
+          "payment_method": null,
+          "needs": [
+            "phone_number"
+          ],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "escalate-fraud-05",
+          "intent": "unauthorized_transaction",
+          "situation": "Customer's wallet balance dropped due to a transfer they never made and they want it reversed.",
+          "urgency": "high",
+          "tool": "escalate_to_human",
+          "reason": "fraud",
+          "payment_method": "wallet",
+          "needs": [
+            "transaction_id"
+          ],
+          "may": [
+            "amount",
+            "date"
+          ],
+          "products": [],
+          "plans": []
+        }
+      ]
+    },
+    "escalate-legal": {
+      "recipe_sha256": "ca589ad7be3eeda39cfcf94ca0784e9d61cb1b6cda9e2f2a531ebc6b2885e9a2",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "4e2c8c569d5bde47b3421810372e7345a338dca3",
+      "git_dirty": false,
+      "drafts": 2,
+      "prompt_tokens": 7828,
+      "completion_tokens": 13322,
+      "written_at": "2026-12-24T06:36:59.477507Z",
+      "sha256": "31ee55769ad579cfa32617106ed64b34fcaf80fef7c74979031017daf168727c",
+      "scenarios": [
+        {
+          "id": "escalate-legal-00",
+          "intent": "return_request",
+          "situation": "Customer threatens to file a consumer court case because their return request was ignored for weeks.",
+          "urgency": "high",
+          "tool": "escalate_to_human",
+          "reason": "legal",
+          "payment_method": null,
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "product_name"
+          ],
+          "products": [
+            "cotton shirt",
+            "running shoes",
+            "kitchen mixer",
+            "phone case"
+          ],
+          "plans": []
+        },
+        {
+          "id": "escalate-legal-01",
+          "intent": "wrong_item",
+          "situation": "Customer threatens to approach a consumer forum because they received a completely different product than ordered.",
+          "urgency": "high",
+          "tool": "escalate_to_human",
+          "reason": "legal",
+          "payment_method": null,
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "product_name"
+          ],
+          "products": [
+            "bluetooth speaker",
+            "leather wallet",
+            "wireless earbuds",
+            "stainless steel bottle"
+          ],
+          "plans": []
+        },
+        {
+          "id": "escalate-legal-02",
+          "intent": "missing_item",
+          "situation": "Customer threatens to file a consumer court complaint because their package arrived with an item missing.",
+          "urgency": "high",
+          "tool": "escalate_to_human",
+          "reason": "legal",
+          "payment_method": null,
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "product_name"
+          ],
+          "products": [
+            "phone charger",
+            "cotton pillow",
+            "running shoes",
+            "kitchen knife"
+          ],
+          "plans": []
+        },
+        {
+          "id": "escalate-legal-03",
+          "intent": "exchange_request",
+          "situation": "Customer threatens to take the matter to a consumer court because their exchange request keeps getting rejected.",
+          "urgency": "high",
+          "tool": "escalate_to_human",
+          "reason": "legal",
+          "payment_method": null,
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "product_name"
+          ],
+          "products": [
+            "cotton shirt",
+            "running shoes",
+            "phone case",
+            "wireless earbuds"
+          ],
+          "plans": []
+        },
+        {
+          "id": "escalate-legal-04",
+          "intent": "sim_issue",
+          "situation": "Customer threatens to file a consumer court case because their sim has been completely dead with no resolution.",
+          "urgency": "high",
+          "tool": "escalate_to_human",
+          "reason": "legal",
+          "payment_method": null,
+          "needs": [
+            "phone_number"
+          ],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "escalate-legal-05",
+          "intent": "recharge_not_credited",
+          "situation": "Customer threatens to approach a consumer court because their recharge payment was never credited to the account.",
+          "urgency": "high",
+          "tool": "escalate_to_human",
+          "reason": "legal",
+          "payment_method": null,
+          "needs": [
+            "phone_number",
+            "transaction_id"
+          ],
+          "may": [
+            "plan_name"
+          ],
+          "products": [],
+          "plans": [
+            "talkplus max",
+            "dataflow pro",
+            "connect ultra",
+            "netwave plus"
+          ]
+        }
+      ]
+    },
+    "escalate-abuse": {
+      "recipe_sha256": "ca589ad7be3eeda39cfcf94ca0784e9d61cb1b6cda9e2f2a531ebc6b2885e9a2",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "4e2c8c569d5bde47b3421810372e7345a338dca3",
+      "git_dirty": false,
+      "drafts": 2,
+      "prompt_tokens": 7977,
+      "completion_tokens": 12618,
+      "written_at": "2026-12-24T06:37:06.167159Z",
+      "sha256": "325864276d9375d61bb05be0a1d7c8a2874fb34c0a3918b0d926b00634781558",
+      "scenarios": [
+        {
+          "id": "escalate-abuse-00",
+          "intent": "complaint",
+          "situation": "The seller has been sending the customer threatening messages about a service complaint for several days.",
+          "urgency": "high",
+          "tool": "escalate_to_human",
+          "reason": "abuse",
+          "payment_method": null,
+          "needs": [],
+          "may": [
+            "phone_number"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "escalate-abuse-01",
+          "intent": "exchange_request",
+          "situation": "The seller is sending threatening messages to the customer who asked for a different size of the same shirt.",
+          "urgency": "high",
+          "tool": "escalate_to_human",
+          "reason": "abuse",
+          "payment_method": null,
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "product_name"
+          ],
+          "products": [
+            "cotton shirt",
+            "linen shirt",
+            "denim shirt",
+            "flannel shirt"
+          ],
+          "plans": []
+        },
+        {
+          "id": "escalate-abuse-02",
+          "intent": "missing_item",
+          "situation": "The delivery person threatened the customer with harm after they reported that an item was missing from the package.",
+          "urgency": "high",
+          "tool": "escalate_to_human",
+          "reason": "abuse",
+          "payment_method": null,
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "product_name"
+          ],
+          "products": [
+            "phone case",
+            "wireless charger",
+            "phone stand",
+            "screen protector"
+          ],
+          "plans": []
+        },
+        {
+          "id": "escalate-abuse-03",
+          "intent": "double_charged",
+          "situation": "The customer is being threatened by the seller after reporting that they were charged twice for a single order.",
+          "urgency": "high",
+          "tool": "escalate_to_human",
+          "reason": "abuse",
+          "payment_method": null,
+          "needs": [
+            "transaction_id"
+          ],
+          "may": [
+            "order_id"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "escalate-abuse-04",
+          "intent": "card_blocked",
+          "situation": "The support agent threatened to report the customer to the bank for asking why their card keeps getting declined.",
+          "urgency": "high",
+          "tool": "escalate_to_human",
+          "reason": "abuse",
+          "payment_method": "card",
+          "needs": [
+            "card_last4"
+          ],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "escalate-abuse-05",
+          "intent": "cashback_missing",
+          "situation": "The seller has been sending the customer threatening messages about a cashback reward that was never credited.",
+          "urgency": "high",
+          "tool": "escalate_to_human",
+          "reason": "abuse",
+          "payment_method": null,
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "transaction_id"
+          ],
+          "products": [],
+          "plans": []
+        }
+      ]
+    },
+    "escalate-repeat_contact": {
+      "recipe_sha256": "ca589ad7be3eeda39cfcf94ca0784e9d61cb1b6cda9e2f2a531ebc6b2885e9a2",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "4e2c8c569d5bde47b3421810372e7345a338dca3",
+      "git_dirty": false,
+      "drafts": 3,
+      "prompt_tokens": 12938,
+      "completion_tokens": 24420,
+      "written_at": "2026-12-24T06:37:18.657577Z",
+      "sha256": "66ee5af1adc7a81b107be869442c5922d2ec10b9b5112cd92157ae167ee97e55",
+      "scenarios": [
+        {
+          "id": "escalate-repeat_contact-00",
+          "intent": "card_blocked",
+          "situation": "Customer is on their third call because their card keeps getting declined and they want it unblocked.",
+          "urgency": "medium",
+          "tool": "escalate_to_human",
+          "reason": "repeat_contact",
+          "payment_method": "card",
+          "needs": [
+            "card_last4"
+          ],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "escalate-repeat_contact-01",
+          "intent": "emi_query",
+          "situation": "Customer has asked three times about their EMI payment amount and wants a clear answer.",
+          "urgency": "low",
+          "tool": "escalate_to_human",
+          "reason": "repeat_contact",
+          "payment_method": "emi",
+          "needs": [],
+          "may": [
+            "order_id"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "escalate-repeat_contact-02",
+          "intent": "login_issue",
+          "situation": "Customer is contacting for the third time because they cannot log in and their account appears locked.",
+          "urgency": "high",
+          "tool": "escalate_to_human",
+          "reason": "repeat_contact",
+          "payment_method": null,
+          "needs": [
+            "phone_number"
+          ],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "escalate-repeat_contact-03",
+          "intent": "close_account",
+          "situation": "Customer is on their third contact requesting to permanently close their account.",
+          "urgency": "low",
+          "tool": "escalate_to_human",
+          "reason": "repeat_contact",
+          "payment_method": null,
+          "needs": [
+            "phone_number"
+          ],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "escalate-repeat_contact-04",
+          "intent": "policy_query",
+          "situation": "Customer is asking for the third time about the exchange policy and wants a definitive answer.",
+          "urgency": "low",
+          "tool": "escalate_to_human",
+          "reason": "repeat_contact",
+          "payment_method": null,
+          "needs": [],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "escalate-repeat_contact-05",
+          "intent": "complaint",
+          "situation": "Customer is on their third contact expressing frustration about consistently poor support and wants it addressed.",
+          "urgency": "low",
+          "tool": "escalate_to_human",
+          "reason": "repeat_contact",
+          "payment_method": null,
+          "needs": [],
+          "may": [],
+          "products": [],
+          "plans": []
+        }
+      ]
+    },
+    "escalate-policy_exception": {
+      "recipe_sha256": "ca589ad7be3eeda39cfcf94ca0784e9d61cb1b6cda9e2f2a531ebc6b2885e9a2",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "4e2c8c569d5bde47b3421810372e7345a338dca3",
+      "git_dirty": false,
+      "drafts": 1,
+      "prompt_tokens": 3697,
+      "completion_tokens": 5488,
+      "written_at": "2026-12-24T06:37:21.525648Z",
+      "sha256": "a16a12c1b8f4f3d2405c2eae955f2d447a8e918db9dfd4975abea25f66e7c9a1",
+      "scenarios": [
+        {
+          "id": "escalate-policy_exception-00",
+          "intent": "cancel_order",
+          "situation": "Customer asks to cancel an already dispatched order, requesting special approval from a human agent.",
+          "urgency": "low",
+          "tool": "escalate_to_human",
+          "reason": "policy_exception",
+          "payment_method": null,
+          "needs": [
+            "order_id"
+          ],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "escalate-policy_exception-01",
+          "intent": "return_request",
+          "situation": "Customer wants to return an item past the return window, asking a human to grant the exception.",
+          "urgency": "low",
+          "tool": "escalate_to_human",
+          "reason": "policy_exception",
+          "payment_method": null,
+          "needs": [
+            "order_id"
+          ],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "escalate-policy_exception-02",
+          "intent": "exchange_request",
+          "situation": "Customer requests an exchange for a different product category, which needs human approval to proceed.",
+          "urgency": "low",
+          "tool": "escalate_to_human",
+          "reason": "policy_exception",
+          "payment_method": null,
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "product_name"
+          ],
+          "products": [
+            "wireless earbuds",
+            "kitchen mixer",
+            "phone case",
+            "desk lamp"
+          ],
+          "plans": []
+        },
+        {
+          "id": "escalate-policy_exception-03",
+          "intent": "refund_status",
+          "situation": "Customer asks for a refund to be sent to a different bank account, needing human approval.",
+          "urgency": "medium",
+          "tool": "escalate_to_human",
+          "reason": "policy_exception",
+          "payment_method": null,
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "transaction_id"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "escalate-policy_exception-04",
+          "intent": "change_delivery_address",
+          "situation": "Customer wants to change the delivery address to an international location, requesting human approval.",
+          "urgency": "low",
+          "tool": "escalate_to_human",
+          "reason": "policy_exception",
+          "payment_method": null,
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "pincode"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "escalate-policy_exception-05",
+          "intent": "payment_failed",
+          "situation": "Customer asks to retry a failed upi payment using a different method, needing human approval.",
+          "urgency": "medium",
+          "tool": "escalate_to_human",
+          "reason": "policy_exception",
+          "payment_method": "upi",
+          "needs": [
+            "transaction_id"
+          ],
+          "may": [
+            "order_id"
+          ],
+          "products": [],
+          "plans": []
+        }
+      ]
+    },
+    "escalate-customer_request": {
+      "recipe_sha256": "ca589ad7be3eeda39cfcf94ca0784e9d61cb1b6cda9e2f2a531ebc6b2885e9a2",
+      "model": "qwen-3.8-27b",
+      "served_models": [
+        "qwen-3.8-27b"
+      ],
+      "system_fingerprints": [
+        "fp_e702fc8b7d9fe181318c"
+      ],
+      "weights": "Qwen/Qwen3.8-27B",
+      "licence": "apache-2.0",
+      "base_url": "https://api.cerebras.ai/v1",
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_tokens": 8000,
+        "seed": 20261222,
+        "stop": [],
+        "response_format": "json_object",
+        "enable_thinking": null,
+        "reasoning_effort": "low"
+      },
+      "git_sha": "4e2c8c569d5bde47b3421810372e7345a338dca3",
+      "git_dirty": false,
+      "drafts": 1,
+      "prompt_tokens": 3628,
+      "completion_tokens": 5728,
+      "written_at": "2026-12-24T06:37:24.602964Z",
+      "sha256": "dc9490df33d1e7d5e399c4995e18609adf4cb2da423529085596dbe86bf5ab32",
+      "scenarios": [
+        {
+          "id": "escalate-customer_request-00",
+          "intent": "refund_status",
+          "situation": "Customer wants a human agent to check the status of their refund for a cancelled order.",
+          "urgency": "medium",
+          "tool": "escalate_to_human",
+          "reason": "customer_request",
+          "payment_method": null,
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "transaction_id"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "escalate-customer_request-01",
+          "intent": "payment_failed",
+          "situation": "Customer wants a human agent because their payment was deducted but the order was not placed.",
+          "urgency": "high",
+          "tool": "escalate_to_human",
+          "reason": "customer_request",
+          "payment_method": null,
+          "needs": [
+            "transaction_id"
+          ],
+          "may": [
+            "amount"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "escalate-customer_request-02",
+          "intent": "sim_issue",
+          "situation": "Customer wants a human agent because their new SIM card is not working at all.",
+          "urgency": "high",
+          "tool": "escalate_to_human",
+          "reason": "customer_request",
+          "payment_method": null,
+          "needs": [
+            "phone_number"
+          ],
+          "may": [],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "escalate-customer_request-03",
+          "intent": "return_request",
+          "situation": "Customer wants a human agent to process a return for an item they no longer need.",
+          "urgency": "low",
+          "tool": "escalate_to_human",
+          "reason": "customer_request",
+          "payment_method": null,
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "product_name"
+          ],
+          "products": [
+            "leather belt",
+            "wool scarf",
+            "wooden desk organizer",
+            "silk cushion cover"
+          ],
+          "plans": []
+        },
+        {
+          "id": "escalate-customer_request-04",
+          "intent": "wallet_issue",
+          "situation": "Customer wants a human agent because their wallet top-up money is not reflecting in the balance.",
+          "urgency": "high",
+          "tool": "escalate_to_human",
+          "reason": "customer_request",
+          "payment_method": "wallet",
+          "needs": [
+            "transaction_id"
+          ],
+          "may": [
+            "amount"
+          ],
+          "products": [],
+          "plans": []
+        },
+        {
+          "id": "escalate-customer_request-05",
+          "intent": "delivery_delayed",
+          "situation": "Customer wants a human agent because their delivery is late beyond the promised date.",
+          "urgency": "medium",
+          "tool": "escalate_to_human",
+          "reason": "customer_request",
+          "payment_method": null,
+          "needs": [
+            "order_id"
+          ],
+          "may": [
+            "product_name"
+          ],
+          "products": [
+            "stainless steel kettle",
+            "yoga mat",
+            "kitchen knife set",
+            "bedsheet set"
+          ],
+          "plans": []
+        }
+      ]
+    }
+  }
+}

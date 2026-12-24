@@ -4,13 +4,16 @@ Newest first. Each entry: date, task ID, what changed, what's next, open questio
 Claude reads the top of this file after context compaction (SessionStart hook).
 
 ## Current focus
-Task: T2.1d3 message writer (docs/plans/T2.1d-messages.md D7-D12, ADR-0012).
-Next step: several messages and replies per teacher call, then code checks, a blind label and a reply check. Before it is
-  useful: the scenario trial and kept run (`scenario_writer --trial JOB... --out <outside the repo>`), human's yes first.
+Task: T2.1d3 message writer (docs/plans/T2.1d-messages.md D7-D12, ADR-0012); free to build.
+Next step: several messages and replies per teacher call, then code checks, a blind label (with URGENCY_RULES) and a reply
+  check. Scenarios are in `data/scenarios.json` (228; never open or search it, D20).
   To run a baseline: `uv run python -m triagelm.evaluation.cli --model configs/models/<m>.yaml --dataset <jsonl> --system <name>`.
-Blockers: none for building T2.1d2-d3; its paid run needs the human's yes.
+Blockers: before the d3 paid run the human decides on `other` (no scenarios): ship with the gap, or remake the whole set.
+  Remaking it later would invalidate the messages. ROADMAP T2.1d4 stays open.
 
 ## Log
+- 2026-12-24 T2.1d4 scenarios: `data/scenarios.json`, 228 by qwen-3.8-27b for USD 0.89; `other` kept none (open decision).
+  `test_scenario_content.py` checks records, coverage, teacher and recipe.
 - 2026-12-24 ADR-0013: the human adopted the TAXONOMY urgency notes as product rules (`schemas.URGENCY_RULES`, given to
   the teacher). All `test_v0` results of models trained on this data are optimistic.
 - 2026-12-23 T2.1d2 trial (5 jobs, discarded, USD 0.11, 28 of 30 kept). Fix: prompts show the JSON shape and say when a
