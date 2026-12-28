@@ -1,0 +1,12 @@
+[
+  {"id": "other-human-0", "intent": "other", "urgency": "low", "tool": "none",
+   "situation": "customer say that he likes the oranges but i am in dubai."},
+  {"id": "other-human-1", "intent": "other", "urgency": "low", "tool": "none",
+   "situation": "A customer ask for the night sky with day light."},
+  {"id": "other-human-2", "intent": "other", "urgency": "low", "tool": "none",
+   "situation": "a customer asks how to fly from this app without parasutes ."},
+  {"id": "other-human-3", "intent": "other", "urgency": "low", "tool": "none",
+   "situation": "a customer says her wife has divorced . can you make my marriage again ."},
+  {"id": "other-human-4", "intent": "other", "urgency": "low", "tool": "none",
+   "situation": "i eat you apps food now i am hungry why ?"}
+]

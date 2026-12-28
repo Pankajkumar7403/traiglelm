@@ -6,12 +6,13 @@ Claude reads the top of this file after context compaction (SessionStart hook).
 ## Current focus
 Task: T2.1d3 message writer (docs/plans/T2.1d-messages.md D7-D12, ADR-0012); free to build.
 Next step: several messages and replies per teacher call, then code checks, a blind label (with URGENCY_RULES) and a reply
-  check. Scenarios are in `data/scenarios.json` (228; never open or search it, D20).
+  check. Scenarios are in `data/scenarios.json` (228; never open or search it, D20) and `data/scenarios_human.json` (5).
   To run a baseline: `uv run python -m triagelm.evaluation.cli --model configs/models/<m>.yaml --dataset <jsonl> --system <name>`.
-Blockers: before the d3 paid run the human decides on `other` (no scenarios): ship with the gap, or remake the whole set.
-  Remaking it later would invalidate the messages. ROADMAP T2.1d4 stays open.
+Blockers: none for building d3. Paid runs need the human's yes; ROADMAP T2.1d4 stays open for them.
 
 ## Log
+- 2026-12-28 T2.1d4: the human wrote `other` situations, five used (`data/scenarios_human.json`, `load_human_scenarios`) and
+  agreed their labels (low, no tool), closing the gap without a rerun. d3 plans from both files.
 - 2026-12-24 T2.1d4 scenarios: `data/scenarios.json`, 228 by qwen-3.8-27b for USD 0.89; `other` kept none (open decision).
   `test_scenario_content.py` checks records, coverage, teacher and recipe.
 - 2026-12-24 ADR-0013: the human adopted the TAXONOMY urgency notes as product rules (`schemas.URGENCY_RULES`, given to

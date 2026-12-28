@@ -1,11 +1,13 @@
 """What a valid scenario is (T2.1d1)."""
 
+import json
+from pathlib import Path
 from typing import Any
 
 import pytest
 from pydantic import ValidationError
 
-from triagelm.data.scenarios import Scenario, named_instruments
+from triagelm.data.scenarios import Scenario, load_human_scenarios, named_instruments
 
 BASE = {
     "id": "feedback-00",
@@ -87,3 +89,26 @@ def test_an_inconsistent_scenario_is_refused(change: dict[str, Any], message: st
 )
 def test_named_instruments(text: str, expected: set[str]) -> None:
     assert named_instruments(text) == expected
+
+
+def test_human_scenarios_load_as_written(tmp_path: Path) -> None:
+    path = tmp_path / "human.json"
+    path.write_text(json.dumps([BASE]), encoding="utf-8")
+
+    assert load_human_scenarios(path) == (Scenario.model_validate(BASE),)
+
+
+def test_an_invalid_human_scenario_is_refused(tmp_path: Path) -> None:
+    path = tmp_path / "human.json"
+    path.write_text(json.dumps([BASE | {"tool": "get_order_status"}]), encoding="utf-8")
+
+    with pytest.raises(ValidationError):
+        load_human_scenarios(path)
+
+
+def test_repeated_human_ids_are_refused(tmp_path: Path) -> None:
+    path = tmp_path / "human.json"
+    path.write_text(json.dumps([BASE, BASE]), encoding="utf-8")
+
+    with pytest.raises(ValueError, match="repeat"):
+        load_human_scenarios(path)

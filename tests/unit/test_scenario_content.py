@@ -3,6 +3,7 @@
 Failures name job ids and label values only, so nobody has to read a situation to act on one.
 """
 
+import hashlib
 from collections import Counter
 from functools import cache
 from pathlib import Path
@@ -12,11 +13,16 @@ from urllib.parse import urlsplit
 from triagelm.config import APPROVED_TEACHERS, load_scenario_config
 from triagelm.data.generation.scenario_prompts import JOBS
 from triagelm.data.generation.scenario_writer import ScenarioSet, load_scenario_set
+from triagelm.data.scenarios import load_human_scenarios
 from triagelm.schemas import EscalationReason, Intent
 
 ROOT = Path(__file__).resolve().parents[2]
-# Every proposal of this job was refused by the blind label. A job is never rerun alone.
+# Every proposal of this job was refused by the blind label. A job is never rerun alone,
+# so the human wrote these situations instead.
 KEPT_NOTHING = {"other"}
+# The human's file as agreed: any change to a text or label must be theirs, and shows up here.
+# The hash is over the loaded records, so a new `Scenario` field changes it too.
+HUMAN_SHA256 = "e78fdf0b37bedf205cde907e28cff053a6d7cf9a378e022f12f1d50031419eab"
 
 
 @cache
@@ -53,3 +59,14 @@ def test_one_approved_teacher_and_one_recipe_made_the_set_from_clean_code() -> N
     assert used <= APPROVED_TEACHERS
     assert len({r.recipe_sha256 for r in records}) == 1
     assert not any(r.git_dirty for r in records)
+
+
+def test_the_human_situations_fill_the_gap() -> None:
+    human = load_human_scenarios(ROOT / "data" / "scenarios_human.json")
+    scenarios = (*_set().scenarios(), *human)
+
+    dumped = "\n".join(s.model_dump_json() for s in human)
+    assert hashlib.sha256(dumped.encode()).hexdigest() == HUMAN_SHA256
+    assert {s.intent.value for s in human} == KEPT_NOTHING
+    assert {s.intent for s in scenarios} == set(Intent)
+    assert len({s.id for s in scenarios}) == len(scenarios)

@@ -84,7 +84,8 @@ card payments are declined; don't assume v0 and v1 cover the same topics (T4.1).
 each with the scenarios it kept, their hash, and the same teacher, recipe and token record as a KB v1
 doc. Load it with `load_scenario_set`, which refuses edited scenarios. A scenario's `id` is the split
 group of every message made from it. The kept set has 228 scenarios: the `other` job kept none (the
-blind label accepted no proposal), so there is no training situation for that intent yet.
+blind label accepted no proposal). The human wrote five for it instead: `data/scenarios_human.json`
+(provenance `human`, ADR-0012), read with `load_human_scenarios`. Their ids start `other-human-`.
 
 ## Versioning
 Every dataset build writes `data/processed/<name>/MANIFEST.json`: git SHA, config hash,

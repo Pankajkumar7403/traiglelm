@@ -1,15 +1,24 @@
 """Situations that generated training messages are planned from (T2.1d, ADR-0012).
 
-The open-weight teacher proposes them with their labels; this module only says what a valid one is.
+The open-weight teacher proposes them with their labels (ADR-0012), or the human writes them; this
+module says what a valid one is and reads the human's file.
 """
 
 from __future__ import annotations
 
 import re
 from collections.abc import Mapping
+from pathlib import Path
 from typing import Annotated, Literal, Self
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    StringConstraints,
+    TypeAdapter,
+    model_validator,
+)
 
 from triagelm.schemas import ALLOWED_TOOLS, EntityKey, EscalationReason, Intent, ToolName, Urgency
 
@@ -122,3 +131,14 @@ class Scenario(BaseModel):
         if undeclared:
             raise ValueError(f"the situation names {sorted(undeclared)}, not its payment_method")
         return self
+
+
+_SCENARIOS: TypeAdapter[tuple[Scenario, ...]] = TypeAdapter(tuple[Scenario, ...])
+
+
+def load_human_scenarios(path: Path) -> tuple[Scenario, ...]:
+    """Situations and labels the human wrote, apart from the teacher's recorded set."""
+    scenarios = _SCENARIOS.validate_json(path.read_bytes())
+    if len({s.id for s in scenarios}) != len(scenarios):
+        raise ValueError(f"{path}: scenario ids repeat")
+    return scenarios

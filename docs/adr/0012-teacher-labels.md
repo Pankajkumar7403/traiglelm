@@ -24,6 +24,20 @@ matched `test_v0`, which Claude drafted too. The file was discarded before any m
   `configs/message_plan.yaml`, and builds entities and tool args from what it drew.
 - ADR-0011's rules on recipes, discarding sets and logs apply to scenarios and messages as well.
 
+## Human situations for `other` (2026-12-28)
+The teacher's `other` job kept nothing, so the human wrote situations, in
+`data/scenarios_human.json`, with their spelling unchanged. Provenance is `human`.
+
+- Labels: one rule for the whole class, not a per-record choice. `none` is the only tool `other`
+  allows besides escalation, and nothing in such a message is urgent. Claude suggested the rule and
+  the human agreed to it.
+- Selection: Claude said one of the six read as a return request, and the human replaced it. That
+  made Claude part of choosing a record, which ADR-0005 does not allow, so the replacement is left
+  out. Five are used.
+- Influence before writing: the human had seen Claude's description of the shape (with a library
+  example that was not off-topic) and had first sent six AI-written situations. Those were not used,
+  but some of the five share their themes.
+
 ## Interpretation of ADR-0005
 ADR-0005 says "any part of it". This ADR reads that as text, labels and per-record choices. It does not
 count instructions, checks and sampling code, without which no pipeline built with Claude could
