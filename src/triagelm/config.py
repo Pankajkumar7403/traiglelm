@@ -214,6 +214,19 @@ def load_message_plan_config(path: Path) -> MessagePlanConfig:
     return _load_yaml(path, MessagePlanConfig)
 
 
+class MessageConfig(BaseModel):
+    """How many training messages the teacher writes (configs/messages.yaml, T2.1d3)."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    count: int = Field(ge=1)
+    batch_size: int = Field(ge=1, le=20)
+
+
+def load_message_config(path: Path) -> MessageConfig:
+    return _load_yaml(path, MessageConfig)
+
+
 class RunSettings(BaseModel):
     """A key-free view of a chat system's settings, for a run's metadata (T1.3c)."""
 

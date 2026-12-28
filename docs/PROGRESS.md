@@ -4,13 +4,15 @@ Newest first. Each entry: date, task ID, what changed, what's next, open questio
 Claude reads the top of this file after context compaction (SessionStart hook).
 
 ## Current focus
-Task: T2.1d3 message writer (docs/plans/T2.1d-messages.md D7-D12, ADR-0012); free to build.
-Next step: several messages and replies per teacher call, then code checks, a blind label (with URGENCY_RULES) and a reply
-  check. Scenarios are in `data/scenarios.json` (228; never open or search it, D20) and `data/scenarios_human.json` (5).
+Task: T2.1d4 message runs (docs/plans/T2.1d-messages.md D11, D19, D21-D29). The writer is built.
+Next step: a trial with its own `--out` outside the repo, judged by counts only; `other` alone as well. Then set
+  `configs/messages.yaml` `count` from the cost, commit, and do the kept run in one go.
   To run a baseline: `uv run python -m triagelm.evaluation.cli --model configs/models/<m>.yaml --dataset <jsonl> --system <name>`.
-Blockers: none for building d3. Paid runs need the human's yes; ROADMAP T2.1d4 stays open for them.
+Blockers: each paid run needs the human's yes.
 
 ## Log
+- 2026-12-28 T2.1d3: `message_writer` (teacher writes message and reply, code checks, blind label, reply check against KB
+  v1), `GeneratedMessage` with `group_id`. Shared `replies.py`, `load_recorded`, `unfinished`. 1078 tests; no paid call made.
 - 2026-12-28 T2.1d4: the human wrote `other` situations, five used (`data/scenarios_human.json`, `load_human_scenarios`) and
   agreed their labels (low, no tool), closing the gap without a rerun. d3 plans from both files.
 - 2026-12-24 T2.1d4 scenarios: `data/scenarios.json`, 228 by qwen-3.8-27b for USD 0.89; `other` kept none (open decision).

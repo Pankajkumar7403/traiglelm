@@ -87,6 +87,15 @@ group of every message made from it. The kept set has 228 scenarios: the `other`
 blind label accepted no proposal). The human wrote five for it instead: `data/scenarios_human.json`
 (provenance `human`, ADR-0012), read with `load_human_scenarios`. Their ids start `other-human-`.
 
+## Generated messages
+`data/messages.json` (T2.1d3) will be written by `python -m triagelm.data.generation.message_writer`:
+one record per batch of planned messages, with the messages it kept, the planned ids it is missing,
+how often each kind of problem was refused per intent, and the same teacher, recipe and token record
+as above. Load it with `load_message_set`, which refuses edited messages. A `GeneratedMessage`
+(`triagelm.data.messages`) is a message, its `TriageOutput` label, its `group_id` (the scenario) and the KB
+docs its reply was written from. It has no split yet: T2.2 splits by `group_id` and writes `EvalRecord`s
+with provenance `open_weight`.
+
 ## Versioning
 Every dataset build writes `data/processed/<name>/MANIFEST.json`: git SHA, config hash,
 source counts, filter stats, dedupe stats, created_at.

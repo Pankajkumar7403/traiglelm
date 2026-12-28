@@ -9,10 +9,11 @@ from collections import Counter
 from collections.abc import Mapping, Sequence
 from typing import Any, NamedTuple
 
-from pydantic import BaseModel, ConfigDict, ValidationError
+from pydantic import ValidationError
 
 from triagelm.config import ScenarioConfig
 from triagelm.data.generation.drafting import EMPTY_REPLY_NUDGE
+from triagelm.data.generation.replies import Numbered, by_number, reply_items
 from triagelm.data.generation.scenario_prompts import Job, label_prompt, propose_messages
 from triagelm.data.kb_checks import REAL_NAMES
 from triagelm.data.scenarios import Scenario
@@ -35,30 +36,14 @@ class JobResult(NamedTuple):
     completions: tuple[Completion, ...]
 
 
-class _Label(BaseModel):
+class _Label(Numbered):
     """A blind label. Every field is required: a missing null is not agreement."""
 
-    model_config = ConfigDict(extra="ignore", frozen=True)
-
-    n: int
     intent: str
     urgency: str
     tool: str
     reason: str | None
     payment_method: str | None
-
-
-class _Reply(BaseModel):
-    model_config = ConfigDict(extra="forbid", frozen=True)
-
-    items: list[dict[str, Any]]
-
-
-def _items(completion: Completion) -> list[dict[str, Any]] | None:
-    try:
-        return _Reply.model_validate_json(completion.content or "").items
-    except ValidationError:
-        return None
 
 
 def _words(text: str) -> frozenset[str]:
@@ -117,17 +102,8 @@ def _blind_labels(
             ChatMessage(role="user", content=listed),
         ]
     )
-    labels = [label for item in _items(completion) or [] if (label := _label(item)) is not None]
-    counts = Counter(label.n for label in labels)
-    by_number = {label.n: label for label in labels if counts[label.n] == 1}
-    return completion, [by_number.get(order.index(i) + 1) for i in range(len(found))]
-
-
-def _label(item: Mapping[str, Any]) -> _Label | None:
-    try:
-        return _Label.model_validate(item)
-    except ValidationError:
-        return None
+    labels = by_number(completion, _Label)
+    return completion, [labels.get(order.index(i) + 1) for i in range(len(found))]
 
 
 def write_job(
@@ -174,7 +150,7 @@ def _accept(
     settings: ScenarioConfig,
 ) -> Counter[str]:
     """Add the last reply's good proposals to `kept`, in order; return the problems found."""
-    items = _items(calls[-1])
+    items = reply_items(calls[-1])
     if items is None:
         return Counter(['reply with one JSON object holding exactly "items"'])
     problems: Counter[str] = Counter()

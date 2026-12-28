@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 import unicodedata
 
-from triagelm.data.test_set import normalise_text
+from triagelm.data.text import normalise_text
 
 PHONE_DIGITS = 10
 _ID_KEYS = frozenset({"order_id", "transaction_id"})

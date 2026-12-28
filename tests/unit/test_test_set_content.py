@@ -12,7 +12,8 @@ import pytest
 
 from triagelm.config import load_eval_gate
 from triagelm.data.agreement import cohen_kappa
-from triagelm.data.test_set import check_manifest, load_records, normalise_text
+from triagelm.data.test_set import check_manifest, load_records
+from triagelm.data.text import normalise_text
 from triagelm.schemas import EvalRecord, Intent, Language
 
 ROOT = Path(__file__).resolve().parents[2]

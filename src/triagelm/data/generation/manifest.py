@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 import hashlib
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import TypeVar
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
@@ -13,6 +14,8 @@ from triagelm.config import DecodingSettings, TeacherConfig
 from triagelm.data.code_version import CodeVersion
 from triagelm.data.files import replace_atomically
 from triagelm.inference.client import Completion
+
+_Recorded = TypeVar("_Recorded", bound=BaseModel)
 
 MANIFEST = "MANIFEST.json"
 # Connection settings don't change what is written, so changing them keeps existing docs.
@@ -56,6 +59,11 @@ class KBManifest(BaseModel):
 
 def sha256_text(*parts: str) -> str:
     return hashlib.sha256("\x00".join(parts).encode("utf-8")).hexdigest()
+
+
+def models_sha256(models: Sequence[BaseModel]) -> str:
+    """Hash of a record's contents, so an edited or removed one is noticed."""
+    return sha256_text(*(m.model_dump_json() for m in models))
 
 
 def file_sha256(path: Path) -> str:
@@ -105,15 +113,38 @@ def call_record(
     )
 
 
+def load_recorded(path: Path, model: type[_Recorded], what: str) -> _Recorded:
+    """The recorded set in `path`, or an empty one if there is no file. Raises `ManifestError`."""
+    if not path.exists():
+        return model()
+    try:
+        return model.model_validate_json(path.read_bytes())
+    except ValidationError as err:
+        # Without the input: errors must not put the teacher's text in a log (ADR-0011).
+        kinds = sorted({e["type"] for e in err.errors(include_input=False)})
+        raise ManifestError(f"{path}: not a {what} ({', '.join(kinds)})") from None
+
+
+def unfinished(
+    out: Path, recipe: str, records: Mapping[str, CallRecord], order: Sequence[str]
+) -> list[str]:
+    """The ids of `order` still to run. Raises `ManifestError` if the record can't be continued."""
+    if any(record.recipe_sha256 != recipe for record in records.values()):
+        raise ManifestError(
+            f"{out}: prompts, checks, settings or teacher changed; move the file away to make "
+            "the whole set again"
+        )
+    # Units run in order, so a gap means a record was removed to have that unit run again. Removing
+    # the last ones can't be told from an interrupted run.
+    done = len(records)
+    if list(records) != list(order[:done]):
+        raise ManifestError(f"{out}: a record is missing; move the file away to start over")
+    return list(order[done:])
+
+
 def load_manifest(out: Path) -> KBManifest:
     """The MANIFEST in `out`, or an empty one. Raises `ManifestError` if it is unreadable."""
-    path = out / MANIFEST
-    if not path.exists():
-        return KBManifest()
-    try:
-        return KBManifest.model_validate_json(path.read_bytes())
-    except ValidationError as err:
-        raise ManifestError(f"{path}: not a KB manifest ({err})") from err
+    return load_recorded(out / MANIFEST, KBManifest, "KB manifest")
 
 
 def save_manifest(out: Path, manifest: KBManifest) -> None:

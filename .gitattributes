@@ -8,3 +8,4 @@
 *.parquet binary
 # Teacher-written: kept out of diffs, so no frontier reviewer reads it by accident (ADR-0011/0012).
 data/scenarios.json -diff
+data/messages.json -diff

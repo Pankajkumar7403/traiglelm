@@ -1,0 +1,3 @@
+# How many training messages the teacher writes (T2.1d3). Fixed before the kept run.
+count: 660  # specs planned; the ones that fail every attempt are missing from the set
+batch_size: 8  # written in one call; intents take turns, so a batch mixes them

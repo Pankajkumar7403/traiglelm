@@ -22,6 +22,7 @@ from typing import Any
 
 from pydantic import ValidationError
 
+from triagelm.data.text import normalise_text
 from triagelm.schemas import EvalRecord
 
 logger = logging.getLogger(__name__)
@@ -59,11 +60,6 @@ def load_records(path: Path) -> list[EvalRecord]:
     if not records:
         raise DatasetError(f"{path}: no records")
     return records
-
-
-def normalise_text(text: str) -> str:
-    """Case-folded, whitespace-collapsed text: the form duplicate and overlap checks compare."""
-    return " ".join(text.casefold().split())
 
 
 def _check_promotable(records: Sequence[EvalRecord], candidates: Path) -> None:

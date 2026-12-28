@@ -95,28 +95,30 @@ JOBS = (
 )
 
 
-def _bullets(definitions: Mapping[Any, str]) -> str:
+def bullets(definitions: Mapping[Any, str]) -> str:
     return "\n".join(f"- {value}: {text}" for value, text in definitions.items())
 
 
-def _intents() -> str:
+def intent_list() -> str:
+    """Every intent with its definition and allowed tools."""
     return "\n".join(
         f"- {intent.value}: customer {text} (tools: {', '.join(sorted(ALLOWED_TOOLS[intent]))})"
         for intent, text in INTENT_DEFINITIONS.items()
     )
 
 
-def _guide() -> str:
+def label_guide() -> str:
+    """Urgency levels and rules, escalation reasons and labelling rules."""
     return (
-        f"Urgency:\n{_bullets(URGENCY_DEFINITIONS)}\n"
+        f"Urgency:\n{bullets(URGENCY_DEFINITIONS)}\n"
         + "".join(f"- {rule}\n" for rule in URGENCY_RULES)
         + "\n"
-        f"Escalation reasons:\n{_bullets(ESCALATION_REASON_DEFINITIONS)}\n\n{_RULES}"
+        f"Escalation reasons:\n{bullets(ESCALATION_REASON_DEFINITIONS)}\n\n{_RULES}"
     )
 
 
 def label_prompt() -> str:
-    return _LABEL.format(rules=f"\nIntents:\n{_intents()}\n\n{_guide()}")
+    return _LABEL.format(rules=f"\nIntents:\n{intent_list()}\n\n{label_guide()}")
 
 
 def propose_messages(job: Job, count: int) -> list[ChatMessage]:
@@ -135,10 +137,10 @@ def propose_messages(job: Job, count: int) -> list[ChatMessage]:
             f"Every situation uses tool {_ESCALATE} with reason {job.reason}: "
             f"{ESCALATION_REASON_DEFINITIONS[job.reason]}. The sentence itself must "
             "make that reason plain to someone who sees nothing else. Pick the intent that fits, "
-            f"and use different intents where you can.\nIntents:\n{_intents()}"
+            f"and use different intents where you can.\nIntents:\n{intent_list()}"
         )
     ask = f"{kind}\nPropose {count} situations."
     return [
-        ChatMessage(role="system", content=_PROPOSE.format(rules=f"\n{_guide()}")),
+        ChatMessage(role="system", content=_PROPOSE.format(rules=f"\n{label_guide()}")),
         ChatMessage(role="user", content=ask),
     ]
