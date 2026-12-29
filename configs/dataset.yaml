@@ -1,0 +1,5 @@
+# How the generated messages become train and dev (T2.2, ADR-0014). A change needs a new name.
+name: triage_v1
+seed: 20261229
+dev_share: 0.15  # of each intent's scenarios, at least one
+max_similarity: 0.8  # between two messages of the set; the later one is dropped

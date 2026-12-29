@@ -227,6 +227,21 @@ def load_message_config(path: Path) -> MessageConfig:
     return _load_yaml(path, MessageConfig)
 
 
+class DatasetConfig(BaseModel):
+    """How generated messages become train and dev (configs/dataset.yaml, ADR-0014)."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    name: str = Field(pattern=r"^[a-z0-9_]+$")  # a folder under data/processed/
+    seed: int
+    dev_share: float = Field(gt=0.0, lt=0.5)
+    max_similarity: float = Field(gt=0.0, le=1.0)
+
+
+def load_dataset_config(path: Path) -> DatasetConfig:
+    return _load_yaml(path, DatasetConfig)
+
+
 class RunSettings(BaseModel):
     """A key-free view of a chat system's settings, for a run's metadata (T1.3c)."""
 

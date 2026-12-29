@@ -11,15 +11,18 @@
 | Claude-drafted set `test_v0` | **Test only** (interim, ADR-0006) | `frontier_draft`; reported as synthetic |
 
 ## Splits
-- Split by **template/seed source**, not by row, so near-duplicates can't cross splits.
+- Split by **template/seed source** (the scenario, `group_id`), not by row, so near-duplicates can't
+  cross splits. `dev` gets 15% of each intent's scenarios (ADR-0014).
 - `train` / `dev` (synthetic + some human) / `test_frozen` (human only, 300-500 examples).
   Exception (ADR-0006): `test_v0` is 150 Claude-drafted items, cross-labelled by a second model
   annotator, until a human-written `test_v1` exists.
 - Double-label 100 test examples; report inter-annotator agreement (for `test_v0`: model-to-model
   agreement, `data/eval/candidates/test_v0.adjudication.md`, never presented as human).
 
-## Leakage checks (part of `make eval-smoke`)
-- MinHash Jaccard >= 0.8 between any train item and any frozen test item → fail.
+## Leakage checks (part of `make eval-smoke`, ADR-0014)
+- No train or dev item may have a frozen id or text, a Jaccard similarity >= 0.8 (exact, character
+  5-grams) to a frozen or golden message, or 8 words in a row, in message or reply, in common with any
+  `frontier_draft` text (ADR-0014 lists them). `triagelm.data.build` drops such items; the tests fail if one gets through.
 - The teacher generation pipeline must never read `data/eval/frozen/`, `data/eval/candidates/`
   (drafts and copies of test sets) or `reports/` (eval runs hold copies of gold labels and, later,
   frontier outputs).
@@ -94,8 +97,7 @@ one record per batch of planned messages, with the messages it kept, the planned
 how often each kind of problem was refused per intent, and the same teacher, recipe and token record
 as above. Load it with `load_message_set`, which refuses edited messages. A `GeneratedMessage`
 (`triagelm.data.messages`) is a message, its `TriageOutput` label, its `group_id` (the scenario) and the KB
-docs its reply was written from. It has no split yet: T2.2 splits by `group_id` and writes `EvalRecord`s
-with provenance `open_weight`.
+docs its reply was written from. It has no split yet: see "Dataset `triage_v1`".
 
 The 94 missing ones failed every attempt, so the kept set leans towards messages that the teacher
 labels easily and whose reply passed. Hindi lost most, often because the teacher left Devanagari: 87
@@ -103,6 +105,14 @@ of 127 planned were kept (69%), against 312 of 348 Hinglish and 167 of 185 Engli
 `damaged_item` has only 6 (the blind label kept reading another urgency); every other intent has 11
 to 20. `test_message_content.py` checks the committed set.
 
+## Dataset `triage_v1`
+`python -m triagelm.data.build` turns the messages into `EvalRecord`s (`source: teacher_v1`, provenance
+`open_weight`) in `data/processed/triage_v1/{train,dev}.jsonl`: 476 train records from 193 scenarios and
+84 dev records from 33. Six of 566 messages were dropped for sharing 8 words with a frontier-drafted
+text, none as a repeat. Every intent is in both splits, but `dev` has only 1 to 4 records per intent, so
+it is only good for rough overall comparisons (ADR-0014). `test_dataset_content.py` rebuilds the set and pins the hash of both files.
+
 ## Versioning
-Every dataset build writes `data/processed/<name>/MANIFEST.json`: git SHA, config hash,
-source counts, filter stats, dedupe stats, created_at.
+Every dataset build writes `data/processed/<name>/MANIFEST.json`: git SHA, config, input hashes, the
+dropped ids with reasons, and per split the file hash, groups and counts, created_at. Changing a rule,
+the seed or an input needs a new name.

@@ -122,12 +122,20 @@ ignore_imports = ["triagelm.data.generation.** -> triagelm.inference.client"]
 name = "no other data module imports data.generation (ADR-0010)"
 type = "forbidden"
 source_modules = [
-  "triagelm.data.agreement", "triagelm.data.call_records", "triagelm.data.code_version", "triagelm.data.files",
-  "triagelm.data.kb_checks", "triagelm.data.kb_facts", "triagelm.data.message_checks",
-  "triagelm.data.message_plan", "triagelm.data.messages", "triagelm.data.scenarios", "triagelm.data.test_set",
+  "triagelm.data.agreement", "triagelm.data.build", "triagelm.data.call_records",
+  "triagelm.data.code_version", "triagelm.data.files",
+  "triagelm.data.kb_checks", "triagelm.data.kb_facts", "triagelm.data.leakage", "triagelm.data.message_checks",
+  "triagelm.data.message_plan", "triagelm.data.messages", "triagelm.data.scenarios",
+  "triagelm.data.splits", "triagelm.data.test_set",
   "triagelm.data.text",
 ]
 forbidden_modules = ["triagelm.data.generation"]
+
+[[tool.importlinter.contracts]]
+name = "generation never reaches code that reads the test sets (ADR-0014)"
+type = "forbidden"
+source_modules = ["triagelm.data.generation"]
+forbidden_modules = ["triagelm.data.build", "triagelm.data.test_set"]
 
 [[tool.importlinter.contracts]]
 # Indirect imports count: training may import only `data` modules that never reach retrieval.

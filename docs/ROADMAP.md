@@ -39,7 +39,9 @@ Status: `[ ]` todo, `[~]` in progress, `[x]` done.
   - [x] **T2.1d2 Scenario writer.** Teacher proposes situations with labels; code checks and a blind call by the same teacher accept them. AC: fake-teacher tests; recipe and record per job; no few-shots.
   - [x] **T2.1d3 Message writer.** Several messages and replies per call; slots verbatim, no undeclared identifiers, blind label including language, reply checked against the KB. AC: fake-teacher tests; MANIFEST; `group_id` kept; few-shots, if any, only from trainable `train` records.
   - [x] **T2.1d4 Runs** (human: paid teacher run). Trial, then kept scenarios and messages. AC: content tests; every reason and intent covered.
-- [ ] **T2.2 Filters + dedupe + splits.** Needs a template/seed group id on records first (DATA_SPEC splits). AC: frozen-record id and text-hash denylist; MinHash leakage check passes against the frozen set and against all `frontier_draft` text; split-by-template test.
+- [x] **T2.2 Filters + dedupe + splits.** Needs a template/seed group id on records first (DATA_SPEC splits). AC: frozen-record id and text-hash denylist; MinHash leakage check passes against the frozen set and against all `frontier_draft` text; split-by-template test. (Exact Jaccard instead of MinHash: ADR-0014.)
+  - [x] **T2.2a Record models in `data/`.** `call_records.py`, `MessageSet` and its loader moved out of `data.generation`. AC: recipe of the kept set unchanged.
+  - [x] **T2.2b Dataset builder.** `leakage.py`, `splits.py`, `build.py`; `triage_v1` with 476 train and 84 dev records. AC: the T2.2 checks, run on the committed messages.
 - [ ] **T2.3 Data card.** AC: `docs/DATA_CARD.md` with counts, sources, licences, provenance counts.
 - [ ] **T2.4 Few-shot baselines.** Few-shot rows for the T1.3 baselines, examples drawn from T2.1 `train` through `TrainingExample` (snippets must be trainable too, ADR-0005: KB v1). AC: rows added with CIs; few-shot hash recorded.
 

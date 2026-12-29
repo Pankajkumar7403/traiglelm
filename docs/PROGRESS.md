@@ -4,13 +4,14 @@ Newest first. Each entry: date, task ID, what changed, what's next, open questio
 Claude reads the top of this file after context compaction (SessionStart hook).
 
 ## Current focus
-Task: T2.2 filters, dedupe and splits. The generated set is `data/messages.json` (566 messages, 226 groups).
-Next step: plan T2.2. It starts by moving the record models and `load_message_set` into `data/` (D21 of
-  docs/plans/T2.1d-messages.md), then builds `EvalRecord`s split by `group_id`.
+Task: T2.3 data card. The dataset is `triage_v1` (`uv run python -m triagelm.data.build`; docs/plans/T2.2-dataset.md).
+Next step: `docs/DATA_CARD.md` with counts, sources, licences, provenance and the known gaps (DATA_SPEC, plan T2.1d).
   To run a baseline: `uv run python -m triagelm.evaluation.cli --model configs/models/<m>.yaml --dataset <jsonl> --system <name>`.
 Blockers: each paid run needs the human's yes.
 
 ## Log
+- 2026-12-29 T2.2: `data/{leakage,splits,build}.py` and ADR-0014 (exact Jaccard, 8-word runs, 15% of scenarios to dev). `triage_v1`:
+  476 train, 84 dev, 6 dropped; both files pinned by hash. Record models moved to `data/call_records.py` and `messages.py`.
 - 2026-12-29 T2.1d4 done: `data/messages.json`, 566 of 660 planned messages by qwen-3.8-27b for USD 6.31, in two sittings from
   one clean commit. Every intent and reason covered; `damaged_item` is thin (6). `test_message_content.py` checks the set.
 - 2026-12-28 T2.1d4 message trial (USD 0.29, discarded): `other` kept 8 of 8; batches of 8 mixed intents likely ran out of tokens,
