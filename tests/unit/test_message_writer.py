@@ -10,10 +10,11 @@ import pytest
 
 from tests.chat_fakes import ScriptedTransport, chat_completion
 from tests.fakes import make_git_repo
+from triagelm.data.call_records import ManifestError
 from triagelm.data.generation import message_writer
-from triagelm.data.generation.manifest import ManifestError
 from triagelm.data.generation.message_prompts import CHECK_PROMPT, LABEL_PROMPT, WRITE_PROMPT
-from triagelm.data.generation.message_writer import load_message_set, main
+from triagelm.data.generation.message_writer import main
+from triagelm.data.messages import load_message_set
 from triagelm.inference.http import HttpResponse
 from triagelm.schemas import URGENCY_RULES, EscalationReason, Intent
 

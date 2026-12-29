@@ -4,7 +4,7 @@ from collections.abc import Collection
 from urllib.parse import urlsplit
 
 from triagelm.config import APPROVED_TEACHERS
-from triagelm.data.generation.manifest import CallRecord
+from triagelm.data.call_records import CallRecord
 
 
 def assert_one_approved_teacher_and_clean_recipe(records: Collection[CallRecord]) -> None:

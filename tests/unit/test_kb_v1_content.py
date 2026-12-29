@@ -10,11 +10,10 @@ from urllib.parse import urlsplit
 import pytest
 
 from triagelm.config import APPROVED_TEACHERS
+from triagelm.data.call_records import file_sha256, sha256_text
 from triagelm.data.generation.manifest import (
     KBManifest,
-    file_sha256,
     load_manifest,
-    sha256_text,
 )
 from triagelm.data.kb_checks import draft_problems
 from triagelm.data.kb_facts import DocFacts, load_kb_facts

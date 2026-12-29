@@ -11,10 +11,10 @@ from typing import get_args
 
 from tests.teacher_records import assert_one_approved_teacher_and_clean_recipe
 from triagelm.config import load_message_config, load_message_plan_config
-from triagelm.data.generation.message_writer import MessageSet, load_message_set
 from triagelm.data.generation.scenario_writer import load_scenario_set
 from triagelm.data.message_checks import message_problems, reply_problems
 from triagelm.data.message_plan import MessageSpec, plan_messages
+from triagelm.data.messages import MessageSet, load_message_set
 from triagelm.data.scenarios import load_human_scenarios
 from triagelm.data.text import normalise_text
 from triagelm.retrieval.kb import load_kb_docs

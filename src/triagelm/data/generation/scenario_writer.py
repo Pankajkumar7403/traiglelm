@@ -24,19 +24,12 @@ from triagelm.config import (
     load_teacher_config,
 )
 from triagelm.data import scenarios as scenario_rules
+from triagelm.data.call_records import CallRecord, ManifestError, load_recorded, models_sha256
 from triagelm.data.code_version import CodeVersion, GitError, read_code_version
 from triagelm.data.files import replace_atomically
 from triagelm.data.generation import replies, scenario_drafting, scenario_prompts
 from triagelm.data.generation.drafting import EMPTY_REPLY_NUDGE
-from triagelm.data.generation.manifest import (
-    CallRecord,
-    ManifestError,
-    call_record,
-    load_recorded,
-    models_sha256,
-    recipe_sha256,
-    unfinished,
-)
+from triagelm.data.generation.manifest import call_record, recipe_sha256, unfinished
 from triagelm.data.generation.scenario_drafting import write_job
 from triagelm.data.generation.scenario_prompts import JOBS, Job, label_prompt, propose_messages
 from triagelm.data.kb_checks import REAL_NAMES

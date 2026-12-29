@@ -17,7 +17,6 @@ from pathlib import Path
 from typing import NamedTuple
 
 import yaml
-from pydantic import BaseModel, ConfigDict, Field
 
 from triagelm.config import (
     MessageConfig,
@@ -28,18 +27,11 @@ from triagelm.config import (
 )
 from triagelm.data import kb_checks, message_checks, message_plan, scenarios
 from triagelm.data import text as text_rules
+from triagelm.data.call_records import ManifestError, models_sha256
 from triagelm.data.code_version import CodeVersion, GitError, read_code_version
 from triagelm.data.files import replace_atomically
 from triagelm.data.generation import message_drafting, message_prompts, replies
-from triagelm.data.generation.manifest import (
-    CallRecord,
-    ManifestError,
-    call_record,
-    load_recorded,
-    models_sha256,
-    recipe_sha256,
-    unfinished,
-)
+from triagelm.data.generation.manifest import call_record, recipe_sha256, unfinished
 from triagelm.data.generation.message_drafting import write_batch
 from triagelm.data.generation.message_prompts import (
     CHECK_PROMPT,
@@ -49,7 +41,7 @@ from triagelm.data.generation.message_prompts import (
 )
 from triagelm.data.generation.scenario_writer import load_scenario_set
 from triagelm.data.message_plan import MessageSpec, plan_messages
-from triagelm.data.messages import GeneratedMessage
+from triagelm.data.messages import BatchRecord, MessageSet, load_message_set
 from triagelm.data.scenarios import Scenario, load_human_scenarios
 from triagelm.data.text import normalise_text
 from triagelm.inference.client import ChatClient, ChatClientError, Transport, urllib_transport
@@ -61,24 +53,6 @@ logger = logging.getLogger(__name__)
 KEPT = Path("data/messages.json")
 
 
-class BatchRecord(CallRecord):
-    """One batch's messages, how they were made and what was refused on the way."""
-
-    sha256: str  # of the messages, so an edited or removed one is noticed
-    missing: tuple[str, ...]  # planned ids that failed every attempt
-    rejected: dict[str, int]  # "<intent>: <kind of problem>" over every attempt
-    messages: tuple[GeneratedMessage, ...]
-
-
-class MessageSet(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
-    batches: dict[str, BatchRecord] = Field(default_factory=dict)
-
-    def messages(self) -> tuple[GeneratedMessage, ...]:
-        return tuple(m for record in self.batches.values() for m in record.messages)
-
-
 class _Run(NamedTuple):
     out: Path
     config: TeacherConfig
@@ -87,15 +61,6 @@ class _Run(NamedTuple):
     batches: dict[str, tuple[MessageSpec, ...]]
     policies: Policies
     done: MessageSet
-
-
-def load_message_set(path: Path) -> MessageSet:
-    """The recorded set, or an empty one if there is no file. Raises `ManifestError`."""
-    done = load_recorded(path, MessageSet, "message set")
-    edited = sorted(b for b, r in done.batches.items() if models_sha256(r.messages) != r.sha256)
-    if edited:
-        raise ManifestError(f"{path}: messages of {edited} do not match their record")
-    return done
 
 
 def _policies(kb_dir: Path) -> Policies:

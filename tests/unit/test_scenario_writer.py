@@ -11,8 +11,8 @@ import pytest
 from tests.chat_fakes import ScriptedTransport, chat_completion
 from tests.fakes import make_git_repo
 from triagelm.config import ScenarioConfig, load_teacher_config
+from triagelm.data.call_records import ManifestError
 from triagelm.data.generation import scenario_writer
-from triagelm.data.generation.manifest import ManifestError
 from triagelm.data.generation.scenario_drafting import JobResult, similarity, write_job
 from triagelm.data.generation.scenario_prompts import JOBS, Job, label_prompt, propose_messages
 from triagelm.data.generation.scenario_writer import load_scenario_set, main

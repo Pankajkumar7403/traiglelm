@@ -18,6 +18,7 @@ import yaml
 
 from triagelm.config import TeacherConfig, load_teacher_config
 from triagelm.data import kb_checks
+from triagelm.data.call_records import ManifestError, file_sha256, sha256_text
 from triagelm.data.code_version import CodeVersion, GitError, read_code_version
 from triagelm.data.files import replace_atomically
 from triagelm.data.generation import drafting
@@ -26,13 +27,10 @@ from triagelm.data.generation.manifest import (
     MANIFEST,
     DocRecord,
     KBManifest,
-    ManifestError,
     call_record,
-    file_sha256,
     load_manifest,
     recipe_sha256,
     save_manifest,
-    sha256_text,
     token_totals,
 )
 from triagelm.data.kb_facts import DocFacts, load_kb_facts
