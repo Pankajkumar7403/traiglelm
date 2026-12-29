@@ -1,7 +1,7 @@
 # Qwen3-1.7B served by vLLM's OpenAI-compatible server (T1.3b). Local server: no API key.
 base_url: http://localhost:8000/v1
 model: Qwen/Qwen3-1.7B
-revision: null  # pin the HF commit the server was launched with before T1.3d
+revision: 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e  # the notebook launches the server with this commit
 route: student
 api_key_env: null
 decoding:

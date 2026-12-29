@@ -26,6 +26,7 @@ make check   # format, lint, mypy --strict, import boundaries, tests
 | `docs/adr/` | Architecture decision records |
 | `docs/plans/` | One approved plan per task |
 | `.claude/` | Claude Code settings, hooks, subagents, skills |
+| `notebooks/` | Kaggle notebooks: they only call the entry points |
 | `src/triagelm/` | Code (`schemas/` holds the contracts) |
 
 ## Results
