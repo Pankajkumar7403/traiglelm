@@ -84,7 +84,7 @@ The commands, prompts, seeds and hashes are in the repository; `python -m triage
   - Before writing the `other` situations, the owner had seen Claude's description of what they should look like and
     had first sent six AI-written ones. Those were not used, but some of the five share their themes. A
     sixth was left out because a remark by Claude had led to its replacement.
-- The dataset has no licence yet. Until it has one, nobody has permission to reuse it.
+- The dataset is licensed under [CC BY 4.0](../data/LICENSE): credit "TriageLM by Pankaj Kumar".
 
 ## Known gaps
 - **One model did everything.** The teacher wrote, labelled and checked, so mistakes it makes consistently are

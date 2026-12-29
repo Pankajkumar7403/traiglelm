@@ -6,11 +6,12 @@ Claude reads the top of this file after context compaction (SessionStart hook).
 ## Current focus
 Task: T1.3d baseline runs, then T2.4 few-shot rows. Data is ready (`triage_v1`, docs/DATA_CARD.md).
 Next step: a Kaggle notebook that only imports from `src/triagelm/`, a pinned Qwen3-1.7B revision, and a non-Anthropic
-  frontier config in `configs/models/`. The human runs them. The dataset licence is still the human's to choose.
+  frontier config in `configs/models/`. The human runs them.
   To run a baseline: `uv run python -m triagelm.evaluation.cli --model configs/models/<m>.yaml --dataset <jsonl> --system <name>`.
 Blockers: each paid run needs the human's yes.
 
 ## Log
+- 2026-12-29 Licences, chosen by the human: Apache-2.0 for the code, CC BY 4.0 for `data/`. README status updated.
 - 2026-12-29 T2.3: `docs/DATA_CARD.md` (contents, making, licences, known gaps); a test keeps its counts equal to the built set.
 - 2026-12-29 T2.2: `data/{leakage,splits,build}.py` and ADR-0014 (exact Jaccard, 8-word runs, 15% of scenarios to dev). `triage_v1`:
   476 train, 84 dev, 6 dropped; both files pinned by hash. Record models moved to `data/call_records.py` and `messages.py`.

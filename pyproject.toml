@@ -3,6 +3,8 @@ name = "triagelm"
 version = "0.1.0"
 description = "Fine-tuned small model for Hinglish customer-support triage, with evals and a cascade."
 requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
 dependencies = [
   "pydantic>=2.7",
   "pyyaml>=6.0",
