@@ -4,13 +4,15 @@ Newest first. Each entry: date, task ID, what changed, what's next, open questio
 Claude reads the top of this file after context compaction (SessionStart hook).
 
 ## Current focus
-Task: T2.1d4 message runs (docs/plans/T2.1d-messages.md D11, D19, D21-D29). The writer is built.
-Next step: a trial with its own `--out` outside the repo, judged by counts only; `other` alone as well. Then set
-  `configs/messages.yaml` `count` from the cost, commit, and do the kept run in one go.
+Task: T2.1d4 message runs (docs/plans/T2.1d-messages.md D11, D19, D21-D34). The writer is built.
+Next step: the kept run (`configs/messages.yaml`, 660 planned, about USD 7) from a clean commit, through the capped
+  wrapper (D31), with `--out data/interim/messages.json` (D32); then copy it to `data/messages.json`, add content tests and tick d4.
   To run a baseline: `uv run python -m triagelm.evaluation.cli --model configs/models/<m>.yaml --dataset <jsonl> --system <name>`.
 Blockers: each paid run needs the human's yes.
 
 ## Log
+- 2026-12-28 T2.1d4 message trial (USD 0.29, discarded): `other` kept 8 of 8; batches of 8 mixed intents likely ran out of tokens,
+  batches of 4 kept 11 of 12. `batch_size` is now 4. About USD 0.011 per planned message (plan D30-D34).
 - 2026-12-28 T2.1d3: `message_writer` (teacher writes message and reply, code checks, blind label, reply check against KB
   v1), `GeneratedMessage` with `group_id`. Shared `replies.py`, `load_recorded`, `unfinished`. 1078 tests; no paid call made.
 - 2026-12-28 T2.1d4: the human wrote `other` situations, five used (`data/scenarios_human.json`, `load_human_scenarios`) and
