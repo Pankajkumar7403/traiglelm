@@ -65,6 +65,7 @@ class DatasetManifest(BaseModel):
     git_sha: str
     git_dirty: bool
     created_at: datetime
+    teachers: tuple[str, ...]  # weights that wrote the messages (ADR-0002)
     messages: int  # before anything was dropped
     dropped: dict[str, tuple[str, ...]]
     splits: dict[TrainOrDev, SplitRecord]
@@ -172,7 +173,8 @@ def _write(out: Path, dataset: Dataset, manifest: DatasetManifest) -> None:
 
 def _build(args: argparse.Namespace, version: CodeVersion) -> tuple[Dataset, DatasetManifest]:
     config, gate = load_dataset_config(args.config), load_eval_gate(args.gate)
-    messages = load_message_set(args.messages).messages()
+    recorded = load_message_set(args.messages)
+    messages = recorded.messages()
     if not messages:
         raise ValueError(f"{args.messages}: no messages")
     drafted = drafted_files(args.candidates, args.taxonomy)
@@ -187,6 +189,7 @@ def _build(args: argparse.Namespace, version: CodeVersion) -> tuple[Dataset, Dat
         git_sha=version.git_sha,
         git_dirty=version.dirty,
         created_at=datetime.now(UTC),
+        teachers=tuple(sorted({batch.weights for batch in recorded.batches.values()})),
         messages=len(messages),
         dropped=dataset.dropped,
         splits={s: _split_record(dataset.records[s], dataset.groups[s]) for s in SPLITS},

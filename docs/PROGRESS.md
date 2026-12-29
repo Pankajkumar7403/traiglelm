@@ -4,12 +4,14 @@ Newest first. Each entry: date, task ID, what changed, what's next, open questio
 Claude reads the top of this file after context compaction (SessionStart hook).
 
 ## Current focus
-Task: T2.3 data card. The dataset is `triage_v1` (`uv run python -m triagelm.data.build`; docs/plans/T2.2-dataset.md).
-Next step: `docs/DATA_CARD.md` with counts, sources, licences, provenance and the known gaps (DATA_SPEC, plan T2.1d).
+Task: T1.3d baseline runs, then T2.4 few-shot rows. Data is ready (`triage_v1`, docs/DATA_CARD.md).
+Next step: a Kaggle notebook that only imports from `src/triagelm/`, a pinned Qwen3-1.7B revision, and a non-Anthropic
+  frontier config in `configs/models/`. The human runs them. The dataset licence is still the human's to choose.
   To run a baseline: `uv run python -m triagelm.evaluation.cli --model configs/models/<m>.yaml --dataset <jsonl> --system <name>`.
 Blockers: each paid run needs the human's yes.
 
 ## Log
+- 2026-12-29 T2.3: `docs/DATA_CARD.md` (contents, making, licences, known gaps); a test keeps its counts equal to the built set.
 - 2026-12-29 T2.2: `data/{leakage,splits,build}.py` and ADR-0014 (exact Jaccard, 8-word runs, 15% of scenarios to dev). `triage_v1`:
   476 train, 84 dev, 6 dropped; both files pinned by hash. Record models moved to `data/call_records.py` and `messages.py`.
 - 2026-12-29 T2.1d4 done: `data/messages.json`, 566 of 660 planned messages by qwen-3.8-27b for USD 6.31, in two sittings from

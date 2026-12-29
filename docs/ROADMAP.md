@@ -42,7 +42,7 @@ Status: `[ ]` todo, `[~]` in progress, `[x]` done.
 - [x] **T2.2 Filters + dedupe + splits.** Needs a template/seed group id on records first (DATA_SPEC splits). AC: frozen-record id and text-hash denylist; MinHash leakage check passes against the frozen set and against all `frontier_draft` text; split-by-template test. (Exact Jaccard instead of MinHash: ADR-0014.)
   - [x] **T2.2a Record models in `data/`.** `call_records.py`, `MessageSet` and its loader moved out of `data.generation`. AC: recipe of the kept set unchanged.
   - [x] **T2.2b Dataset builder.** `leakage.py`, `splits.py`, `build.py`; `triage_v1` with 476 train and 84 dev records. AC: the T2.2 checks, run on the committed messages.
-- [ ] **T2.3 Data card.** AC: `docs/DATA_CARD.md` with counts, sources, licences, provenance counts.
+- [x] **T2.3 Data card.** AC: `docs/DATA_CARD.md` with counts, sources, licences, provenance counts.
 - [ ] **T2.4 Few-shot baselines.** Few-shot rows for the T1.3 baselines, examples drawn from T2.1 `train` through `TrainingExample` (snippets must be trainable too, ADR-0005: KB v1). AC: rows added with CIs; few-shot hash recorded.
 
 ## M3: Fine-tuning (week 4)

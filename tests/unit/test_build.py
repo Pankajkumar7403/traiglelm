@@ -118,6 +118,7 @@ def test_the_command_writes_loadable_files_that_match_the_manifest(
         total += len(records)
     assert total == manifest["messages"]
     assert manifest["config"]["name"] == CONFIG.name
+    assert manifest["teachers"] == ["Qwen/Qwen3.8-27B"]
     _run(tmp_path)
     assert (out / "train.jsonl").read_bytes() == before
 

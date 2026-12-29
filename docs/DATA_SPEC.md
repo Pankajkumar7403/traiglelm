@@ -10,6 +10,8 @@
 | Hand-written human set (`test_v1`+) | **Test only** | Yours; frozen in `data/eval/frozen/` |
 | Claude-drafted set `test_v0` | **Test only** (interim, ADR-0006) | `frontier_draft`; reported as synthetic |
 
+The first three were candidates for seeds; `triage_v1` uses none of them. Its data card: docs/DATA_CARD.md.
+
 ## Splits
 - Split by **template/seed source** (the scenario, `group_id`), not by row, so near-duplicates can't
   cross splits. `dev` gets 15% of each intent's scenarios (ADR-0014).
@@ -114,5 +116,5 @@ it is only good for rough overall comparisons (ADR-0014). `test_dataset_content.
 
 ## Versioning
 Every dataset build writes `data/processed/<name>/MANIFEST.json`: git SHA, config, input hashes, the
-dropped ids with reasons, and per split the file hash, groups and counts, created_at. Changing a rule,
+dropped ids with reasons, and per split the file hash, groups and counts, teacher weights, created_at. Changing a rule,
 the seed or an input needs a new name.

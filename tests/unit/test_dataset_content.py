@@ -4,6 +4,7 @@
 """
 
 import hashlib
+from collections import Counter
 from functools import cache
 from pathlib import Path
 
@@ -11,7 +12,7 @@ from triagelm.config import load_dataset_config, load_eval_gate
 from triagelm.data.build import Dataset, build_dataset, drafted_files, load_reference, to_jsonl
 from triagelm.data.leakage import Reference, closest, leaks, shingles
 from triagelm.data.messages import load_message_set
-from triagelm.schemas import Intent, Language, TrainingExample
+from triagelm.schemas import Intent, Language, TrainingExample, Urgency
 
 ROOT = Path(__file__).resolve().parents[2]
 # A change of rule, seed or input changes these, and needs a new dataset name (ADR-0014).
@@ -72,3 +73,43 @@ def test_both_splits_have_every_intent_and_language() -> None:
 def test_every_train_record_can_be_trained_on() -> None:
     examples = [TrainingExample(record=r) for r in _dataset().records["train"]]
     assert len(examples) == 476
+
+
+def test_the_data_card_states_the_real_counts() -> None:
+    card = (ROOT / "docs" / "DATA_CARD.md").read_text(encoding="utf-8")
+    order = [Language.HINGLISH, Language.ENGLISH, Language.HINDI]
+    urgencies = [Urgency.HIGH, Urgency.MEDIUM, Urgency.LOW]
+    intents: dict[Intent, list[int]] = {intent: [] for intent in Intent}
+    header = "| Split | Records | Scenarios | Hinglish | English | Hindi | High | Medium | Low |"
+    assert header in card
+    assert "| Intent | train | dev |" in card
+
+    for split, records in _dataset().records.items():
+        labels = Counter(value for r in records for value in (r.label.language, r.label.urgency))
+        found = [
+            len(records),
+            len(_dataset().groups[split]),
+            *(labels[v] for v in [*order, *urgencies]),
+        ]
+        assert f"| {split} | {' | '.join(map(str, found))} |" in card
+        for intent, counts in intents.items():
+            counts.append(sum(r.label.intent == intent for r in records))
+
+    for intent, (train, dev) in intents.items():
+        assert f"| {intent.value} | {train} | {dev} |" in card
+
+
+def test_the_data_card_states_the_real_losses() -> None:
+    card = " ".join((ROOT / "docs" / "DATA_CARD.md").read_text(encoding="utf-8").split())
+    batches = load_message_set(ROOT / "data" / "messages.json").batches.values()
+    kept = [m for batch in batches for m in batch.messages]
+    planned = len(kept) + sum(len(batch.missing) for batch in batches)
+    used = sum(map(len, _dataset().records.values()))
+    human = sum(m.group_id.startswith("other-human-") for m in kept)
+
+    assert f"Of {planned} planned messages, {len(kept)} passed" in card
+    assert f"The {planned - len(kept)} messages that failed every attempt" in card
+    assert f"All {used} records" in card
+    assert (len(_dataset().dropped), human) == (6, 18)
+    assert "Six more were dropped" in card
+    assert f"{human} messages are based on them" in card
