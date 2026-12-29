@@ -29,7 +29,7 @@ Status: `[ ]` todo, `[~]` in progress, `[x]` done.
   - [ ] **T1.4b Error analysis (after T1.3d).** Read ~100 baseline outputs, by slice and invalid reason; write `docs/failure_modes.md`. AC: taxonomy with counts.
 
 ## M2: Data pipeline (week 3)
-- [ ] **T2.1 Teacher generation** (open-weight teacher, ADR-0002). AC: deterministic with seed; writes MANIFEST; seeds and few-shots come only from `train` records with trainable provenance (test).
+- [x] **T2.1 Teacher generation** (open-weight teacher, ADR-0002). AC: deterministic with seed; writes MANIFEST; seeds and few-shots come only from `train` records with trainable provenance (test).
   First step: KB v1 written by the teacher from a structured facts table (not v0 prose), `provenance: open_weight` (ADR-0005). AC: no generation step takes `frontier_draft` text (facts-only input, ADR-0011); v1 shares no 8-word sequence with v0. Split:
   - [x] **T2.1a Generic chat client** (ADR-0010). `inference.client.ChatClient.complete(messages) -> Completion` (transport, key, retries, envelope) extracted from `ChatModel`, which keeps triage on top; `EndpointConfig` split from `ChatModelConfig`. ADR-0010: generation calls models only through `inference.client`, from `data.generation`; training still never reaches inference. AC: chat tests unchanged and green; client tests.
   - [x] **T2.1b KB facts table.** Structured facts (numbers, windows, conditions; no prose) for each v0 doc, typed and loaded; every v0 doc covered. AC: loader tests; coverage test.
@@ -38,7 +38,7 @@ Status: `[ ]` todo, `[~]` in progress, `[x]` done.
   - [x] **T2.1d1 Message plan** (ADR-0012). `Scenario` contract and a seeded, deterministic plan of (scenario, language, style, identifiers) with its config. AC: determinism, balance and valid-label tests.
   - [x] **T2.1d2 Scenario writer.** Teacher proposes situations with labels; code checks and a blind call by the same teacher accept them. AC: fake-teacher tests; recipe and record per job; no few-shots.
   - [x] **T2.1d3 Message writer.** Several messages and replies per call; slots verbatim, no undeclared identifiers, blind label including language, reply checked against the KB. AC: fake-teacher tests; MANIFEST; `group_id` kept; few-shots, if any, only from trainable `train` records.
-  - [ ] **T2.1d4 Runs** (human: paid teacher run). Trial, then kept scenarios and messages. AC: content tests; every reason and intent covered.
+  - [x] **T2.1d4 Runs** (human: paid teacher run). Trial, then kept scenarios and messages. AC: content tests; every reason and intent covered.
 - [ ] **T2.2 Filters + dedupe + splits.** Needs a template/seed group id on records first (DATA_SPEC splits). AC: frozen-record id and text-hash denylist; MinHash leakage check passes against the frozen set and against all `frontier_draft` text; split-by-template test.
 - [ ] **T2.3 Data card.** AC: `docs/DATA_CARD.md` with counts, sources, licences, provenance counts.
 - [ ] **T2.4 Few-shot baselines.** Few-shot rows for the T1.3 baselines, examples drawn from T2.1 `train` through `TrainingExample` (snippets must be trainable too, ADR-0005: KB v1). AC: rows added with CIs; few-shot hash recorded.

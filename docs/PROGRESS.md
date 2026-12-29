@@ -4,13 +4,15 @@ Newest first. Each entry: date, task ID, what changed, what's next, open questio
 Claude reads the top of this file after context compaction (SessionStart hook).
 
 ## Current focus
-Task: T2.1d4 message runs (docs/plans/T2.1d-messages.md D11, D19, D21-D34). The writer is built.
-Next step: the kept run (`configs/messages.yaml`, 660 planned, about USD 7) from a clean commit, through the capped
-  wrapper (D31), with `--out data/interim/messages.json` (D32); then copy it to `data/messages.json`, add content tests and tick d4.
+Task: T2.2 filters, dedupe and splits. The generated set is `data/messages.json` (566 messages, 226 groups).
+Next step: plan T2.2. It starts by moving the record models and `load_message_set` into `data/` (D21 of
+  docs/plans/T2.1d-messages.md), then builds `EvalRecord`s split by `group_id`.
   To run a baseline: `uv run python -m triagelm.evaluation.cli --model configs/models/<m>.yaml --dataset <jsonl> --system <name>`.
 Blockers: each paid run needs the human's yes.
 
 ## Log
+- 2026-12-29 T2.1d4 done: `data/messages.json`, 566 of 660 planned messages by qwen-3.8-27b for USD 6.31, in two sittings from
+  one clean commit. Every intent and reason covered; `damaged_item` is thin (6). `test_message_content.py` checks the set.
 - 2026-12-28 T2.1d4 message trial (USD 0.29, discarded): `other` kept 8 of 8; batches of 8 mixed intents likely ran out of tokens,
   batches of 4 kept 11 of 12. `batch_size` is now 4. About USD 0.011 per planned message (plan D30-D34).
 - 2026-12-28 T2.1d3: `message_writer` (teacher writes message and reply, code checks, blind label, reply check against KB

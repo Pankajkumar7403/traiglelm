@@ -8,9 +8,9 @@ from collections import Counter
 from functools import cache
 from pathlib import Path
 from typing import get_args
-from urllib.parse import urlsplit
 
-from triagelm.config import APPROVED_TEACHERS, load_scenario_config
+from tests.teacher_records import assert_one_approved_teacher_and_clean_recipe
+from triagelm.config import load_scenario_config
 from triagelm.data.generation.scenario_prompts import JOBS
 from triagelm.data.generation.scenario_writer import ScenarioSet, load_scenario_set
 from triagelm.data.scenarios import load_human_scenarios
@@ -53,12 +53,7 @@ def test_scenario_ids_are_unique() -> None:
 
 
 def test_one_approved_teacher_and_one_recipe_made_the_set_from_clean_code() -> None:
-    records = _set().jobs.values()
-    used = {(r.model, r.weights, r.licence, urlsplit(r.base_url).hostname) for r in records}
-
-    assert used <= APPROVED_TEACHERS
-    assert len({r.recipe_sha256 for r in records}) == 1
-    assert not any(r.git_dirty for r in records)
+    assert_one_approved_teacher_and_clean_recipe(_set().jobs.values())
 
 
 def test_the_human_situations_fill_the_gap() -> None:

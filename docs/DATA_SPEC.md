@@ -88,13 +88,20 @@ blind label accepted no proposal). The human wrote five for it instead: `data/sc
 (provenance `human`, ADR-0012), read with `load_human_scenarios`. Their ids start `other-human-`.
 
 ## Generated messages
-`data/messages.json` (T2.1d3) will be written by `python -m triagelm.data.generation.message_writer`:
+`data/messages.json` (T2.1d4) holds 566 messages of 660 planned, written by qwen-3.8-27b through
+`python -m triagelm.data.generation.message_writer`:
 one record per batch of planned messages, with the messages it kept, the planned ids it is missing,
 how often each kind of problem was refused per intent, and the same teacher, recipe and token record
 as above. Load it with `load_message_set`, which refuses edited messages. A `GeneratedMessage`
 (`triagelm.data.messages`) is a message, its `TriageOutput` label, its `group_id` (the scenario) and the KB
 docs its reply was written from. It has no split yet: T2.2 splits by `group_id` and writes `EvalRecord`s
 with provenance `open_weight`.
+
+The 94 missing ones failed every attempt, so the kept set leans towards messages that the teacher
+labels easily and whose reply passed. Hindi lost most, often because the teacher left Devanagari: 87
+of 127 planned were kept (69%), against 312 of 348 Hinglish and 167 of 185 English (90% each).
+`damaged_item` has only 6 (the blind label kept reading another urgency); every other intent has 11
+to 20. `test_message_content.py` checks the committed set.
 
 ## Versioning
 Every dataset build writes `data/processed/<name>/MANIFEST.json`: git SHA, config hash,
