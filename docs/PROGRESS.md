@@ -4,12 +4,14 @@ Newest first. Each entry: date, task ID, what changed, what's next, open questio
 Claude reads the top of this file after context compaction (SessionStart hook).
 
 ## Current focus
-Task: T1.3d baseline runs (docs/plans/T1.3d-baseline-runs.md). The zero-shot `text` run is done; its table is next.
-Next step: the baseline table (d3), the few-shot rows (T2.4), then one Kaggle session for few-shot and the `json_schema` rerun.
+Task: T2.4 few-shot baselines (docs/plans/T2.4-few-shot.md) with the rest of T1.3d3. Code ready; `docs/BASELINES.md` has the first row.
+Next step: the human pushes `main` and runs `notebooks/baseline_qwen3.ipynb` again; then fill the table. Meanwhile T1.4b.
   To run a baseline: `uv run python -m triagelm.evaluation.cli --model configs/models/<m>.yaml --dataset <jsonl> --system <name>`.
 Blockers: each paid run needs the human's yes.
 
 ## Log
+- 2026-12-30 T2.4a: nine worked examples from `triage_v1` train, one per tool, three per language, seeded (`data/few_shot.py`,
+  CLI `--few-shots`). The notebook builds the dataset and runs few-shot, both `json_schema` runs and a zero-shot repeat.
 - 2026-12-30 T1.3d3 (part): first Kaggle run. Zero-shot Qwen3-1.7B on `test_v0`: 1 of 150 answers valid (audited as genuine:
   mostly `tool_call` as a bare string). The `json_schema` run failed; `decoding_json_schema()` drops `propertyNames`. Rerun pending.
 - 2026-12-29 T1.3d1: Kaggle notebook for the zero-shot Qwen3-1.7B baseline, revision and 142 server packages pinned. Untested on a GPU.

@@ -125,7 +125,7 @@ name = "no other data module imports data.generation (ADR-0010)"
 type = "forbidden"
 source_modules = [
   "triagelm.data.agreement", "triagelm.data.build", "triagelm.data.call_records",
-  "triagelm.data.code_version", "triagelm.data.files",
+  "triagelm.data.code_version", "triagelm.data.few_shot", "triagelm.data.files",
   "triagelm.data.kb_checks", "triagelm.data.kb_facts", "triagelm.data.leakage", "triagelm.data.message_checks",
   "triagelm.data.message_plan", "triagelm.data.messages", "triagelm.data.scenarios",
   "triagelm.data.splits", "triagelm.data.test_set",

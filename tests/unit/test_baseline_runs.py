@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 MODELS = ROOT / "configs" / "models"
 NOTEBOOKS = sorted((ROOT / "notebooks").glob("*.ipynb"))
 REPO_PATH = re.compile(r"(?:configs|data|tests|notebooks)/[\w./-]+\.(?:yaml|jsonl|txt)")
+ENTRY_POINTS = {"triagelm.data.build", "triagelm.evaluation.cli"}
 READ_ONLY = {"triagelm.config", "triagelm.evaluation.report"}
 
 
@@ -41,7 +42,7 @@ def test_notebooks_call_entry_points_only_and_name_real_files(notebook: Path) ->
     for cell in _code(notebook):
         assert cell.startswith("%%bash\nset -euo pipefail\n")
         assert not re.search(r"^\s*(def|class) ", cell, re.MULTILINE)
-        assert set(re.findall(r"python -m (\S+)", cell)) <= {"triagelm.evaluation.cli"}
+        assert set(re.findall(r"python -m (\S+)", cell)) <= ENTRY_POINTS
         # Short `python -c` snippets may only read a config or a report.
         assert set(re.findall(r"\b(?:from|import) (triagelm\S*)", cell)) <= READ_ONLY
         for path in REPO_PATH.findall(cell):

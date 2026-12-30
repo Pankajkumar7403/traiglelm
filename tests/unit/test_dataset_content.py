@@ -8,10 +8,12 @@ from collections import Counter
 from functools import cache
 from pathlib import Path
 
-from triagelm.config import load_dataset_config, load_eval_gate
+from triagelm.config import load_dataset_config, load_eval_gate, load_few_shot_config
 from triagelm.data.build import Dataset, build_dataset, drafted_files, load_reference, to_jsonl
+from triagelm.data.few_shot import select_few_shots
 from triagelm.data.leakage import Reference, closest, leaks, shingles
 from triagelm.data.messages import load_message_set
+from triagelm.inference.prompt import few_shot_sha256
 from triagelm.schemas import Intent, Language, TrainingExample, Urgency
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -21,6 +23,9 @@ SHA256 = {
     "train": "19f983087af0ee8bb09e837f3ec4ab962e62bf5bb28ae5a349b31fcc3892182b",
     "dev": "fdaa395d4017cb02c18c867fda6f9124286373bc7e076084d1717febc5426bb3",
 }
+
+# The examples in the few-shot baselines (T2.4). They are not redrawn after a result is known.
+FEW_SHOTS = "cae92f3e619e145baa6ccdc383901c58af1e8b3686e8f143a79fcea2ba702061"
 
 
 def _max_leakage() -> float:
@@ -113,3 +118,11 @@ def test_the_data_card_states_the_real_losses() -> None:
     assert (len(_dataset().dropped), human) == (6, 18)
     assert "Six more were dropped" in card
     assert f"{human} messages are based on them" in card
+
+
+def test_the_few_shot_examples_are_the_reviewed_ones() -> None:
+    config = load_few_shot_config(ROOT / "configs" / "few_shot.yaml")
+
+    assert config.train.as_posix() == f"data/processed/{NAME}/train.jsonl"
+    assert config.train_sha256 == SHA256["train"]
+    assert few_shot_sha256(select_few_shots(_dataset().records["train"], config.seed)) == FEW_SHOTS

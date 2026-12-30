@@ -5,7 +5,10 @@ from __future__ import annotations
 import subprocess
 from pathlib import Path
 
+from pydantic import TypeAdapter
+
 from triagelm.schemas import (
+    ALLOWED_TOOLS,
     EvalRecord,
     GetRefundStatus,
     Intent,
@@ -16,6 +19,7 @@ from triagelm.schemas import (
     Split,
     SupportMessage,
     ToolCall,
+    ToolName,
     TriageOutput,
     TriagePrediction,
     Urgency,
@@ -48,6 +52,19 @@ def make_record(
         source="fake",
         split=split,
         provenance=provenance,
+    )
+
+
+def few_shot_record(
+    tool: ToolName, language: Language, number: int = 0, split: Split = "train"
+) -> EvalRecord:
+    """A labelled record that calls `tool` in `language`, for choosing few-shot examples (T2.4)."""
+    call = {"name": tool, "args": {"reason": "fraud"} if tool == "escalate_to_human" else {}}
+    intent = next(i for i in Intent if tool in ALLOWED_TOOLS[i])
+    label = make_output(intent, TypeAdapter(ToolCall).validate_python(call))
+    record = make_record(split=split, record_id=f"{tool}-{language.value}-{number}")
+    return EvalRecord.model_validate(
+        record.model_dump() | {"label": label.model_dump() | {"language": language}}
     )
 
 

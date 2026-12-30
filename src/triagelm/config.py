@@ -242,6 +242,20 @@ def load_dataset_config(path: Path) -> DatasetConfig:
     return _load_yaml(path, DatasetConfig)
 
 
+class FewShotConfig(BaseModel):
+    """Where the few-shot examples come from (configs/few_shot.yaml, T2.4)."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    train: Path
+    train_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    seed: int
+
+
+def load_few_shot_config(path: Path) -> FewShotConfig:
+    return _load_yaml(path, FewShotConfig)
+
+
 class RunSettings(BaseModel):
     """A key-free view of a chat system's settings, for a run's metadata (T1.3c)."""
 

@@ -1,7 +1,7 @@
 """`python -m triagelm.evaluation.cli`: evaluate one configured chat system on a dataset (T1.3c2).
 
-Run from the repo root. Zero-shot without retrieval for now: retrievers arrive in T4.1 and
-few-shot examples in T2.4. If a run stops (an outage, a spent rate limit), rerun the same command:
+Run from the repo root. Zero-shot unless `--few-shots` names a config (T2.4), and without retrieval
+until T4.1. If a run stops (an outage, a spent rate limit), rerun the same command:
 finished items are checkpointed and are not called again.
 """
 
@@ -16,9 +16,11 @@ from datetime import UTC, datetime
 from importlib import metadata
 from pathlib import Path
 
+import yaml
 from pydantic import ValidationError
 
-from triagelm.config import load_chat_model_config, load_eval_config
+from triagelm.config import load_chat_model_config, load_eval_config, load_few_shot_config
+from triagelm.data.few_shot import load_few_shots
 from triagelm.data.test_set import DatasetError
 from triagelm.evaluation.checkpoint import CheckpointError
 from triagelm.evaluation.harness import HarnessError, code_version, prompted_system, run_eval
@@ -62,6 +64,7 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--dataset", type=Path, required=True, help="an EvalRecord JSONL file")
     parser.add_argument("--system", required=True, help="run name, e.g. qwen3-1.7b-zero-shot")
     parser.add_argument("--config", type=Path, default=DEFAULT_EVAL_CONFIG)
+    parser.add_argument("--few-shots", type=Path, help="configs/few_shot.yaml; default zero-shot")
     parser.add_argument(
         "--server-info", help="what the client can't see: server version, launch flags, GPU"
     )
@@ -81,13 +84,23 @@ def main(
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     try:  # setup: nothing has been called yet
         config = load_eval_config(args.config)
-        model = ChatModel(load_chat_model_config(args.model), transport=transport, env=env)
+        shots = load_few_shots(load_few_shot_config(args.few_shots)) if args.few_shots else ()
+        model = ChatModel(
+            load_chat_model_config(args.model), transport=transport, env=env, few_shots=shots
+        )
         origin = RunOrigin(
             code=code_version(repo), started_at=now(), environment=environment(args.server_info)
         )
         system = prompted_system(args.system, model)
-    except (OSError, ValidationError, HarnessError, ChatClientError) as err:
-        raise SystemExit(f"error: {err}") from None
+    except (
+        OSError,
+        yaml.YAMLError,
+        ValidationError,
+        HarnessError,
+        DatasetError,
+        ChatClientError,
+    ) as err:
+        raise SystemExit(f"error: {' '.join(str(err).split())}") from None
     try:
         return run_eval(model, system=system, dataset=args.dataset, config=config, origin=origin)
     except ChatClientError as err:

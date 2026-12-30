@@ -46,7 +46,9 @@ Status: `[ ]` todo, `[~]` in progress, `[x]` done.
   - [x] **T2.2a Record models in `data/`.** `call_records.py`, `MessageSet` and its loader moved out of `data.generation`. AC: recipe of the kept set unchanged.
   - [x] **T2.2b Dataset builder.** `leakage.py`, `splits.py`, `build.py`; `triage_v1` with 476 train and 84 dev records. AC: the T2.2 checks, run on the committed messages.
 - [x] **T2.3 Data card.** AC: `docs/DATA_CARD.md` with counts, sources, licences, provenance counts.
-- [ ] **T2.4 Few-shot baselines.** Few-shot rows for the T1.3 baselines, examples drawn from T2.1 `train` through `TrainingExample` (snippets must be trainable too, ADR-0005: KB v1). AC: rows added with CIs; few-shot hash recorded.
+- [~] **T2.4 Few-shot baselines.** Few-shot rows for the T1.3 baselines, examples drawn from T2.1 `train` through `TrainingExample` (snippets must be trainable too, ADR-0005: KB v1). AC: rows added with CIs; few-shot hash recorded. Split:
+  - [x] **T2.4a Example selection, CLI flag and notebook.** `data/few_shot.py`, `configs/few_shot.yaml`, `--few-shots`. AC: only `TrainingExample`s; hash pinned (tests).
+  - [ ] **T2.4b Kaggle run (human) and the table rows.** The frontier few-shot row needs T1.3d2.
 
 ## M3: Fine-tuning (week 4)
 - [ ] **T3.1 SFT formatting** (chat template + JSON target). Takes only `TrainingExample`; any few-shots must be `TrainingExample`s too; decide where prompt rendering lives (T0.3c plan D5). AC: round-trip test.

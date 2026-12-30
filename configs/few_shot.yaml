@@ -1,0 +1,4 @@
+# The worked examples in the few-shot baselines (T2.4). Build the file first: python -m triagelm.data.build
+train: data/processed/triage_v1/train.jsonl
+train_sha256: 19f983087af0ee8bb09e837f3ec4ab962e62bf5bb28ae5a349b31fcc3892182b
+seed: 20261230
