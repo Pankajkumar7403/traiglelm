@@ -14,7 +14,7 @@ from triagelm.config import (
     load_chat_model_config,
     load_eval_config,
 )
-from triagelm.schemas import output_json_schema
+from triagelm.schemas import decoding_json_schema
 
 ROOT = Path(__file__).resolve().parents[2]
 EVAL_SPEC_RESAMPLES = 1000
@@ -107,6 +107,6 @@ def test_run_settings_hash_the_schema_only_when_it_is_sent() -> None:
     assert RunSettings.of(plain).base_url == "https://h.example/v1"
     decoding = {"temperature": 0.0, "max_tokens": 9, "response_format": "json_schema"}
     constrained = ChatModelConfig.model_validate(GOOD_CHAT | {"decoding": decoding})
-    schema = json.dumps(output_json_schema(), sort_keys=True).encode("utf-8")
+    schema = json.dumps(decoding_json_schema(), sort_keys=True).encode("utf-8")
     expected = hashlib.sha256(schema).hexdigest()
     assert RunSettings.of(constrained).response_schema_sha256 == expected

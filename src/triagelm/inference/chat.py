@@ -22,7 +22,7 @@ from triagelm.schemas import (
     SupportMessage,
     TrainingExample,
     TriagePrediction,
-    output_json_schema,
+    decoding_json_schema,
 )
 
 logger = logging.getLogger(__name__)
@@ -56,7 +56,7 @@ class ChatModel:
             env=env,
             clock=clock,
             sleep=sleep,
-            response_schema=(RESPONSE_SCHEMA_NAME, output_json_schema()),
+            response_schema=(RESPONSE_SCHEMA_NAME, decoding_json_schema()),
         )
 
     def __repr__(self) -> str:

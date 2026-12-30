@@ -23,6 +23,7 @@ from triagelm.schemas.records import (
     TriageModel,
     TriageOutput,
     TriagePrediction,
+    decoding_json_schema,
     output_json_schema,
 )
 from triagelm.schemas.taxonomy import (
@@ -105,5 +106,6 @@ __all__ = [
     "TriageOutput",
     "TriagePrediction",
     "Urgency",
+    "decoding_json_schema",
     "output_json_schema",
 ]

@@ -1,3 +1,4 @@
+import json
 import re
 from collections.abc import Mapping
 from pathlib import Path
@@ -43,6 +44,7 @@ from triagelm.schemas import (
     TriageModel,
     TriageOutput,
     Urgency,
+    decoding_json_schema,
     output_json_schema,
 )
 
@@ -299,3 +301,22 @@ def test_urgency_rules_mirror_the_taxonomy_doc() -> None:
     block = text.split("product rules since ADR-0013):\n")[1].split("\n## ")[0]
     bullets = [" ".join(b.split()) for b in re.split(r"^- ", block, flags=re.M)[1:]]
     assert list(URGENCY_RULES) == bullets
+
+
+def test_decoding_schema_names_the_entity_keys_without_property_names() -> None:
+    # vLLM 0.11's grammar backends refuse `propertyNames` with HTTP 400 (T1.3d3).
+    schema = decoding_json_schema()
+    assert "propertyNames" not in json.dumps(schema)
+    entities = schema["properties"]["entities"]
+    value = {"minLength": 1, "type": "string"}
+    assert entities["properties"] == {key: value for key in get_args(EntityKey)}
+    assert entities["additionalProperties"] is False
+    assert "required" not in entities
+
+
+def test_decoding_schema_differs_from_the_output_schema_only_in_entities() -> None:
+    decoding, output = decoding_json_schema(), output_json_schema()
+    allowed = output["properties"]["entities"]["propertyNames"]["enum"]  # the prompt's schema
+    assert set(decoding["properties"]["entities"]["properties"]) == set(allowed)
+    del decoding["properties"]["entities"], output["properties"]["entities"]
+    assert decoding == output

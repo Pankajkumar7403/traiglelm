@@ -27,8 +27,9 @@ Options 1, optional identifier args, and label-only consistency. Closed sets: 33
 plus `none`, 11 entity keys, 6 escalation reasons (values in `schemas.py`; definitions in
 `docs/TAXONOMY.md`). `ALLOWED_TOOLS` maps each intent to its acceptable tools and always includes
 `escalate_to_human`; `EvalRecord` enforces it. Constrained decoding must use
-`output_json_schema()` (serialization-mode schema), which marks defaulted fields such as the tool
-`name` as required so a decoder can't emit an undiscriminated tool call. `retry_payment` is replaced
+`decoding_json_schema()` (serialization-mode schema), which marks defaulted fields such as the tool
+`name` as required so a decoder can't emit an undiscriminated tool call. (Amended 2026-12-30, T1.3d3: until
+then it was `output_json_schema()`.) `retry_payment` is replaced
 by `get_transaction_status` (an agent can't retry a customer's payment) and `start_kyc` by
 `get_kyc_status`. `reply`, entity values and tool arg values must be non-empty: when a value is
 absent, omit the key (labels) or emit `null` (decoder output).
@@ -45,6 +46,8 @@ absent, omit the key (labels) or emit `null` (decoder output).
   vLLM backends) may ignore `propertyNames`, letting a decoder emit an unknown key that then fails
   validation. Check each backend; if one ignores it, changing `entities` to an object with one
   optional property per key is an interface change and needs a new ADR.
+  T1.3d3: vLLM 0.11.0 refuses `propertyNames` (read from its source, not confirmed on a server). `TriageOutput` is unchanged;
+  `decoding_json_schema()` sends an equivalent schema with one optional property per key.
 - `schemas.py` is ~320 lines, mostly declarative taxonomy. If it grows, split tool models into
   their own module with a matching import-linter contract.
 - Files changed: `src/triagelm/schemas.py`, `tests/unit/test_schemas.py`, `tests/fakes.py`,

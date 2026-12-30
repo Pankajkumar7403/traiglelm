@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from triagelm.schemas import Language, Route, output_json_schema
+from triagelm.schemas import Language, Route, decoding_json_schema
 
 _Config = TypeVar("_Config", bound=BaseModel)
 _LOOPBACK_HOSTS = frozenset({"localhost", "127.0.0.1", "::1"})
@@ -258,7 +258,7 @@ class RunSettings(BaseModel):
     def of(cls, config: ChatModelConfig) -> RunSettings:
         schema_sha = None
         if config.decoding.response_format == "json_schema":
-            schema = json.dumps(output_json_schema(), sort_keys=True)
+            schema = json.dumps(decoding_json_schema(), sort_keys=True)
             schema_sha = hashlib.sha256(schema.encode("utf-8")).hexdigest()
         return cls(
             model=config.model,

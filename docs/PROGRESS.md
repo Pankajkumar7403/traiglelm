@@ -4,12 +4,14 @@ Newest first. Each entry: date, task ID, what changed, what's next, open questio
 Claude reads the top of this file after context compaction (SessionStart hook).
 
 ## Current focus
-Task: T1.3d baseline runs (docs/plans/T1.3d-baseline-runs.md). The Kaggle notebook is ready, not yet run on a GPU.
-Next step: the human pushes `main` and runs `notebooks/baseline_qwen3.ipynb` on Kaggle (d3); meanwhile the frontier config (d2).
+Task: T1.3d baseline runs (docs/plans/T1.3d-baseline-runs.md). The zero-shot `text` run is done; its table is next.
+Next step: the baseline table (d3), the few-shot rows (T2.4), then one Kaggle session for few-shot and the `json_schema` rerun.
   To run a baseline: `uv run python -m triagelm.evaluation.cli --model configs/models/<m>.yaml --dataset <jsonl> --system <name>`.
 Blockers: each paid run needs the human's yes.
 
 ## Log
+- 2026-12-30 T1.3d3 (part): first Kaggle run. Zero-shot Qwen3-1.7B on `test_v0`: 1 of 150 answers valid (audited as genuine:
+  mostly `tool_call` as a bare string). The `json_schema` run failed; `decoding_json_schema()` drops `propertyNames`. Rerun pending.
 - 2026-12-29 T1.3d1: Kaggle notebook for the zero-shot Qwen3-1.7B baseline, revision and 142 server packages pinned. Untested on a GPU.
 - 2026-12-29 Licences, chosen by the human: Apache-2.0 for the code, CC BY 4.0 for `data/`. README status updated.
 - 2026-12-29 T2.3: `docs/DATA_CARD.md` (contents, making, licences, known gaps); a test keeps its counts equal to the built set.

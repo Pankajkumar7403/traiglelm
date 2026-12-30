@@ -26,7 +26,7 @@ from triagelm.inference.chat import ChatModel
 from triagelm.inference.client import ChatClientError
 from triagelm.inference.http import HttpResponse
 from triagelm.inference.prompt import build_messages
-from triagelm.schemas import SupportMessage, TrainingExample, TriageModel, output_json_schema
+from triagelm.schemas import SupportMessage, TrainingExample, TriageModel, decoding_json_schema
 
 MESSAGE = SupportMessage(id="m-1", text="refund kab aayega?")
 VALID = make_output().model_dump_json()
@@ -70,7 +70,7 @@ def test_optional_decoding_fields_are_sent_when_set() -> None:
     body = transport.calls[0][2]
     assert (body["seed"], body["stop"], body["top_p"]) == (7, ["\n\nUser:"], 0.8)
     assert body["chat_template_kwargs"] == {"enable_thinking": False}
-    schema = {"name": "triage_output", "schema": output_json_schema()}
+    schema = {"name": "triage_output", "schema": decoding_json_schema()}
     assert body["response_format"] == {"type": "json_schema", "json_schema": schema}
 
 

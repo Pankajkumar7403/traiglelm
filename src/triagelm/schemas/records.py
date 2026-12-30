@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any, Literal, Protocol, Self
+from typing import Any, Literal, Protocol, Self, get_args
 
 from pydantic import Field, model_validator
 
@@ -41,12 +41,27 @@ class TriageOutput(StrictModel):
 
 
 def output_json_schema() -> dict[str, Any]:
-    """The schema constrained decoding must use for `TriageOutput`.
+    """The schema of `TriageOutput`, as the prompt shows it.
 
     Serialization mode marks defaulted fields (tool `name`, `args`, `entities`) as required, so a
     schema-following decoder can't omit the tool name that discriminates the `ToolCall` union.
     """
     return TriageOutput.model_json_schema(mode="serialization")
+
+
+def decoding_json_schema() -> dict[str, Any]:
+    """`output_json_schema()` for constrained decoding: the same objects are valid.
+
+    The entity keys are optional properties instead of `propertyNames`, which vLLM's grammar
+    backends refuse (T1.3d3). A grammar may then only write the keys in `EntityKey` order.
+    """
+    schema = output_json_schema()
+    entities = schema["properties"]["entities"]
+    del entities["propertyNames"]
+    value = entities["additionalProperties"]
+    entities["properties"] = {key: dict(value) for key in get_args(EntityKey)}
+    entities["additionalProperties"] = False
+    return schema
 
 
 Route = Literal["student", "frontier"]
